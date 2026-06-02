@@ -1,26 +1,37 @@
-/* ===== 江流丝语 全局样式 · 设计 token ===== */
+/* ===== 江流丝语 · 全局样式 · 暖棕国风设计 token (v2) ===== */
+/* 设计规范见 DESIGN.md。视觉对标：广州永庆坊国风 UI + AESTHETICS HARMONY 灯笼海报 */
 
 page {
-  --c-primary: #112B4D;
-  --c-primary-deep: #031447;
-  --c-ink: #101A2C;
-  --c-indigo: #264B6F;
-  --c-blue: #1D4184;
-  --c-cream: #F4EFDF;
-  --c-gold: #D5B370;
-  --c-sha: #B22122;
-  --c-jade: #33674C;
-  --c-text: #1a1a1a;
-  --c-text-sub: #6b6b6b;
-  --c-line: rgba(17, 43, 77, 0.12);
+  /* —— 暖棕主色系 —— */
+  --c-brown: #6B4A2F;        /* 主色 / 品牌字 */
+  --c-brown-deep: #3C2715;   /* 深棕 / 渐变深端 / AI 卡 */
+  --c-ochre: #B5763A;        /* 赭石 次主色 / 图标 */
+  --c-gold: #C8A86B;         /* 描金 / 边框 / 高光 */
+  --c-gold-deep: #A07E3C;
+  --c-cream: #F3EBDD;        /* 宣纸底色 */
+  --c-card: #FBF6EC;         /* 卡片底色 */
+  --c-sha: #B22122;          /* 朱砂 · 印章/价格 */
+  --c-jade: #33674C;         /* 翠玉 · 点缀 */
+  --c-text: #3A2A1C;
+  --c-text-sub: #8A7355;
+  --c-line: rgba(107, 74, 47, 0.12);
 
-  --r-sm: 8rpx;
-  --r-md: 16rpx;
-  --r-lg: 24rpx;
-  --r-xl: 40rpx;
+  /* 兼容旧变量名（老页面尚未改造时不至于失色） */
+  --c-primary: #6B4A2F;
+  --c-primary-deep: #3C2715;
+  --c-indigo: #8A7355;
+
+  --r-sm: 12rpx;
+  --r-md: 28rpx;
+  --r-lg: 40rpx;
+  --r-xl: 44rpx;
+
+  --sh-card: 0 16rpx 44rpx rgba(107, 74, 47, 0.10);
+  --sh-float: 0 14rpx 30rpx rgba(60, 39, 21, 0.30);
 
   --font-title: "Songti SC", "STSong", "SimSun", serif;
   --font-body: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-en: "Times New Roman", "Georgia", serif;
 
   background: var(--c-cream);
   color: var(--c-text);
@@ -29,89 +40,58 @@ page {
   line-height: 1.6;
 }
 
-/* ---- 通用容器 ---- */
-.page-wrap {
-  min-height: 100vh;
-  padding-bottom: 40rpx;
-}
-
-.safe-bottom {
-  padding-bottom: env(safe-area-inset-bottom);
-}
+/* ---- 容器 ---- */
+.page-wrap { min-height: 100vh; padding-bottom: 40rpx; }
+.safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
 
 /* ---- 文字 ---- */
-.title-serif {
-  font-family: var(--font-title);
-  font-weight: 600;
-  color: var(--c-primary);
-  letter-spacing: 4rpx;
-}
+.title-serif { font-family: var(--font-title); font-weight: 600; color: var(--c-brown); letter-spacing: 4rpx; }
+.subtitle-en { font-family: var(--font-en); font-style: italic; letter-spacing: 2rpx; font-size: 22rpx; color: var(--c-ochre); }
+.text-sub { color: var(--c-text-sub); font-size: 24rpx; }
 
-.subtitle-en {
-  font-family: "Times New Roman", "Georgia", serif;
-  font-style: italic;
-  letter-spacing: 2rpx;
-  font-size: 22rpx;
-  color: var(--c-indigo);
-}
-
-.text-sub {
-  color: var(--c-text-sub);
-  font-size: 24rpx;
-}
+/* ---- 区块标题（左对齐 + 金色竖条）---- */
+.sec-head { display: flex; align-items: center; gap: 16rpx; padding: 40rpx 32rpx 20rpx; }
+.sec-head .bar { width: 8rpx; height: 36rpx; border-radius: 4rpx; background: linear-gradient(var(--c-ochre), var(--c-gold)); }
+.sec-head .t { font-family: var(--font-title); font-size: 38rpx; color: var(--c-brown); letter-spacing: 4rpx; font-weight: 600; }
+.sec-head .en { font-family: var(--font-en); font-style: italic; color: var(--c-text-sub); font-size: 22rpx; align-self: flex-end; margin-bottom: 6rpx; }
+.sec-head .more { margin-left: auto; font-size: 24rpx; color: var(--c-ochre); }
 
 /* ---- 按钮 ---- */
 .btn-primary {
-  background: var(--c-primary);
-  color: var(--c-cream);
-  border-radius: var(--r-lg);
-  padding: 20rpx 40rpx;
-  text-align: center;
-  font-size: 28rpx;
-  letter-spacing: 4rpx;
-  border: 1rpx solid var(--c-gold);
+  background: linear-gradient(135deg, #8a5a30, #6B4A2F);
+  color: var(--c-cream); border-radius: var(--r-lg);
+  padding: 22rpx 44rpx; text-align: center; font-size: 28rpx; letter-spacing: 4rpx;
 }
-
 .btn-primary::after { border: none; }
-
+.btn-gold { background: linear-gradient(135deg, #E6CB8E, #C8A86B); color: var(--c-brown-deep); }
 .btn-ghost {
-  background: transparent;
-  color: var(--c-primary);
-  border: 1rpx solid var(--c-primary);
-  border-radius: var(--r-lg);
-  padding: 18rpx 36rpx;
-  text-align: center;
-  font-size: 26rpx;
+  background: transparent; color: var(--c-brown);
+  border: 1rpx solid var(--c-gold); border-radius: var(--r-lg);
+  padding: 20rpx 40rpx; text-align: center; font-size: 26rpx;
 }
 
 /* ---- 卡片 ---- */
-.card {
-  background: #fff;
-  border-radius: var(--r-lg);
-  box-shadow: 0 4rpx 20rpx rgba(17, 43, 77, 0.08);
-  overflow: hidden;
-}
+.card { background: var(--c-card); border-radius: var(--r-lg); box-shadow: var(--sh-card); overflow: hidden; }
 
 /* ---- 雷纹装饰条 ---- */
 .miao-border {
-  width: 100%;
-  height: 8rpx;
-  background-image: repeating-linear-gradient(
-    90deg,
-    var(--c-gold) 0 12rpx,
-    transparent 12rpx 16rpx,
-    var(--c-gold) 16rpx 18rpx,
-    transparent 18rpx 24rpx
-  );
-  opacity: 0.7;
+  width: 100%; height: 8rpx;
+  background-image: repeating-linear-gradient(90deg, var(--c-gold) 0 20rpx, transparent 20rpx 32rpx);
+  opacity: 0.5;
 }
 
-/* ---- 导航返回间距兼容 ---- */
-.nav-gap { height: 88rpx; }
+/* ---- 点击反馈（模拟真实 App）---- */
+.tap { transition: transform .12s ease, box-shadow .12s ease; }
+.tap:active { transform: scale(0.97); }
 
-/* ---- 隐藏默认滚动条 ---- */
-::-webkit-scrollbar {
-  width: 0;
-  height: 0;
-  display: none;
-}
+/* ---- 进场动效 ---- */
+@keyframes fadeUp { from { opacity: 0; transform: translateY(24rpx); } to { opacity: 1; transform: translateY(0); } }
+.fade-up { animation: fadeUp .42s ease both; }
+.fade-up-1 { animation: fadeUp .42s ease .04s both; }
+.fade-up-2 { animation: fadeUp .42s ease .10s both; }
+.fade-up-3 { animation: fadeUp .42s ease .16s both; }
+.fade-up-4 { animation: fadeUp .42s ease .22s both; }
+.fade-up-5 { animation: fadeUp .42s ease .28s both; }
+
+/* ---- 隐藏滚动条 ---- */
+::-webkit-scrollbar { width: 0; height: 0; display: none; }

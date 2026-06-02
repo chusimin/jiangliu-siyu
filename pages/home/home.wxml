@@ -1,89 +1,71 @@
-<!-- 首页 · 江流丝语 -->
+<!-- 首页 · 江流丝语（暖棕国风 · 按 VI 设计稿模块）-->
 <view class="home">
 
-  <!-- 顶部沉浸式搜索栏 -->
-  <view class="top-area">
-    <view class="search-bar" bindtap="onSearch">
-      <text class="search-ph">搜索推荐…</text>
-      <view class="search-icon-wrap">
-        <text class="search-icon-q">Q</text>
-      </view>
+  <!-- 顶部安全占位（沉浸式：状态栏 + 微信胶囊）-->
+  <view style="height: {{navTop}}px;"></view>
+
+  <!-- 搜索栏 -->
+  <view class="topbar fade-up">
+    <view class="scan tap" bindtap="onScan">
+      <image src="/images/svg/scanframe.svg" mode="aspectFit"></image>
+    </view>
+    <view class="search tap" bindtap="onSearch">
+      <text class="ph">搜索推荐…</text>
+      <view class="go"><image src="/images/svg/search.svg" mode="aspectFit"></image></view>
     </view>
   </view>
 
-  <!-- Banner 轮播 — 水墨苗绣图 -->
-  <swiper class="banner" autoplay interval="4000" circular
-          bindtap="onBannerTap" data-link="/pages/pattern/pattern">
-    <swiper-item wx:for="{{banners}}" wx:key="id">
-      <view class="banner-card">
-        <image class="banner-img" src="{{item.image}}" mode="aspectFill"></image>
-      </view>
-    </swiper-item>
-  </swiper>
-
-  <!-- 今日纹语 -->
-  <view class="daily-quote">
-    <text class="quote-label">今日纹语：</text>
-    <text class="quote-text">蝴蝶妈妈，孕育万物生机</text>
+  <!-- Banner -->
+  <view class="banner tap fade-up-1" bindtap="onBanner">
+    <image class="ink" src="/images/svg/sun.svg" mode="aspectFit"></image>
+    <view class="txt">
+      <view class="l1">一针一纹</view>
+      <view class="l1">苗韵千年</view>
+      <view class="en">MIAO EMBROIDERY</view>
+    </view>
+    <image class="hoop" src="/images/svg/hoop.svg" mode="aspectFit"></image>
+    <view class="tag">✦ 蝴蝶妈妈的故事</view>
+    <view class="dots"><i class="on"></i><i></i><i></i></view>
   </view>
 
-  <!-- 6宫格功能区 -->
-  <view class="grid-card">
-    <view class="grid">
-      <view class="grid-item" wx:for="{{homeGrid}}" wx:key="id"
-            bindtap="onGridTap" data-path="{{item.path}}">
-        <view class="grid-icon-wrap">
-          <image class="grid-icon-img" src="{{item.icon}}" mode="aspectFit"></image>
-        </view>
-        <text class="grid-text">{{item.text}}</text>
-      </view>
+  <!-- 今日纹语 -->
+  <view class="quote fade-up-1">
+    <image class="ic" src="/images/svg/fly.svg" mode="aspectFit"></image>
+    <text class="lb">今日纹语：</text><text class="tx">蝴蝶妈妈，孕育万物生机</text>
+  </view>
+
+  <!-- 6 宫格 -->
+  <view class="grid fade-up-2">
+    <view class="gi" wx:for="{{homeGrid}}" wx:key="id" bindtap="onGrid" data-item="{{item}}">
+      <view class="tile tap {{item.style}}"><image src="{{item.icon}}" mode="aspectFit"></image></view>
+      <text class="gt">{{item.text}}</text>
     </view>
   </view>
 
   <!-- 每日精选 -->
-  <view class="section-header">
-    <text class="section-title">每日精选</text>
+  <view class="sec fade-up-3"><view class="bar"></view><text class="t">每日精选</text><text class="en">Daily Pick</text><text class="more" bindtap="onFeaturedMore">更多 ›</text></view>
+  <view class="feat tap fade-up-3" bindtap="onFeatured">
+    <image class="sun" src="/images/svg/sun-gold.svg" mode="aspectFit"></image>
+    <image class="tuan" src="/images/svg/tuan.svg" mode="aspectFit"></image>
+    <image class="fl1" src="/images/svg/fly.svg" mode="aspectFit"></image>
+    <view class="ttl"><view class="zh">蝴蝶妈妈</view><view class="en">The Mother Butterfly</view></view>
+    <view class="arr l">‹</view><view class="arr r">›</view>
+    <view class="info"><view class="it">苗族文化相关知识</view><view class="is">起源介绍：蝴蝶妈妈的故事</view></view>
+    <view class="pg"><i class="on"></i><i></i><i></i><i></i></view>
   </view>
 
-  <swiper class="featured-swiper" indicator-dots
-          indicator-color="rgba(17,43,77,0.2)" indicator-active-color="#112B4D"
-          autoplay interval="5000" circular previous-margin="0rpx" next-margin="0rpx">
-    <swiper-item wx:for="{{featuredCards}}" wx:key="index">
-      <view class="featured-card" bindtap="onFeaturedTap" data-index="{{index}}">
-        <image class="featured-img" src="{{item.image}}" mode="aspectFill"></image>
-        <view class="featured-overlay">
-          <view class="featured-title">{{item.title}}</view>
-          <view class="featured-sub">{{item.sub}}</view>
-        </view>
-        <view class="featured-arrow featured-arrow-l">‹</view>
-        <view class="featured-arrow featured-arrow-r">›</view>
-      </view>
-    </swiper-item>
-  </swiper>
-
-  <!-- AI智能助手入口 -->
-  <view class="ai-entry" bindtap="onAITap">
-    <view class="ai-left">
-      <image class="ai-avatar" src="/images/ip/ip-miao-girl.jpg" mode="aspectFill"></image>
-      <view class="ai-bubble">
-        <text class="ai-bubble-text">Hi，我是智能\n助手丝丝</text>
-      </view>
-      <view class="ai-badge-wrap">
-        <view class="ai-badge">点我进入</view>
-        <view class="ai-badge-sub">AI\n智能助手</view>
-      </view>
+  <!-- AI 助手 + 创作 -->
+  <view class="aibar fade-up-4">
+    <view class="aibox tap" bindtap="onAI">
+      <image class="pat" src="/images/svg/tuan.svg" mode="aspectFit"></image>
+      <image class="girl" src="/images/ip/ip-girl-full.png" mode="aspectFit"></image>
+      <view class="bub">HI，我是智能助手<text class="nm">丝丝</text></view>
+      <view class="badge">点我进入<text class="s">AI 智能助手</text></view>
     </view>
-  </view>
-
-  <!-- 创作区 -->
-  <view class="create-section">
-    <view class="create-center">
-      <image class="create-icon" src="/images/logo-butterfly.svg" mode="aspectFit"></image>
-      <text class="create-label">创作</text>
-    </view>
-    <view class="create-right" bindtap="onCreateTap">
-      <view class="create-hand">👆</view>
-      <text class="create-btn-text">点击即刻定制</text>
+    <view class="create tap" bindtap="onCreate">
+      <view class="ic"><image src="/images/svg/create.svg" mode="aspectFit"></image></view>
+      <text class="lb">创作</text>
+      <view class="cta"><text class="hand">👆</text>点击即刻定制</view>
     </view>
   </view>
 

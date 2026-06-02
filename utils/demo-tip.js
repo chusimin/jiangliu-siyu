@@ -7,7 +7,7 @@ function showDemoTip(title, content) {
     content: content || '该功能正式版上线后开放，敬请期待 ❖',
     showCancel: false,
     confirmText: '我知道了',
-    confirmColor: '#112B4D'
+    confirmColor: '#6B4A2F'
   })
 }
 
