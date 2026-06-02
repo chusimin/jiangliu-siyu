@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>江流丝语 · 首页设计预览</title>
+<style>
+:root{
+  --c-brown:#6B4A2F; --c-brown-deep:#3C2715; --c-ochre:#B5763A;
+  --c-gold:#C8A86B; --c-gold-deep:#A07E3C; --c-cream:#F3EBDD;
+  --c-card:#FBF6EC; --c-sha:#B22122; --c-jade:#33674C;
+  --c-text:#3A2A1C; --c-sub:#8A7355; --c-line:rgba(107,74,47,.12);
+  --serif:"Songti SC","STSong","SimSun",serif;
+  --sans:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-font-smoothing:antialiased;}
+body{
+  font-family:var(--sans);
+  background:#2a211a radial-gradient(circle at 30% 20%,#3a2c20,#1a140f);
+  min-height:100vh;display:flex;flex-direction:column;align-items:center;
+  padding:48px 20px;gap:18px;
+}
+.cap{color:#c9b48f;font-family:var(--serif);letter-spacing:3px;font-size:15px;text-align:center;}
+.cap small{display:block;color:#7d6b52;font-size:11px;letter-spacing:1px;margin-top:4px;font-family:var(--sans);}
+
+/* ===== 手机外壳 ===== */
+.phone{
+  width:393px;background:var(--c-cream);border-radius:46px;
+  box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 11px #14100c,0 0 0 13px #2c2118;
+  overflow:hidden;position:relative;
+}
+.statusbar{
+  height:50px;display:flex;align-items:center;justify-content:space-between;
+  padding:0 30px 0 34px;font-size:15px;font-weight:600;color:var(--c-text);
+  position:relative;z-index:5;
+}
+.statusbar .r{display:flex;align-items:center;gap:7px;}
+.island{position:absolute;top:11px;left:50%;transform:translateX(-50%);
+  width:108px;height:30px;background:#000;border-radius:18px;}
+.sig{display:flex;gap:2px;align-items:flex-end;height:11px;}
+.sig i{width:3px;background:var(--c-text);border-radius:1px;}
+.sig i:nth-child(1){height:4px}.sig i:nth-child(2){height:6px}.sig i:nth-child(3){height:8px}.sig i:nth-child(4){height:11px}
+.bat{width:25px;height:12px;border:1.5px solid var(--c-text);border-radius:3px;position:relative;padding:1.5px;}
+.bat::after{content:"";position:absolute;right:-3px;top:3px;width:2px;height:5px;background:var(--c-text);border-radius:0 1px 1px 0;}
+.bat i{display:block;height:100%;width:75%;background:var(--c-text);border-radius:1px;}
+
+/* ===== 滚动区 ===== */
+.screen{height:760px;overflow-y:auto;position:relative;background:var(--c-cream);}
+.screen::-webkit-scrollbar{display:none;}
+/* 背景祥云 */
+.screen::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
+  background:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='120'><g fill='none' stroke='%23B5763A' stroke-width='2' opacity='.5'><path d='M10 60 q20 -26 44 -10 q10 -22 36 -8 q26 -14 40 10 q24 -6 30 18'/><path d='M30 80 q16 -16 34 -6'/></g></svg>") no-repeat right -30px top 8px,
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='110'><g fill='none' stroke='%23B5763A' stroke-width='2' opacity='.45'><path d='M180 50 q-20 -24 -42 -8 q-12 -20 -36 -6 q-24 -12 -38 12'/></g></svg>") no-repeat left -24px bottom 120px;
+  opacity:.5;}
+.wrap{position:relative;z-index:1;padding-bottom:30px;}
+
+/* ===== 品牌头 ===== */
+.brandbar{display:flex;align-items:center;justify-content:space-between;padding:6px 20px 12px;}
+.brand{display:flex;align-items:center;gap:9px;}
+.brand .logo{width:38px;height:38px;}
+.brand .bn{font-family:var(--serif);font-size:27px;font-weight:600;color:var(--c-brown);letter-spacing:3px;line-height:1;}
+.brand .seal{width:30px;height:30px;}
+.capsule{display:flex;align-items:center;border:1px solid rgba(60,39,21,.25);border-radius:16px;height:32px;background:rgba(255,255,255,.5);}
+.capsule .dot{padding:0 11px;color:var(--c-brown);font-size:18px;letter-spacing:2px;}
+.capsule .ln{width:1px;height:17px;background:rgba(60,39,21,.2);}
+.capsule .o{padding:0 9px;display:flex;}
+.capsule .o svg{width:17px;height:17px;}
+
+/* ===== HERO ===== */
+.hero{margin:4px 16px 0;height:222px;border-radius:22px;position:relative;overflow:hidden;
+  background:linear-gradient(135deg,#6B4A2F 0%,#4A3120 55%,#33200f 100%);
+  box-shadow:0 14px 30px rgba(60,39,21,.32);}
+.hero .tex{position:absolute;inset:0;opacity:.9;}
+.hero .sun{position:absolute;right:-46px;top:-26px;width:250px;height:250px;opacity:.5;}
+.hero .glow{position:absolute;left:-40px;bottom:-60px;width:200px;height:200px;border-radius:50%;
+  background:radial-gradient(circle,rgba(200,168,107,.35),transparent 70%);}
+.hero .inner{position:absolute;inset:0;padding:22px 24px;display:flex;flex-direction:column;justify-content:space-between;z-index:2;}
+.tag{align-self:flex-start;display:flex;align-items:center;gap:6px;font-size:11px;color:#3C2715;
+  background:linear-gradient(135deg,#E6CB8E,#C8A86B);padding:5px 12px;border-radius:20px;letter-spacing:1px;font-weight:600;}
+.tag svg{width:13px;height:13px;}
+.hero h1{font-family:var(--serif);font-size:46px;color:var(--c-cream);letter-spacing:8px;line-height:1;
+  text-shadow:0 2px 12px rgba(0,0,0,.3);font-weight:600;}
+.hero .en{font-family:"Times New Roman",serif;font-style:italic;color:var(--c-gold);font-size:14px;letter-spacing:3px;margin-top:9px;}
+.hero .slo{color:rgba(243,235,221,.86);font-size:13px;letter-spacing:2px;margin-top:7px;}
+.hero .foot{display:flex;align-items:center;justify-content:space-between;}
+.chip{display:flex;align-items:center;gap:8px;background:rgba(20,12,6,.34);backdrop-filter:blur(4px);
+  border:1px solid rgba(200,168,107,.4);border-radius:18px;padding:6px 14px;color:var(--c-cream);font-size:12px;}
+.chip .dt{font-weight:600;letter-spacing:1px;}
+.chip .wx{color:var(--c-gold);}
+.dots{display:flex;gap:6px;}
+.dots i{width:6px;height:6px;border-radius:50%;background:rgba(243,235,221,.4);}
+.dots i.on{width:18px;border-radius:4px;background:var(--c-gold);}
+.hero .heroseal{position:absolute;right:22px;top:80px;width:46px;height:46px;z-index:2;opacity:.96;}
+
+/* ===== 快捷两栏 ===== */
+.duo{display:flex;gap:12px;margin:16px;}
+.duo .c{flex:1;border-radius:18px;padding:16px;position:relative;overflow:hidden;height:104px;
+  box-shadow:0 8px 20px rgba(107,74,47,.14);}
+.duo .a{background:linear-gradient(135deg,#C08746,#9A5F2C);}
+.duo .b{background:var(--c-card);border:1px solid var(--c-line);}
+.duo .c .t{font-family:var(--serif);font-size:19px;letter-spacing:2px;font-weight:600;}
+.duo .a .t{color:#fff;}.duo .b .t{color:var(--c-brown);}
+.duo .c .s{font-size:11px;margin-top:5px;letter-spacing:.5px;}
+.duo .a .s{color:rgba(255,255,255,.82);}.duo .b .s{color:var(--c-sub);}
+.duo .pill{display:inline-flex;align-items:center;gap:4px;margin-top:12px;font-size:11px;padding:4px 11px;border-radius:14px;}
+.duo .a .pill{background:rgba(255,255,255,.22);color:#fff;}
+.duo .b .pill{background:var(--c-brown);color:var(--c-cream);}
+.duo .c .ic{position:absolute;right:-6px;bottom:-8px;width:74px;height:74px;opacity:.92;}
+.duo .b .ic{opacity:.5;}
+
+/* ===== 今日纹语 ===== */
+.quote{margin:0 16px;display:flex;align-items:center;gap:12px;background:var(--c-card);
+  border-radius:14px;padding:13px 16px;border:1px solid var(--c-line);}
+.quote .bar{width:4px;height:30px;border-radius:3px;background:linear-gradient(var(--c-ochre),var(--c-gold));}
+.quote .lb{font-size:13px;color:var(--c-ochre);font-weight:600;font-family:var(--serif);letter-spacing:1px;white-space:nowrap;}
+.quote .tx{font-size:13px;color:var(--c-text);font-family:var(--serif);font-style:italic;letter-spacing:1px;}
+
+/* ===== 区块标题 ===== */
+.sec{display:flex;flex-direction:column;align-items:center;margin:24px 0 14px;}
+.sec h2{font-family:var(--serif);font-size:22px;color:var(--c-brown);letter-spacing:3px;font-weight:600;
+  display:flex;align-items:center;gap:10px;}
+.sec h2 .br{color:var(--c-ochre);font-weight:400;}
+.sec .sub{font-size:11px;color:var(--c-sub);letter-spacing:3px;margin-top:6px;}
+.sec .sub::before,.sec .sub::after{content:"—";color:var(--c-gold);margin:0 8px;}
+
+/* ===== 功能宫格 ===== */
+.grid{margin:0 16px;background:var(--c-card);border-radius:20px;padding:20px 10px 16px;
+  box-shadow:0 8px 22px rgba(107,74,47,.08);border:1px solid var(--c-line);
+  display:grid;grid-template-columns:repeat(3,1fr);gap:18px 0;}
+.gitem{display:flex;flex-direction:column;align-items:center;gap:9px;}
+.gitem .tile{width:56px;height:56px;border-radius:18px;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(150deg,#FAF2E2,#EFE2CA);box-shadow:inset 0 0 0 1px rgba(200,168,107,.4),0 4px 10px rgba(107,74,47,.1);}
+.gitem .tile svg{width:30px;height:30px;}
+.gitem .gt{font-size:12px;color:var(--c-text);letter-spacing:1px;}
+
+/* ===== 每日精选 横滑 ===== */
+.hscroll{display:flex;gap:13px;overflow-x:auto;padding:2px 16px 6px;}
+.hscroll::-webkit-scrollbar{display:none;}
+.pcard{flex:0 0 150px;border-radius:16px;overflow:hidden;background:#fff;
+  box-shadow:0 8px 18px rgba(107,74,47,.12);}
+.pcard .art{height:150px;position:relative;display:flex;align-items:center;justify-content:center;}
+.pcard .art svg{width:100%;height:100%;}
+.pcard .meta{padding:10px 12px 12px;}
+.pcard .pn{font-family:var(--serif);font-size:15px;color:var(--c-text);font-weight:600;letter-spacing:1px;}
+.pcard .pd{font-size:10.5px;color:var(--c-sub);margin-top:3px;line-height:1.4;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+.pcard .pf{display:flex;align-items:center;justify-content:space-between;margin-top:8px;}
+.pcard .pr{color:var(--c-sha);font-size:13px;font-weight:600;}
+.pcard .pr small{font-size:10px;}
+.pcard .go{font-size:10px;color:var(--c-ochre);border:1px solid var(--c-gold);border-radius:10px;padding:2px 8px;}
+
+/* ===== AI 助手 丝丝 ===== */
+.ai{margin:24px 16px 0;border-radius:20px;position:relative;overflow:hidden;height:158px;
+  background:linear-gradient(120deg,#3C2715,#5a3c25);box-shadow:0 12px 26px rgba(60,39,21,.3);}
+.ai .pat{position:absolute;inset:0;opacity:.16;}
+.ai .girl{position:absolute;right:8px;bottom:-6px;height:172px;filter:drop-shadow(0 6px 12px rgba(0,0,0,.35));}
+.ai .body{position:absolute;left:22px;top:24px;right:150px;}
+.ai .hi{font-family:var(--serif);font-size:20px;color:var(--c-cream);letter-spacing:1px;font-weight:600;}
+.ai .bub{margin-top:11px;background:rgba(243,235,221,.95);border-radius:14px 14px 14px 4px;padding:11px 13px;
+  font-size:12px;color:var(--c-brown);line-height:1.5;position:relative;}
+.ai .cta{margin-top:13px;display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#E6CB8E,#C8A86B);
+  color:#3C2715;font-size:12px;font-weight:600;padding:8px 16px;border-radius:20px;letter-spacing:1px;}
+.ai .name{position:absolute;right:14px;top:14px;font-family:var(--serif);color:var(--c-gold);font-size:13px;letter-spacing:2px;
+  writing-mode:vertical-rl;}
+
+/* ===== 文创故事 ===== */
+.story{margin:24px 16px 0;background:var(--c-card);border-radius:20px;overflow:hidden;
+  border:1px solid var(--c-line);box-shadow:0 8px 22px rgba(107,74,47,.08);display:flex;}
+.story .pic{width:118px;flex-shrink:0;background:linear-gradient(160deg,#9A5F2C,#6B4A2F);position:relative;display:flex;align-items:center;justify-content:center;}
+.story .pic svg{width:88px;height:88px;opacity:.92;}
+.story .info{padding:16px;flex:1;}
+.story .stt{font-family:var(--serif);font-size:17px;color:var(--c-brown);font-weight:600;letter-spacing:2px;}
+.story .sl{width:30px;height:3px;background:var(--c-gold);border-radius:2px;margin:8px 0 9px;}
+.story .stx{font-size:11.5px;color:var(--c-sub);line-height:1.6;
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;}
+.story .more{margin-top:10px;font-size:11px;color:var(--c-ochre);display:inline-flex;align-items:center;gap:3px;}
+
+/* ===== TabBar ===== */
+.tabbar{height:74px;background:rgba(251,246,236,.96);backdrop-filter:blur(10px);
+  border-top:1px solid var(--c-line);display:flex;padding-bottom:6px;position:relative;}
+.tabbar::before{content:"";position:absolute;top:0;left:16px;right:16px;height:2px;
+  background:repeating-linear-gradient(90deg,var(--c-gold) 0 10px,transparent 10px 16px);opacity:.5;}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;}
+.tab svg{width:25px;height:25px;}
+.tab span{font-size:11px;letter-spacing:1px;color:var(--c-sub);}
+.tab.on span{color:var(--c-brown);font-weight:600;}
+</style>
+</head>
+<body>
+<div class="cap">江流丝语 · 首页重设计预览<small>暖棕·赭石·描金 设计规范 / 永庆坊国风 · iPhone 15 实机比例</small></div>
+
+<!-- ===== 复用 SVG 图形库 ===== -->
+<svg width="0" height="0" style="position:absolute">
+<defs>
+  <!-- 铜鼓太阳纹 -->
+  <symbol id="sun" viewBox="0 0 100 100">
+    <g fill="none" stroke="#C8A86B" stroke-width="1.4">
+      <circle cx="50" cy="50" r="46"/><circle cx="50" cy="50" r="38"/><circle cx="50" cy="50" r="24"/>
+      <g stroke-width="1">
+        <circle cx="50" cy="50" r="31" stroke-dasharray="2 4"/>
+        <circle cx="50" cy="50" r="44" stroke-dasharray="3 5"/>
+      </g>
+    </g>
+    <g fill="#C8A86B"><circle cx="50" cy="50" r="9"/>
+      <g id="ray"><path d="M50 41 L46 24 L50 14 L54 24 Z"/></g>
+    </g>
+    <g fill="#C8A86B"><use href="#ray" transform="rotate(45 50 50)"/><use href="#ray" transform="rotate(90 50 50)"/>
+      <use href="#ray" transform="rotate(135 50 50)"/><use href="#ray" transform="rotate(180 50 50)"/>
+      <use href="#ray" transform="rotate(225 50 50)"/><use href="#ray" transform="rotate(270 50 50)"/>
+      <use href="#ray" transform="rotate(315 50 50)"/></g>
+  </symbol>
+  <!-- 蝴蝶妈妈 -->
+  <symbol id="fly" viewBox="0 0 100 100">
+    <g fill="currentColor">
+      <ellipse cx="50" cy="50" rx="3.4" ry="20"/>
+      <circle cx="50" cy="29" r="4.6"/>
+      <path d="M48 26 q-9 -13 -16 -8" fill="none" stroke="currentColor" stroke-width="1.4"/>
+      <path d="M52 26 q9 -13 16 -8" fill="none" stroke="currentColor" stroke-width="1.4"/>
+      <path d="M47 42 Q18 24 13 44 Q11 62 44 56 Z"/>
+      <path d="M53 42 Q82 24 87 44 Q89 62 56 56 Z"/>
+      <path d="M47 56 Q22 56 24 76 Q30 90 46 70 Z"/>
+      <path d="M53 56 Q78 56 76 76 Q70 90 54 70 Z"/>
+    </g>
+    <g fill="#FBF6EC" opacity=".55"><circle cx="30" cy="44" r="3.4"/><circle cx="70" cy="44" r="3.4"/>
+      <circle cx="35" cy="70" r="2.6"/><circle cx="65" cy="70" r="2.6"/></g>
+  </symbol>
+  <!-- 牛角龙 -->
+  <symbol id="dragon" viewBox="0 0 100 100">
+    <g fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round">
+      <path d="M16 64 Q30 40 50 50 Q72 61 84 38"/>
+      <path d="M84 38 q-9 -2 -13 4 M84 38 q2 -9 -4 -13"/>
+      <path d="M22 60 l-7 9 M30 54 l-6 9 M40 52 l-5 9 M52 52 l-4 9 M64 54 l-4 9 M74 50 l-4 9"/>
+      <circle cx="80" cy="40" r="1.6" fill="currentColor"/>
+    </g>
+  </symbol>
+  <!-- 回纹 -->
+  <symbol id="hui" viewBox="0 0 100 100">
+    <g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round">
+      <path d="M22 22 h56 v56 h-56 z" opacity=".25"/>
+      <path d="M34 34 h32 v32 h-20 v-18 h10 v8"/>
+    </g>
+  </symbol>
+  <!-- 团花 -->
+  <symbol id="tuan" viewBox="0 0 100 100">
+    <g fill="currentColor">
+      <circle cx="50" cy="50" r="7"/>
+      <g id="pet"><path d="M50 43 Q42 26 50 12 Q58 26 50 43Z"/></g>
+      <use href="#pet" transform="rotate(60 50 50)"/><use href="#pet" transform="rotate(120 50 50)"/>
+      <use href="#pet" transform="rotate(180 50 50)"/><use href="#pet" transform="rotate(240 50 50)"/>
+      <use href="#pet" transform="rotate(300 50 50)"/>
+    </g>
+    <g fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="50" cy="50" r="40" stroke-dasharray="2 4"/></g>
+  </symbol>
+  <!-- 印章 -->
+  <symbol id="seal" viewBox="0 0 100 100">
+    <rect x="6" y="6" width="88" height="88" rx="14" fill="#B22122"/>
+    <rect x="13" y="13" width="74" height="74" rx="10" fill="none" stroke="#F3EBDD" stroke-width="2.4"/>
+    <text x="50" y="64" font-size="46" text-anchor="middle" fill="#F3EBDD" font-family="STSong,serif" font-weight="700">苗</text>
+  </symbol>
+  <!-- 扫码 -->
+  <symbol id="scan" viewBox="0 0 100 100">
+    <g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round">
+      <path d="M18 32 V22 a4 4 0 0 1 4 -4 H32 M68 18 H78 a4 4 0 0 1 4 4 V32 M82 68 V78 a4 4 0 0 1 -4 4 H68 M32 82 H22 a4 4 0 0 1 -4 -4 V68"/>
+      <path d="M28 50 H72" stroke="#B22122"/>
+    </g>
+    <g fill="currentColor" opacity=".5"><rect x="30" y="30" width="8" height="8" rx="1.5"/><rect x="62" y="30" width="8" height="8" rx="1.5"/><rect x="30" y="62" width="8" height="8" rx="1.5"/></g>
+  </symbol>
+  <!-- 商店 -->
+  <symbol id="shop" viewBox="0 0 100 100">
+    <g fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round">
+      <path d="M22 40 H78 L72 80 H28 Z"/>
+      <path d="M34 40 V32 a16 16 0 0 1 32 0 V40"/>
+    </g>
+  </symbol>
+  <!-- 故事/书 -->
+  <symbol id="book" viewBox="0 0 100 100">
+    <g fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M50 30 Q34 20 20 26 V74 Q34 68 50 78 Q66 68 80 74 V26 Q66 20 50 30 Z"/>
+      <path d="M50 30 V78"/>
+    </g>
+  </symbol>
+  <!-- 明信片 -->
+  <symbol id="card" viewBox="0 0 100 100">
+    <g fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round">
+      <rect x="18" y="28" width="64" height="44" rx="5"/>
+      <path d="M58 28 V72 M64 38 H76 M64 48 H74"/>
+      <circle cx="38" cy="44" r="7"/>
+    </g>
+  </symbol>
+</defs>
+</svg>
+
+<div class="phone">
+  <!-- 状态栏 -->
+  <div class="statusbar">
+    <span>10:42</span>
+    <div class="island"></div>
+    <div class="r">
+      <div class="sig"><i></i><i></i><i></i><i></i></div>
+      <span style="font-size:12px;font-weight:700">5G</span>
+      <div class="bat"><i></i></div>
+    </div>
+  </div>
+
+  <div class="screen"><div class="wrap">
+
+    <!-- 品牌头 -->
+    <div class="brandbar">
+      <div class="brand">
+        <svg class="logo" style="color:var(--c-ochre)"><use href="#fly"/></svg>
+        <div class="bn">江流丝语</div>
+        <svg class="seal"><use href="#seal"/></svg>
+      </div>
+      <div class="capsule">
+        <span class="dot">•••</span><span class="ln"></span>
+        <span class="o"><svg viewBox="0 0 24 24" fill="none" stroke="var(--c-brown)" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.4" fill="var(--c-brown)"/></svg></span>
+      </div>
+    </div>
+
+    <!-- HERO -->
+    <div class="hero">
+      <svg class="sun"><use href="#sun"/></svg>
+      <div class="glow"></div>
+      <svg class="heroseal"><use href="#seal"/></svg>
+      <div class="inner">
+        <div class="tag"><svg viewBox="0 0 24 24" fill="#3C2715"><path d="M12 2l2.4 6.9H22l-6 4.4 2.3 7L12 16.8 5.7 20.3 8 13.3l-6-4.4h7.6z"/></svg>国家级非物质文化遗产</div>
+        <div>
+          <h1>苗韻千年</h1>
+          <div class="en">MIAO EMBROIDERY</div>
+          <div class="slo">一针一纹 · 蝴蝶妈妈孕育万物生机</div>
+        </div>
+        <div class="foot">
+          <div class="chip"><span class="dt">2月19日</span><span>·</span><span class="wx">☀ 晴 12°-19°</span></div>
+          <div class="dots"><i class="on"></i><i></i><i></i></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 快捷两栏 -->
+    <div class="duo">
+      <div class="c a">
+        <div class="t">蝴蝶妈妈</div>
+        <div class="s">AI 智能助手 · 听她讲故事</div>
+        <span class="pill">点我对话 ›</span>
+        <svg class="ic" style="color:rgba(255,255,255,.9)"><use href="#fly"/></svg>
+      </div>
+      <div class="c b">
+        <div class="t">明信片定制</div>
+        <div class="s">三步做一张苗绣明信片</div>
+        <span class="pill">快速制作 ›</span>
+        <svg class="ic" style="color:var(--c-ochre)"><use href="#card"/></svg>
+      </div>
+    </div>
+
+    <!-- 今日纹语 -->
+    <div class="quote">
+      <div class="bar"></div>
+      <div class="lb">今日纹语</div>
+      <div class="tx">蝴蝶妈妈，孕育万物生机</div>
+    </div>
+
+    <!-- 探索 -->
+    <div class="sec"><h2><span class="br">「</span>探索苗绣<span class="br">」</span></h2><div class="sub">苗绣世界 · 一键直达</div></div>
+    <div class="grid">
+      <div class="gitem"><div class="tile"><svg style="color:var(--c-sha)"><use href="#fly"/></svg></div><div class="gt">蝴蝶妈妈</div></div>
+      <div class="gitem"><div class="tile"><svg style="color:var(--c-ochre)"><use href="#tuan"/></svg></div><div class="gt">纹样库</div></div>
+      <div class="gitem"><div class="tile"><svg style="color:var(--c-ochre)"><use href="#card"/></svg></div><div class="gt">明信片定制</div></div>
+      <div class="gitem"><div class="tile"><svg style="color:var(--c-ochre)"><use href="#scan"/></svg></div><div class="gt">扫码识纹</div></div>
+      <div class="gitem"><div class="tile"><svg style="color:var(--c-ochre)"><use href="#shop"/></svg></div><div class="gt">文创商店</div></div>
+      <div class="gitem"><div class="tile"><svg style="color:var(--c-ochre)"><use href="#book"/></svg></div><div class="gt">苗族故事</div></div>
+    </div>
+
+    <!-- 每日精选 -->
+    <div class="sec"><h2><span class="br">「</span>每日精选<span class="br">」</span></h2><div class="sub">苗绣纹样 · 听见故事</div></div>
+    <div class="hscroll">
+      <div class="pcard"><div class="art" style="background:linear-gradient(150deg,#F3DFC0,#E3C79A)"><svg style="color:#9A5F2C"><use href="#fly"/></svg></div>
+        <div class="meta"><div class="pn">蝴蝶妈妈</div><div class="pd">枫木心中诞生，孵化人类始祖姜央</div>
+        <div class="pf"><span class="pr"><small>￥</small>29</span><span class="go">看故事</span></div></div></div>
+      <div class="pcard"><div class="art" style="background:linear-gradient(150deg,#E7D2AE,#CDA976)"><svg style="color:#6B4A2F"><use href="#dragon"/></svg></div>
+        <div class="meta"><div class="pn">牛角龙</div><div class="pd">守护稻田的朋友，比汉龙更像人间邻居</div>
+        <div class="pf"><span class="pr"><small>￥</small>39</span><span class="go">看故事</span></div></div></div>
+      <div class="pcard"><div class="art" style="background:linear-gradient(150deg,#EAD9BC,#D2B98C)"><svg style="color:#9A5F2C"><use href="#sun"/></svg></div>
+        <div class="meta"><div class="pn">铜鼓太阳</div><div class="pd">苗寨的心跳，鼓面太阳纹是古人的历法</div>
+        <div class="pf"><span class="pr"><small>￥</small>35</span><span class="go">看故事</span></div></div></div>
+      <div class="pcard"><div class="art" style="background:linear-gradient(150deg,#F0E0C6,#DBC096)"><svg style="color:#9A5F2C"><use href="#tuan"/></svg></div>
+        <div class="meta"><div class="pn">墨染团花</div><div class="pd">新娘衣袖上的祝福，天地圆满家人团圆</div>
+        <div class="pf"><span class="pr"><small>￥</small>22</span><span class="go">看故事</span></div></div></div>
+    </div>
+
+    <!-- AI 助手 丝丝 -->
+    <div class="ai">
+      <svg class="pat" preserveAspectRatio="xMidYMid slice"><use href="#sun"/></svg>
+      <div class="name">丝语智答</div>
+      <div class="body">
+        <div class="hi">Hi～我是丝丝</div>
+        <div class="bub">想知道蝴蝶妈妈、苗龙、铜鼓的故事吗？点我，陪你读懂每一针每一纹。</div>
+        <span class="cta">进入对话 ›</span>
+      </div>
+      <img class="girl" src="../images/ip/ip-girl-full.png" alt="丝丝">
+    </div>
+
+    <!-- 文创故事 -->
+    <div class="sec"><h2><span class="br">「</span>苗韵手记<span class="br">」</span></h2><div class="sub">把苗绣带回家</div></div>
+    <div class="story">
+      <div class="pic"><svg style="color:var(--c-gold)"><use href="#fly"/></svg></div>
+      <div class="info">
+        <div class="stt">文化对话盒</div><div class="sl"></div>
+        <div class="stx">内含苗绣针法手册、绣线、绣针与张样，从锁绣的第一针开始，亲手绣一片蝶纹叶子——慢慢来，针脚不齐才是手工的温度。</div>
+        <span class="more">进入文创商店 ›</span>
+      </div>
+    </div>
+
+  </div></div>
+
+  <!-- TabBar -->
+  <div class="tabbar">
+    <div class="tab on"><svg style="color:var(--c-brown)"><use href="#fly"/></svg><span>首页</span></div>
+    <div class="tab"><svg style="color:var(--c-sub)" fill="none" stroke="currentColor"><use href="#tuan"/></svg><span>纹样库</span></div>
+    <div class="tab"><svg style="color:var(--c-sub)"><use href="#shop"/></svg><span>文创</span></div>
+    <div class="tab"><svg style="color:var(--c-sub)" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5"><circle cx="50" cy="36" r="16"/><path d="M22 82 a28 24 0 0 1 56 0" stroke-linecap="round"/></svg><span>我的</span></div>
+  </div>
+</div>
+
+<div class="cap" style="font-size:12px;color:#6f5d46">↑ 滚动查看完整首页 · 全部图形为可部署矢量纹样（非占位图）</div>
+</body>
+</html>
