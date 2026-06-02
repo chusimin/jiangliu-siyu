@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>江流丝语 · 纹样库预览</title>
+<link rel="stylesheet" href="proto.css">
 <style>
 :root{
   --c-brown:#6B4A2F; --c-brown-deep:#3C2715; --c-ochre:#B5763A;
@@ -17,34 +18,9 @@
   --sh-card:0 8px 22px rgba(107,74,47,.10);
   --sh-float:0 7px 15px rgba(60,39,21,.30);
 }
-*{margin:0;padding:0;box-sizing:border-box;-webkit-font-smoothing:antialiased;}
-body{
-  font-family:var(--sans);
-  background:#2a211a radial-gradient(circle at 30% 20%,#3a2c20,#1a140f);
-  min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:48px 20px;gap:18px;
-}
-.cap{color:#c9b48f;font-family:var(--serif);letter-spacing:3px;font-size:15px;text-align:center;}
-.cap small{display:block;color:#7d6b52;font-size:11px;letter-spacing:1px;margin-top:4px;font-family:var(--sans);}
 
-/* 手机外壳 */
-.phone{width:393px;background:var(--c-cream);border-radius:46px;
-  box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 11px #14100c,0 0 0 13px #2c2118;overflow:hidden;position:relative;}
-.statusbar{height:50px;display:flex;align-items:center;justify-content:space-between;
-  padding:0 30px 0 34px;font-size:15px;font-weight:600;color:var(--c-text);position:relative;z-index:5;}
-.statusbar .r{display:flex;align-items:center;gap:7px;}
-.island{position:absolute;top:11px;left:50%;transform:translateX(-50%);width:108px;height:30px;background:#000;border-radius:18px;}
-.sig{display:flex;gap:2px;align-items:flex-end;height:11px;}
-.sig i{width:3px;background:var(--c-text);border-radius:1px;}
-.sig i:nth-child(1){height:4px}.sig i:nth-child(2){height:6px}.sig i:nth-child(3){height:8px}.sig i:nth-child(4){height:11px}
-.bat{width:25px;height:12px;border:1.5px solid var(--c-text);border-radius:3px;position:relative;padding:1.5px;}
-.bat::after{content:"";position:absolute;right:-3px;top:3px;width:2px;height:5px;background:var(--c-text);border-radius:0 1px 1px 0;}
-.bat i{display:block;height:100%;width:75%;background:var(--c-text);border-radius:1px;}
-
-/* 滚动区 */
-.screen{min-height:770px;position:relative;background:var(--c-cream);overflow-y:auto;}
-.screen::-webkit-scrollbar{display:none;}
-/* 背景祥云角饰 */
-.screen::before{
+/* 滚动区背景祥云角饰 */
+.pf-scroll::before{
   content:"";position:absolute;top:0;right:0;width:220px;height:120px;z-index:0;opacity:.45;pointer-events:none;
   background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='120'><g fill='none' stroke='%23B5763A' stroke-width='2' opacity='.5'><path d='M10 60 q20 -26 44 -10 q10 -22 36 -8 q26 -14 40 10 q24 -6 30 18'/><path d='M30 80 q16 -16 34 -6'/></g></svg>") no-repeat right 0 top 8px;
 }
@@ -127,24 +103,19 @@ body{
 .foot-divider{width:100%;height:1px;background-image:repeating-linear-gradient(90deg,var(--c-gold) 0 8px,transparent 8px 13px);opacity:.45;}
 .foot-count{font-size:11px;color:var(--c-sub);letter-spacing:1px;font-family:var(--en);font-style:italic;}
 
-/* TabBar */
-.tabbar{height:74px;background:rgba(251,246,236,.97);backdrop-filter:blur(10px);
-  border-top:1px solid var(--c-line);display:flex;padding-bottom:6px;position:relative;}
-.tabbar::before{content:"";position:absolute;top:0;left:8px;right:8px;height:1px;
-  background:repeating-linear-gradient(90deg,var(--c-gold) 0 5px,transparent 5px 8px);opacity:.5;}
+/* TabBar（复用 home 样式）*/
+.tabbar{height:74px;background:rgba(251,246,236,.97);border-top:1px solid var(--c-line);display:flex;padding-bottom:6px;position:relative;}
+.tabbar::before{content:"";position:absolute;top:0;left:16px;right:16px;height:2px;background:repeating-linear-gradient(90deg,var(--c-gold) 0 10px,transparent 10px 16px);opacity:.5;}
 .tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;}
-.tab img{width:26px;height:26px;opacity:.45;}
+.tab svg{width:26px;height:26px;color:var(--c-sub);}
 .tab span{font-size:11px;letter-spacing:1px;color:var(--c-sub);}
-.tab.on img{opacity:1;filter:invert(35%) sepia(50%) saturate(500%) hue-rotate(330deg);}
+.tab.on svg{color:var(--c-ochre);}
 .tab.on span{color:var(--c-brown);font-weight:600;}
 </style>
 </head>
 <body>
-<div class="cap">江流丝语 · 纹样库（暖棕国风 · VI迭代版）
-  <small>自定义沉浸头 · 分类筛选 · 纹样网格2列 · 纹样art色块</small>
-</div>
 
-<!-- SVG 图形库（内联） -->
+<!-- SVG 图形库（内联）-->
 <svg width="0" height="0" style="position:absolute"><defs>
   <!-- 搜索 -->
   <symbol id="search" viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round"><circle cx="44" cy="44" r="26"/><path d="M64 64 L82 82"/></g></symbol>
@@ -164,179 +135,173 @@ body{
   <symbol id="sun" viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="50" cy="50" r="46"/><circle cx="50" cy="50" r="38"/><circle cx="50" cy="50" r="24"/></g><g fill="currentColor"><circle cx="50" cy="50" r="9"/><g id="ray"><path d="M50 41 L46 24 L50 14 L54 24 Z"/></g><use href="#ray" transform="rotate(45 50 50)"/><use href="#ray" transform="rotate(90 50 50)"/><use href="#ray" transform="rotate(135 50 50)"/><use href="#ray" transform="rotate(180 50 50)"/><use href="#ray" transform="rotate(225 50 50)"/><use href="#ray" transform="rotate(270 50 50)"/><use href="#ray" transform="rotate(315 50 50)"/></g></symbol>
   <!-- 鱼跃 fish -->
   <symbol id="fish" viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M20 70 Q34 30 60 24 Q82 20 84 40 Q86 60 64 70 Q42 82 20 70Z"/><path d="M20 70 Q10 56 16 44"/><path d="M48 36 Q54 30 60 36"/></g><circle cx="70" cy="38" r="4" fill="currentColor"/></symbol>
+  <!-- tabbar：铜鼓（首页）-->
+  <symbol id="drum" viewBox="0 0 100 100"><ellipse cx="50" cy="30" rx="22" ry="7" fill="none" stroke="currentColor" stroke-width="4"/><path d="M28 30 L34 74 a16 6 0 0 0 32 0 L72 30" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><path d="M34 48 H66 M33 60 H67" stroke="currentColor" stroke-width="2.6"/><path d="M26 34 l-7 8 M74 34 l7 8" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></symbol>
+  <!-- tabbar：购物袋（文创商店）-->
+  <symbol id="bag" viewBox="0 0 100 100"><path d="M28 42 H72 L67 80 H33Z" fill="none" stroke="currentColor" stroke-width="4.4" stroke-linejoin="round"/><path d="M40 42 V34 a10 10 0 0 1 20 0 V42" fill="none" stroke="currentColor" stroke-width="4.4"/><path d="M50 54 l7 7 -7 7 -7 -7Z" fill="currentColor"/></symbol>
+  <!-- tabbar：人（我的）-->
+  <symbol id="person" viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><circle cx="50" cy="36" r="16"/><path d="M22 82 a28 24 0 0 1 56 0"/></g></symbol>
 </defs></svg>
 
-<div class="phone">
-  <!-- 状态栏 -->
-  <div class="statusbar"><span>9:41</span><div class="island"></div>
-    <div class="r"><div class="sig"><i></i><i></i><i></i><i></i></div><span style="font-size:12px;font-weight:700">5G</span><div class="bat"><i></i></div></div>
-  </div>
+<div class="pf-device">
+  <div class="pf-notch"></div>
+  <div class="pf-screen">
+    <div class="pf-statusbar"></div>
+    <div class="pf-scroll">
+      <div class="wrap">
 
-  <div class="screen">
-    <div class="wrap">
-
-      <!-- 自定义头 -->
-      <div class="pat-nav">
-        <div class="pat-nav-inner">
-          <div class="nav-left">
-            <div class="nav-bar"></div>
-            <span class="nav-title">纹样大全</span>
-            <span class="nav-title-en">Pattern Library</span>
-          </div>
-          <div class="nav-search">
-            <svg viewBox="0 0 100 100"><use href="#search"/></svg>
-          </div>
-        </div>
-      </div>
-
-      <!-- 分类横排 -->
-      <div class="cat-scroll">
-        <div class="cat-tab on">全部</div>
-        <div class="cat-tab">蝶纹</div>
-        <div class="cat-tab">龙纹</div>
-        <div class="cat-tab">花鸟</div>
-        <div class="cat-tab">几何</div>
-        <div class="cat-tab">图腾</div>
-      </div>
-
-      <!-- 纹样网格 -->
-      <div class="pat-grid">
-
-        <!-- 蝴蝶妈妈 -->
-        <div class="pat-card">
-          <div class="pat-art butterfly">
-            <svg width="70" height="70" style="color:#F3EBDD"><use href="#fly"/></svg>
-            <div class="pat-price">¥29</div>
-          </div>
-          <div class="pat-info">
-            <div class="pat-name">蝴蝶妈妈</div>
-            <div class="pat-story">苗族创世神话中，蝴蝶妈妈从枫木心中诞生，孵化十二枚蛋</div>
-            <div class="pat-cta"><span>看故事</span><svg viewBox="0 0 100 100"><use href="#chev"/></svg></div>
+        <!-- 自定义头 -->
+        <div class="pat-nav">
+          <div class="pat-nav-inner">
+            <div class="nav-left">
+              <div class="nav-bar"></div>
+              <span class="nav-title">纹样大全</span>
+              <span class="nav-title-en">Pattern Library</span>
+            </div>
+            <div class="nav-search" data-nav="toast:搜索功能正式版上线后开放，敬请期待 ❖">
+              <svg viewBox="0 0 100 100"><use href="#search"/></svg>
+            </div>
           </div>
         </div>
 
-        <!-- 锦领蝶舞 -->
-        <div class="pat-card">
-          <div class="pat-art butterfly">
-            <svg width="70" height="70" style="color:#F3EBDD"><use href="#fly"/></svg>
-            <div class="pat-price">¥19</div>
-          </div>
-          <div class="pat-info">
-            <div class="pat-name">锦领蝶舞</div>
-            <div class="pat-story">苗家盛装领口常见的蝶舞纹，彩蝶成双，寓意姻缘相伴</div>
-            <div class="pat-cta"><span>看故事</span><svg viewBox="0 0 100 100"><use href="#chev"/></svg></div>
-          </div>
+        <!-- 分类横排（页内筛选，不加 data-nav）-->
+        <div class="cat-scroll">
+          <div class="cat-tab on">全部</div>
+          <div class="cat-tab">蝶纹</div>
+          <div class="cat-tab">龙纹</div>
+          <div class="cat-tab">花鸟</div>
+          <div class="cat-tab">几何</div>
+          <div class="cat-tab">图腾</div>
         </div>
 
-        <!-- 牛角龙 -->
-        <div class="pat-card">
-          <div class="pat-art dragon">
-            <svg width="70" height="70" style="color:#F3EBDD"><use href="#dragon"/></svg>
-            <div class="pat-price">¥39</div>
+        <!-- 纹样网格 -->
+        <div class="pat-grid">
+
+          <!-- 蝴蝶妈妈 -->
+          <div class="pat-card" data-nav="pattern-detail">
+            <div class="pat-art butterfly">
+              <svg width="70" height="70" style="color:#F3EBDD"><use href="#fly"/></svg>
+              <div class="pat-price">¥29</div>
+            </div>
+            <div class="pat-info">
+              <div class="pat-name">蝴蝶妈妈</div>
+              <div class="pat-story">苗族创世神话中，蝴蝶妈妈从枫木心中诞生，孵化十二枚蛋</div>
+              <div class="pat-cta"><span>看故事</span><svg viewBox="0 0 100 100"><use href="#chev"/></svg></div>
+            </div>
           </div>
-          <div class="pat-info">
-            <div class="pat-name">牛角龙</div>
-            <div class="pat-story">苗家的龙不在天上，在水里、田里。牛角龙是守护稻田的朋友</div>
-            <div class="pat-cta"><span>看故事</span><svg viewBox="0 0 100 100"><use href="#chev"/></svg></div>
+
+          <!-- 锦领蝶舞 -->
+          <div class="pat-card" data-nav="pattern-detail">
+            <div class="pat-art butterfly">
+              <svg width="70" height="70" style="color:#F3EBDD"><use href="#fly"/></svg>
+              <div class="pat-price">¥19</div>
+            </div>
+            <div class="pat-info">
+              <div class="pat-name">锦领蝶舞</div>
+              <div class="pat-story">苗家盛装领口常见的蝶舞纹，彩蝶成双，寓意姻缘相伴</div>
+              <div class="pat-cta"><span>看故事</span><svg viewBox="0 0 100 100"><use href="#chev"/></svg></div>
+            </div>
           </div>
+
+          <!-- 牛角龙 -->
+          <div class="pat-card" data-nav="pattern-detail">
+            <div class="pat-art dragon">
+              <svg width="70" height="70" style="color:#F3EBDD"><use href="#dragon"/></svg>
+              <div class="pat-price">¥39</div>
+            </div>
+            <div class="pat-info">
+              <div class="pat-name">牛角龙</div>
+              <div class="pat-story">苗家的龙不在天上，在水里、田里。牛角龙是守护稻田的朋友</div>
+              <div class="pat-cta"><span>看故事</span><svg viewBox="0 0 100 100"><use href="#chev"/></svg></div>
+            </div>
+          </div>
+
+          <!-- 彩绣回纹 -->
+          <div class="pat-card" data-nav="pattern-detail">
+            <div class="pat-art geometric">
+              <svg width="70" height="70" style="color:#F3EBDD"><use href="#hui"/></svg>
+              <div class="pat-price">¥15</div>
+            </div>
+            <div class="pat-info">
+              <div class="pat-name">彩绣回纹</div>
+              <div class="pat-story">回纹象征绵延不绝，苗人把水波雷电抽象成回环交错的几何线</div>
+              <div class="pat-cta"><span>看故事</span><svg viewBox="0 0 100 100"><use href="#chev"/></svg></div>
+            </div>
+          </div>
+
+          <!-- 青黛菱纹 -->
+          <div class="pat-card" data-nav="pattern-detail">
+            <div class="pat-art geometric">
+              <svg width="70" height="70" style="color:#F3EBDD"><use href="#ling"/></svg>
+              <div class="pat-price">¥15</div>
+            </div>
+            <div class="pat-info">
+              <div class="pat-name">青黛菱纹</div>
+              <div class="pat-story">菱纹来自苗人观察的鱼鳞与稻田，一格一方如祖先开垦的梯田</div>
+              <div class="pat-cta"><span>看故事</span><svg viewBox="0 0 100 100"><use href="#chev"/></svg></div>
+            </div>
+          </div>
+
+          <!-- 墨染团花 -->
+          <div class="pat-card" data-nav="pattern-detail">
+            <div class="pat-art flower">
+              <svg width="70" height="70" style="color:#F3EBDD"><use href="#tuan"/></svg>
+              <div class="pat-price">¥22</div>
+            </div>
+            <div class="pat-info">
+              <div class="pat-name">墨染团花</div>
+              <div class="pat-story">团花是苗绣里最柔情的纹样，天地圆满、家人团圆的祝福</div>
+              <div class="pat-cta"><span>看故事</span><svg viewBox="0 0 100 100"><use href="#chev"/></svg></div>
+            </div>
+          </div>
+
+          <!-- 铜鼓太阳 -->
+          <div class="pat-card" data-nav="pattern-detail">
+            <div class="pat-art totem">
+              <svg width="70" height="70" style="color:#F3EBDD"><use href="#sun"/></svg>
+              <div class="pat-price">¥35</div>
+            </div>
+            <div class="pat-info">
+              <div class="pat-name">铜鼓太阳</div>
+              <div class="pat-story">铜鼓是苗寨的心跳，鼓面太阳纹是古人观天记时的历法</div>
+              <div class="pat-cta"><span>看故事</span><svg viewBox="0 0 100 100"><use href="#chev"/></svg></div>
+            </div>
+          </div>
+
+          <!-- 鱼跃纹 -->
+          <div class="pat-card" data-nav="pattern-detail">
+            <div class="pat-art flower">
+              <svg width="70" height="70" style="color:#F3EBDD"><use href="#fish"/></svg>
+              <div class="pat-price">¥19</div>
+            </div>
+            <div class="pat-info">
+              <div class="pat-name">鱼跃纹</div>
+              <div class="pat-story">鱼在苗绣中象征丰饶与多子，纪念祖先迁徙途中水的恩赐</div>
+              <div class="pat-cta"><span>看故事</span><svg viewBox="0 0 100 100"><use href="#chev"/></svg></div>
+            </div>
+          </div>
+
+        </div><!-- /pat-grid -->
+
+        <!-- 底部装饰 -->
+        <div class="pat-foot">
+          <div class="foot-divider"></div>
+          <span class="foot-count">共 8 枚苗绣纹样 · 持续补录中</span>
         </div>
 
-        <!-- 彩绣回纹 -->
-        <div class="pat-card">
-          <div class="pat-art geometric">
-            <svg width="70" height="70" style="color:#F3EBDD"><use href="#hui"/></svg>
-            <div class="pat-price">¥15</div>
-          </div>
-          <div class="pat-info">
-            <div class="pat-name">彩绣回纹</div>
-            <div class="pat-story">回纹象征绵延不绝，苗人把水波雷电抽象成回环交错的几何线</div>
-            <div class="pat-cta"><span>看故事</span><svg viewBox="0 0 100 100"><use href="#chev"/></svg></div>
-          </div>
-        </div>
+      </div><!-- /wrap -->
+    </div><!-- /pf-scroll -->
 
-        <!-- 青黛菱纹 -->
-        <div class="pat-card">
-          <div class="pat-art geometric">
-            <svg width="70" height="70" style="color:#F3EBDD"><use href="#ling"/></svg>
-            <div class="pat-price">¥15</div>
-          </div>
-          <div class="pat-info">
-            <div class="pat-name">青黛菱纹</div>
-            <div class="pat-story">菱纹来自苗人观察的鱼鳞与稻田，一格一方如祖先开垦的梯田</div>
-            <div class="pat-cta"><span>看故事</span><svg viewBox="0 0 100 100"><use href="#chev"/></svg></div>
-          </div>
-        </div>
-
-        <!-- 墨染团花 -->
-        <div class="pat-card">
-          <div class="pat-art flower">
-            <svg width="70" height="70" style="color:#F3EBDD"><use href="#tuan"/></svg>
-            <div class="pat-price">¥22</div>
-          </div>
-          <div class="pat-info">
-            <div class="pat-name">墨染团花</div>
-            <div class="pat-story">团花是苗绣里最柔情的纹样，天地圆满、家人团圆的祝福</div>
-            <div class="pat-cta"><span>看故事</span><svg viewBox="0 0 100 100"><use href="#chev"/></svg></div>
-          </div>
-        </div>
-
-        <!-- 铜鼓太阳 -->
-        <div class="pat-card">
-          <div class="pat-art totem">
-            <svg width="70" height="70" style="color:#F3EBDD"><use href="#sun"/></svg>
-            <div class="pat-price">¥35</div>
-          </div>
-          <div class="pat-info">
-            <div class="pat-name">铜鼓太阳</div>
-            <div class="pat-story">铜鼓是苗寨的心跳，鼓面太阳纹是古人观天记时的历法</div>
-            <div class="pat-cta"><span>看故事</span><svg viewBox="0 0 100 100"><use href="#chev"/></svg></div>
-          </div>
-        </div>
-
-        <!-- 鱼跃纹 -->
-        <div class="pat-card">
-          <div class="pat-art flower">
-            <svg width="70" height="70" style="color:#F3EBDD"><use href="#fish"/></svg>
-            <div class="pat-price">¥19</div>
-          </div>
-          <div class="pat-info">
-            <div class="pat-name">鱼跃纹</div>
-            <div class="pat-story">鱼在苗绣中象征丰饶与多子，纪念祖先迁徙途中水的恩赐</div>
-            <div class="pat-cta"><span>看故事</span><svg viewBox="0 0 100 100"><use href="#chev"/></svg></div>
-          </div>
-        </div>
-
-      </div><!-- /pat-grid -->
-
-      <!-- 底部装饰 -->
-      <div class="pat-foot">
-        <div class="foot-divider"></div>
-        <span class="foot-count">共 8 枚苗绣纹样 · 持续补录中</span>
-      </div>
-
-    </div><!-- /wrap -->
-  </div><!-- /screen -->
-
-  <!-- TabBar -->
-  <div class="tabbar">
-    <div class="tab">
-      <img src="../images/svg/tab-home.svg" alt="首页">
-      <span>首页</span>
+    <!-- TabBar -->
+    <div class="pf-tabbar tabbar">
+      <div class="tab" data-nav="tab:home"><svg><use href="#drum"/></svg><span>首页</span></div>
+      <div class="tab on"><svg><use href="#tuan"/></svg><span>纹样库</span></div>
+      <div class="tab" data-nav="tab:shop"><svg><use href="#bag"/></svg><span>文创商店</span></div>
+      <div class="tab" data-nav="tab:profile"><svg><use href="#person"/></svg><span>我的</span></div>
     </div>
-    <div class="tab on">
-      <img src="../images/svg/tab-pattern-on.svg" alt="纹样库">
-      <span>纹样库</span>
-    </div>
-    <div class="tab">
-      <img src="../images/svg/tab-shop.svg" alt="文创商店">
-      <span>文创商店</span>
-    </div>
-    <div class="tab">
-      <img src="../images/svg/tab-mine.svg" alt="我的">
-      <span>我的</span>
-    </div>
-  </div>
-</div><!-- /phone -->
+  </div><!-- /pf-screen -->
+</div><!-- /pf-device -->
 
+<script src="proto.js"></script>
 </body>
 </html>

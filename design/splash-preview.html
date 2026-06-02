@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>江流丝语 · 开始页设计预览</title>
+<link rel="stylesheet" href="proto.css">
 <style>
 :root{
   --c-brown:#6B4A2F; --c-brown-deep:#3C2715; --c-ochre:#B5763A;
@@ -13,42 +14,11 @@
   --sans:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
   --en:"Times New Roman","Georgia",serif;
 }
-*{margin:0;padding:0;box-sizing:border-box;-webkit-font-smoothing:antialiased;}
-body{
-  font-family:var(--sans);
-  background:#2a211a radial-gradient(circle at 30% 20%,#3a2c20,#1a140f);
-  min-height:100vh;display:flex;flex-direction:column;align-items:center;
-  padding:48px 20px;gap:18px;
-}
-.cap{color:#c9b48f;font-family:var(--serif);letter-spacing:3px;font-size:15px;text-align:center;}
-.cap small{display:block;color:#7d6b52;font-size:11px;letter-spacing:1px;margin-top:4px;font-family:var(--sans);}
 
-/* ===== 手机外壳 ===== */
-.phone{
-  width:393px;
-  border-radius:46px;
-  box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 11px #14100c,0 0 0 13px #2c2118;
-  overflow:hidden;position:relative;
-}
-.statusbar{
-  position:absolute;top:0;left:0;right:0;
-  height:50px;display:flex;align-items:center;justify-content:space-between;
-  padding:0 30px 0 34px;font-size:15px;font-weight:600;color:rgba(255,255,255,.85);
-  z-index:10;
-}
-.statusbar .r{display:flex;align-items:center;gap:7px;}
-.island{position:absolute;top:11px;left:50%;transform:translateX(-50%);width:108px;height:30px;background:#000;border-radius:18px;}
-.sig{display:flex;gap:2px;align-items:flex-end;height:11px;}
-.sig i{width:3px;background:rgba(255,255,255,.85);border-radius:1px;}
-.sig i:nth-child(1){height:4px}.sig i:nth-child(2){height:6px}.sig i:nth-child(3){height:8px}.sig i:nth-child(4){height:11px}
-.bat{width:25px;height:12px;border:1.5px solid rgba(255,255,255,.85);border-radius:3px;position:relative;padding:1.5px;}
-.bat::after{content:"";position:absolute;right:-3px;top:3px;width:2px;height:5px;background:rgba(255,255,255,.85);border-radius:0 1px 1px 0;}
-.bat i{display:block;height:100%;width:75%;background:rgba(255,255,255,.85);border-radius:1px;}
-
-/* ===== 启动屏主体 ===== */
+/* ===== 启动屏主体（铺满 pf-scroll）===== */
 .splash{
-  width:393px;
-  height:852px;
+  width:100%;
+  min-height:100%;
   position:relative;
   overflow:hidden;
   display:flex;align-items:center;justify-content:center;
@@ -141,9 +111,7 @@ body{
   border:1.5px solid var(--c-gold);
   background:rgba(200,168,107,.08);
   box-shadow:inset 0 0 0 0.5px rgba(200,168,107,.25),0 8px 18px rgba(107,74,47,.18);
-  cursor:pointer;transition:transform .12s;
 }
-.btn-enter:hover{transform:scale(.98);}
 .btn-text{
   font-family:var(--serif);font-size:16px;font-weight:600;
   color:var(--c-brown);letter-spacing:3px;
@@ -172,83 +140,81 @@ body{
 </style>
 </head>
 <body>
-<div class="cap">江流丝语 · 开始页（暖棕国风 · 苗绣沉浸式启动屏）<small>满版纹样背景 · 圆形蝶形 Logo · 竖排衬线大字 · 描金胶囊按钮</small></div>
+<!-- SVG defs（启动页用不到 symbol，留空壳保持结构一致）-->
+<svg width="0" height="0" style="position:absolute"><defs></defs></svg>
 
-<div class="phone">
-  <!-- 状态栏 -->
-  <div class="statusbar">
-    <span>9:41</span>
-    <div class="island"></div>
-    <div class="r">
-      <div class="sig"><i></i><i></i><i></i><i></i></div>
-      <span style="font-size:12px;font-weight:700">5G</span>
-      <div class="bat"><i></i></div>
-    </div>
-  </div>
+<div class="pf-device">
+  <div class="pf-notch"></div>
+  <div class="pf-screen">
+    <!-- 启动页：无状态栏、无 tabbar -->
+    <div class="pf-scroll">
 
-  <!-- 启动屏 -->
-  <div class="splash">
+      <!-- 启动屏 -->
+      <div class="splash">
 
-    <!-- 背景纹样层 -->
-    <div class="bg-layer">
-      <!-- 四角团花 -->
-      <img class="bg-icon tl" src="../images/svg/tuan.svg" alt="">
-      <img class="bg-icon tr" src="../images/svg/tuan.svg" alt="">
-      <img class="bg-icon bl" src="../images/svg/tuan.svg" alt="">
-      <img class="bg-icon br" src="../images/svg/tuan.svg" alt="">
-      <!-- 居中大太阳纹 -->
-      <img class="bg-center-sun" src="../images/svg/sun.svg" alt="">
-      <!-- 回纹 -->
-      <img class="bg-icon2 tl2" src="../images/svg/hui.svg" alt="">
-      <img class="bg-icon2 tr2" src="../images/svg/hui.svg" alt="">
-      <img class="bg-icon2 bl2" src="../images/svg/hui.svg" alt="">
-      <img class="bg-icon2 br2" src="../images/svg/hui.svg" alt="">
-      <!-- 蝴蝶点缀 -->
-      <img class="bg-fly1" src="../images/svg/fly.svg" alt="">
-      <img class="bg-fly2" src="../images/svg/fly.svg" alt="">
-      <!-- 雷纹线 -->
-      <div class="rain-line"></div>
-      <div class="rain-line-b"></div>
-    </div>
+        <!-- 背景纹样层 -->
+        <div class="bg-layer">
+          <!-- 四角团花 -->
+          <img class="bg-icon tl" src="../images/svg/tuan.svg" alt="">
+          <img class="bg-icon tr" src="../images/svg/tuan.svg" alt="">
+          <img class="bg-icon bl" src="../images/svg/tuan.svg" alt="">
+          <img class="bg-icon br" src="../images/svg/tuan.svg" alt="">
+          <!-- 居中大太阳纹 -->
+          <img class="bg-center-sun" src="../images/svg/sun.svg" alt="">
+          <!-- 回纹 -->
+          <img class="bg-icon2 tl2" src="../images/svg/hui.svg" alt="">
+          <img class="bg-icon2 tr2" src="../images/svg/hui.svg" alt="">
+          <img class="bg-icon2 bl2" src="../images/svg/hui.svg" alt="">
+          <img class="bg-icon2 br2" src="../images/svg/hui.svg" alt="">
+          <!-- 蝴蝶点缀 -->
+          <img class="bg-fly1" src="../images/svg/fly.svg" alt="">
+          <img class="bg-fly2" src="../images/svg/fly.svg" alt="">
+          <!-- 雷纹线 -->
+          <div class="rain-line"></div>
+          <div class="rain-line-b"></div>
+        </div>
 
-    <!-- 中心内容 -->
-    <div class="content">
+        <!-- 中心内容 -->
+        <div class="content">
 
-      <!-- 圆形蝶形 Logo -->
-      <div class="logo-wrap">
-        <img src="../images/logo-butterfly.svg" alt="江流丝语 Logo">
-      </div>
+          <!-- 圆形蝶形 Logo -->
+          <div class="logo-wrap">
+            <img src="../images/logo-butterfly.svg" alt="江流丝语 Logo">
+          </div>
 
-      <!-- 竖排大字 -->
-      <div class="title-col">
-        <span class="tc">江</span>
-        <span class="td">·</span>
-        <span class="tc">流</span>
-        <span class="td">·</span>
-        <span class="tc">丝</span>
-        <span class="td">·</span>
-        <span class="tc">语</span>
-      </div>
+          <!-- 竖排大字 -->
+          <div class="title-col">
+            <span class="tc">江</span>
+            <span class="td">·</span>
+            <span class="tc">流</span>
+            <span class="td">·</span>
+            <span class="tc">丝</span>
+            <span class="td">·</span>
+            <span class="tc">语</span>
+          </div>
 
-      <!-- 英文副标题 -->
-      <div class="en-sub">MIAO EMBROIDERY CULTURE</div>
+          <!-- 英文副标题 -->
+          <div class="en-sub">MIAO EMBROIDERY CULTURE</div>
 
-      <!-- 进入按钮 -->
-      <div class="btn-enter">
-        <span class="btn-text">进入苗绣世界</span>
-        <span class="btn-arrow">›</span>
-      </div>
+          <!-- 进入按钮 -->
+          <div class="btn-enter" data-nav="home">
+            <span class="btn-text">进入苗绣世界</span>
+            <span class="btn-arrow">›</span>
+          </div>
 
-    </div>
+        </div>
 
-    <!-- 底部印章装饰 -->
-    <div class="seal-wrap">
-      <img class="seal-icon" src="../images/svg/tuan.svg" alt="">
-    </div>
+        <!-- 底部印章装饰 -->
+        <div class="seal-wrap">
+          <img class="seal-icon" src="../images/svg/tuan.svg" alt="">
+        </div>
 
-  </div>
-</div>
+      </div><!-- /splash -->
 
-<div class="cap" style="font-size:12px;color:#6f5d46">↑ 393px 手机外壳 · 1px = 2rpx · 暖棕国风开始页</div>
+    </div><!-- /pf-scroll -->
+  </div><!-- /pf-screen -->
+</div><!-- /pf-device -->
+
+<script src="proto.js"></script>
 </body>
 </html>

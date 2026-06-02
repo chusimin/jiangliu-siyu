@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>江流丝语 · 文创商店预览</title>
+<link rel="stylesheet" href="proto.css">
 <style>
 :root{
   --c-brown:#6B4A2F; --c-brown-deep:#3C2715; --c-ochre:#B5763A;
@@ -14,42 +15,24 @@
   --sans:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
   --en:"Times New Roman","Georgia",serif;
 }
-*{margin:0;padding:0;box-sizing:border-box;-webkit-font-smoothing:antialiased;}
-body{font-family:var(--sans);background:#2a211a;
-  min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:48px 20px;gap:18px;}
-.cap{color:#c9b48f;font-family:var(--serif);letter-spacing:3px;font-size:15px;text-align:center;}
-.cap small{display:block;color:#7d6b52;font-size:11px;letter-spacing:1px;margin-top:4px;font-family:var(--sans);}
 
-/* ===== 手机外壳 ===== */
-.phone{width:393px;background:var(--c-cream);border-radius:46px;
-  box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 11px #14100c,0 0 0 13px #2c2118;overflow:hidden;}
-.statusbar{height:50px;display:flex;align-items:center;justify-content:space-between;
-  padding:0 30px 0 34px;font-size:15px;font-weight:600;color:var(--c-text);position:relative;}
-.statusbar .r{display:flex;align-items:center;gap:7px;}
-.island{position:absolute;top:11px;left:50%;transform:translateX(-50%);width:108px;height:30px;background:#000;border-radius:18px;}
-.sig{display:flex;gap:2px;align-items:flex-end;height:11px;}
-.sig i{width:3px;background:var(--c-text);border-radius:1px;}
-.sig i:nth-child(1){height:4px}.sig i:nth-child(2){height:6px}.sig i:nth-child(3){height:8px}.sig i:nth-child(4){height:11px}
-.bat{width:25px;height:12px;border:1.5px solid var(--c-text);border-radius:3px;position:relative;padding:1.5px;}
-.bat::after{content:"";position:absolute;right:-3px;top:3px;width:2px;height:5px;background:var(--c-text);border-radius:0 1px 1px 0;}
-.bat i{display:block;height:100%;width:75%;background:var(--c-text);border-radius:1px;}
+.pf-screen{background:var(--c-cream);}
+.pf-scroll{background:var(--c-cream);}
 
-/* ===== 滚动区 ===== */
-.screen{min-height:770px;background:var(--c-cream);overflow:hidden;position:relative;}
-.screen::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;opacity:.45;
-  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='120'><g fill='none' stroke='%23B5763A' stroke-width='2' opacity='.5'><path d='M10 60 q20 -26 44 -10 q10 -22 36 -8 q26 -14 40 10 q24 -6 30 18'/><path d='M30 80 q16 -16 34 -6'/></g></svg>") no-repeat right 0 top 8px;}
 .wrap{position:relative;z-index:1;padding-bottom:26px;}
+.wrap::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;opacity:.45;
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='120'><g fill='none' stroke='%23B5763A' stroke-width='2' opacity='.5'><path d='M10 60 q20 -26 44 -10 q10 -22 36 -8 q26 -14 40 10 q24 -6 30 18'/><path d='M30 80 q16 -16 34 -6'/></g></svg>") no-repeat right 0 top 8px;}
 
 /* ===== 品牌头 ===== */
 .topbar{display:flex;align-items:center;justify-content:space-between;padding:8px 18px 10px;}
 .brand{display:flex;align-items:center;gap:9px;}
-.logo-img{width:26px;height:26px;}
+.logo-svg{width:26px;height:26px;color:var(--c-ochre);}
 .brand-txt{display:flex;flex-direction:column;gap:1px;}
 .brand-zh{font-family:var(--serif);font-size:18px;color:var(--c-brown);letter-spacing:3px;font-weight:600;line-height:1.2;}
 .brand-en{font-family:var(--en);font-style:italic;font-size:10px;color:var(--c-ochre);letter-spacing:1.5px;}
 .search-btn{width:36px;height:36px;border-radius:50%;background:var(--c-card);
   display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 1px var(--c-line);}
-.search-btn img{width:19px;height:19px;}
+.search-btn svg{width:19px;height:19px;color:var(--c-brown);}
 
 /* ===== 分段 + 搜索栏 ===== */
 .seg-row{display:flex;align-items:center;gap:10px;padding:0 18px 12px;}
@@ -60,14 +43,14 @@ body{font-family:var(--sans);background:#2a211a;
   box-shadow:0 4px 10px rgba(107,74,47,.28);}
 .search-bar{flex:1;display:flex;align-items:center;gap:8px;height:40px;background:#fff;
   border-radius:24px;padding:0 16px;box-shadow:0 3px 10px rgba(107,74,47,.08);border:1px solid var(--c-line);}
-.search-bar img{width:17px;height:17px;flex-shrink:0;}
+.search-bar svg{width:17px;height:17px;color:var(--c-sub);flex-shrink:0;}
 .search-ph{color:#b4a589;font-size:13px;letter-spacing:.5px;}
 
 /* ===== 限时首发条 ===== */
 .promo-band{margin:0 18px 16px;display:flex;align-items:center;gap:8px;
   background:linear-gradient(135deg,#5a3c25,#7a5232 60%,#9a6b3e);
   border-radius:14px;padding:11px 16px;box-shadow:0 6px 16px rgba(107,74,47,.22);}
-.promo-icon{width:22px;height:22px;flex-shrink:0;}
+.promo-icon{width:22px;height:22px;flex-shrink:0;color:var(--c-gold);}
 .promo-txt{flex:1;font-size:13px;color:var(--c-gold);letter-spacing:.5px;line-height:1.4;}
 .promo-arrow{font-size:17px;color:var(--c-gold);opacity:.8;}
 
@@ -92,20 +75,18 @@ body{font-family:var(--sans);background:#2a211a;
 .prod-grid{margin:0 16px;display:grid;grid-template-columns:1fr 1fr;gap:12px;}
 .prod-card{background:var(--c-card);border-radius:16px;overflow:hidden;
   box-shadow:0 8px 22px rgba(107,74,47,.10);border:1px solid var(--c-line);}
-/* art 渐变方块 */
 .prod-art{width:100%;height:140px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;}
 .art-0{background:linear-gradient(140deg,#C0854A,#7a4e28);}
 .art-1{background:linear-gradient(140deg,#8a5a30,#5a3c25);}
 .art-2{background:linear-gradient(140deg,#B5763A,#6B4A2F);}
 .art-3{background:linear-gradient(140deg,#9a6b3e,#4a3020);}
-.art-motif{position:absolute;right:-9px;bottom:-9px;width:90px;height:90px;opacity:.18;}
+.art-motif{position:absolute;right:-9px;bottom:-9px;width:90px;height:90px;opacity:.18;color:var(--c-gold);}
 .art-wrap{width:60px;height:60px;border-radius:18px;
   background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;
   box-shadow:inset 0 0 0 1px rgba(200,168,107,.4),0 6px 14px rgba(0,0,0,.2);}
-.art-wrap img{width:36px;height:36px;}
+.art-wrap svg{width:36px;height:36px;color:rgba(243,235,221,.9);}
 .promo-tag{position:absolute;top:9px;left:9px;padding:3px 8px;background:var(--c-sha);color:#fff;
   font-size:10px;letter-spacing:1px;border-radius:8px;}
-/* 商品信息 */
 .prod-body{padding:10px 12px 12px;}
 .prod-name{font-family:var(--serif);font-size:13px;color:var(--c-brown);letter-spacing:.5px;
   line-height:1.45;font-weight:600;margin-bottom:7px;
@@ -121,214 +102,208 @@ body{font-family:var(--sans);background:#2a211a;
 .foot-en{font-family:var(--en);font-style:italic;font-size:10px;color:var(--c-gold);letter-spacing:1.5px;}
 
 /* ===== TabBar ===== */
-.tabbar{height:56px;background:rgba(251,246,236,.97);border-top:1px solid var(--c-line);
-  display:flex;align-items:stretch;}
-.tab-item{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;}
-.tab-item img{width:26px;height:26px;}
-.tab-txt{font-size:10px;color:var(--c-sub);}
-.tab-on .tab-txt{color:var(--c-brown);font-weight:600;}
-.tab-on img{filter:brightness(0) saturate(100%) invert(26%) sepia(18%) saturate(800%) hue-rotate(355deg);}
+.tabbar{height:74px;background:rgba(251,246,236,.97);border-top:1px solid var(--c-line);display:flex;padding-bottom:6px;position:relative;}
+.tabbar::before{content:"";position:absolute;top:0;left:16px;right:16px;height:2px;background:repeating-linear-gradient(90deg,var(--c-gold) 0 10px,transparent 10px 16px);opacity:.5;}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;}
+.tab svg{width:26px;height:26px;color:var(--c-sub);}
+.tab span{font-size:11px;letter-spacing:1px;color:var(--c-sub);}
+.tab.on svg{color:var(--c-ochre);}
+.tab.on span{color:var(--c-brown);font-weight:600;}
 </style>
 </head>
 <body>
-<p class="cap">江流丝语 · 文创商店<small>shop page · 393px · 暖棕国风</small></p>
 
-<div class="phone">
-  <!-- 状态栏 -->
-  <div class="statusbar">
-    <span>9:41</span>
-    <div class="island"></div>
-    <div class="r">
-      <div class="sig"><i></i><i></i><i></i><i></i></div>
-      <svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 2.5 Q5 0 1 2 Q0 3 1 4 Q4 2 8 4 Q12 2 15 4 Q16 3 15 2 Q11 0 8 2.5Z" fill="#3A2A1C"/><path d="M8 5.5 Q6 4 3 5 Q2 6 3 7 Q5.5 5.5 8 7 Q10.5 5.5 13 7 Q14 6 13 5 Q10 4 8 5.5Z" fill="#3A2A1C"/><path d="M8 8.5 Q6.5 7.5 5 8.5 Q4 9.5 5 10.5 Q6.5 9 8 10 Q9.5 9 11 10.5 Q12 9.5 11 8.5 Q9.5 7.5 8 8.5Z" fill="#3A2A1C"/><circle cx="8" cy="11" r="1" fill="#3A2A1C"/></svg>
-      <div class="bat"><i></i></div>
+<svg width="0" height="0" style="position:absolute"><defs>
+  <symbol id="fly" viewBox="0 0 100 100"><g fill="currentColor"><ellipse cx="50" cy="50" rx="3.4" ry="20"/><circle cx="50" cy="29" r="4.6"/><path d="M47 42 Q18 24 13 44 Q11 62 44 56 Z"/><path d="M53 42 Q82 24 87 44 Q89 62 56 56 Z"/><path d="M47 56 Q22 56 24 76 Q30 90 46 70 Z"/><path d="M53 56 Q78 56 76 76 Q70 90 54 70 Z"/></g><g fill="#FBF6EC" opacity=".5"><circle cx="30" cy="44" r="3.4"/><circle cx="70" cy="44" r="3.4"/></g><path d="M48 26 q-9 -13 -16 -8 M52 26 q9 -13 16 -8" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol>
+  <symbol id="tuan" viewBox="0 0 100 100"><g fill="currentColor"><circle cx="50" cy="50" r="7"/><g id="pet3"><path d="M50 43 Q42 26 50 12 Q58 26 50 43Z"/></g><use href="#pet3" transform="rotate(60 50 50)"/><use href="#pet3" transform="rotate(120 50 50)"/><use href="#pet3" transform="rotate(180 50 50)"/><use href="#pet3" transform="rotate(240 50 50)"/><use href="#pet3" transform="rotate(300 50 50)"/></g><circle cx="50" cy="50" r="40" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 4"/></symbol>
+  <symbol id="search" viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round"><circle cx="44" cy="44" r="26"/><path d="M64 64 L82 82"/></g></symbol>
+  <symbol id="sun" viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="50" cy="50" r="46"/><circle cx="50" cy="50" r="38"/><circle cx="50" cy="50" r="24"/></g><g fill="currentColor"><circle cx="50" cy="50" r="9"/><g id="ray3"><path d="M50 41 L46 24 L50 14 L54 24 Z"/></g><use href="#ray3" transform="rotate(45 50 50)"/><use href="#ray3" transform="rotate(90 50 50)"/><use href="#ray3" transform="rotate(135 50 50)"/><use href="#ray3" transform="rotate(180 50 50)"/><use href="#ray3" transform="rotate(225 50 50)"/><use href="#ray3" transform="rotate(270 50 50)"/><use href="#ray3" transform="rotate(315 50 50)"/></g></symbol>
+  <symbol id="box" viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="4.4" stroke-linejoin="round"><path d="M24 46 H76 V78 H24Z"/><path d="M24 46 L33 30 H67 L76 46"/><path d="M50 30 V78"/></g><path d="M38 60 l6 -7 6 7" fill="none" stroke="#B22122" stroke-width="3" stroke-linejoin="round"/></symbol>
+  <symbol id="bag" viewBox="0 0 100 100"><path d="M28 42 H72 L67 80 H33Z" fill="none" stroke="currentColor" stroke-width="4.4" stroke-linejoin="round"/><path d="M40 42 V34 a10 10 0 0 1 20 0 V42" fill="none" stroke="currentColor" stroke-width="4.4"/><path d="M50 54 l7 7 -7 7 -7 -7Z" fill="currentColor"/></symbol>
+  <symbol id="heart" viewBox="0 0 100 100"><path d="M50 80 C18 56 16 34 31 27 C42 21 50 31 50 40 C50 31 58 21 69 27 C84 34 82 56 50 80Z" fill="none" stroke="currentColor" stroke-width="5"/><path d="M40 50 q10 -10 20 0" fill="none" stroke="#B22122" stroke-width="2.6" stroke-dasharray="3 3"/></symbol>
+  <symbol id="drum" viewBox="0 0 100 100"><ellipse cx="50" cy="30" rx="22" ry="7" fill="none" stroke="currentColor" stroke-width="4"/><path d="M28 30 L34 74 a16 6 0 0 0 32 0 L72 30" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><path d="M34 48 H66 M33 60 H67" stroke="currentColor" stroke-width="2.6"/><path d="M26 34 l-7 8 M74 34 l7 8" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></symbol>
+  <symbol id="person" viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><circle cx="50" cy="36" r="16"/><path d="M22 82 a28 24 0 0 1 56 0"/></g></symbol>
+</defs></svg>
+
+<div class="pf-device">
+  <div class="pf-notch"></div>
+  <div class="pf-screen">
+    <div class="pf-statusbar"></div>
+    <div class="pf-scroll">
+      <div class="wrap">
+
+        <!-- 品牌头 -->
+        <div class="topbar">
+          <div class="brand">
+            <svg class="logo-svg" viewBox="0 0 100 100"><use href="#fly"/></svg>
+            <div class="brand-txt">
+              <span class="brand-zh">文创商店</span>
+              <span class="brand-en">Cultural Creation</span>
+            </div>
+          </div>
+          <div class="search-btn" data-nav="toast:搜索功能正式版上线后开放，敬请期待 ❖">
+            <svg viewBox="0 0 100 100"><use href="#search"/></svg>
+          </div>
+        </div>
+
+        <!-- 分段 + 搜索栏（页内切换，不加 data-nav） -->
+        <div class="seg-row">
+          <div class="seg">
+            <div class="seg-item seg-on">到店</div>
+            <div class="seg-item">邮寄</div>
+          </div>
+          <div class="search-bar" data-nav="toast:搜索功能正式版上线后开放，敬请期待 ❖">
+            <svg viewBox="0 0 100 100"><use href="#search"/></svg>
+            <span class="search-ph">搜索商品 · 纹样 · 礼包…</span>
+          </div>
+        </div>
+
+        <!-- 限时首发条 -->
+        <div class="promo-band" data-nav="shop-detail">
+          <svg class="promo-icon" viewBox="0 0 100 100"><use href="#sun"/></svg>
+          <span class="promo-txt">新品首发 · 文化对话盒 · 蝶语款 · 限时立减 ¥30</span>
+          <span class="promo-arrow">›</span>
+        </div>
+
+        <!-- 分类 tabs（页内切换，不加 data-nav） -->
+        <div class="cat-list">
+          <div class="cat-item cat-on"><span class="cat-txt">推荐</span><div class="cat-line"></div></div>
+          <div class="cat-item"><span class="cat-txt">特色</span></div>
+          <div class="cat-item"><span class="cat-txt">文创</span></div>
+          <div class="cat-item"><span class="cat-txt">工艺品</span></div>
+          <div class="cat-item"><span class="cat-txt">礼包</span></div>
+        </div>
+
+        <!-- 区块标题 -->
+        <div class="sec">
+          <div class="bar"></div>
+          <span class="t">精选文创</span>
+          <span class="en">Miao Crafts</span>
+          <span class="more">共 8 件</span>
+        </div>
+
+        <!-- 商品网格 2列 -->
+        <div class="prod-grid">
+
+          <!-- s001 文化对话盒·蝶语款 -->
+          <div class="prod-card" data-nav="shop-detail">
+            <div class="prod-art art-0">
+              <svg class="art-motif" viewBox="0 0 100 100"><use href="#tuan"/></svg>
+              <div class="art-wrap"><svg viewBox="0 0 100 100"><use href="#box"/></svg></div>
+              <div class="promo-tag">限时</div>
+            </div>
+            <div class="prod-body">
+              <div class="prod-name">文化对话盒 · 蝶语款</div>
+              <div class="price-row"><span class="p-now">¥268</span><span class="p-old">¥298</span></div>
+            </div>
+          </div>
+
+          <!-- s002 文化对话盒·龙纹款 -->
+          <div class="prod-card" data-nav="shop-detail">
+            <div class="prod-art art-0">
+              <svg class="art-motif" viewBox="0 0 100 100"><use href="#tuan"/></svg>
+              <div class="art-wrap"><svg viewBox="0 0 100 100"><use href="#box"/></svg></div>
+              <div class="promo-tag">限时</div>
+            </div>
+            <div class="prod-body">
+              <div class="prod-name">文化对话盒 · 龙纹款</div>
+              <div class="price-row"><span class="p-now">¥268</span><span class="p-old">¥298</span></div>
+            </div>
+          </div>
+
+          <!-- s003 苗绣手提袋·锦领蝶舞 -->
+          <div class="prod-card" data-nav="shop-detail">
+            <div class="prod-art art-1">
+              <svg class="art-motif" viewBox="0 0 100 100"><use href="#fly"/></svg>
+              <div class="art-wrap"><svg viewBox="0 0 100 100"><use href="#bag"/></svg></div>
+            </div>
+            <div class="prod-body">
+              <div class="prod-name">苗绣手提袋 · 锦领蝶舞</div>
+              <div class="price-row"><span class="p-now">¥168</span></div>
+            </div>
+          </div>
+
+          <!-- s004 苗绣手提袋·四姐妹 -->
+          <div class="prod-card" data-nav="shop-detail">
+            <div class="prod-art art-1">
+              <svg class="art-motif" viewBox="0 0 100 100"><use href="#fly"/></svg>
+              <div class="art-wrap"><svg viewBox="0 0 100 100"><use href="#bag"/></svg></div>
+            </div>
+            <div class="prod-body">
+              <div class="prod-name">苗绣手提袋 · 四姐妹</div>
+              <div class="price-row"><span class="p-now">¥198</span></div>
+            </div>
+          </div>
+
+          <!-- s005 明信片套装·锦领蝶舞 -->
+          <div class="prod-card" data-nav="shop-detail">
+            <div class="prod-art art-2">
+              <svg class="art-motif" viewBox="0 0 100 100"><use href="#tuan"/></svg>
+              <div class="art-wrap"><svg viewBox="0 0 100 100"><use href="#heart"/></svg></div>
+            </div>
+            <div class="prod-body">
+              <div class="prod-name">明信片套装 · 锦领蝶舞</div>
+              <div class="price-row"><span class="p-now">¥58</span></div>
+            </div>
+          </div>
+
+          <!-- s006 明信片套装·墨染团花 -->
+          <div class="prod-card" data-nav="shop-detail">
+            <div class="prod-art art-2">
+              <svg class="art-motif" viewBox="0 0 100 100"><use href="#tuan"/></svg>
+              <div class="art-wrap"><svg viewBox="0 0 100 100"><use href="#heart"/></svg></div>
+            </div>
+            <div class="prod-body">
+              <div class="prod-name">明信片套装 · 墨染团花</div>
+              <div class="price-row"><span class="p-now">¥58</span></div>
+            </div>
+          </div>
+
+          <!-- s007 明信片套装·彩绣回纹 -->
+          <div class="prod-card" data-nav="shop-detail">
+            <div class="prod-art art-3">
+              <svg class="art-motif" viewBox="0 0 100 100"><use href="#tuan"/></svg>
+              <div class="art-wrap"><svg viewBox="0 0 100 100"><use href="#heart"/></svg></div>
+            </div>
+            <div class="prod-body">
+              <div class="prod-name">明信片套装 · 彩绣回纹</div>
+              <div class="price-row"><span class="p-now">¥58</span></div>
+            </div>
+          </div>
+
+          <!-- s008 明信片套装·青黛菱纹 -->
+          <div class="prod-card" data-nav="shop-detail">
+            <div class="prod-art art-3">
+              <svg class="art-motif" viewBox="0 0 100 100"><use href="#tuan"/></svg>
+              <div class="art-wrap"><svg viewBox="0 0 100 100"><use href="#heart"/></svg></div>
+            </div>
+            <div class="prod-body">
+              <div class="prod-name">明信片套装 · 青黛菱纹</div>
+              <div class="price-row"><span class="p-now">¥58</span></div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- 页尾 -->
+        <div class="foot-deco">
+          <div class="foot-rule"></div>
+          <span class="foot-txt">非遗文创 · 源自苗寨 · 手工有温度</span>
+          <span class="foot-en">Miao Embroidery · Cultural Heritage</span>
+        </div>
+
+      </div>
+    </div><!-- /pf-scroll -->
+
+    <div class="pf-tabbar tabbar">
+      <div class="tab" data-nav="tab:home"><svg><use href="#drum"/></svg><span>首页</span></div>
+      <div class="tab" data-nav="tab:pattern"><svg><use href="#tuan"/></svg><span>纹样库</span></div>
+      <div class="tab on"><svg><use href="#bag"/></svg><span>文创商店</span></div>
+      <div class="tab" data-nav="tab:profile"><svg><use href="#person"/></svg><span>我的</span></div>
     </div>
-  </div>
+  </div><!-- /pf-screen -->
+</div><!-- /pf-device -->
 
-  <div class="screen">
-    <div class="wrap">
-
-      <!-- 品牌头 -->
-      <div class="topbar">
-        <div class="brand">
-          <img class="logo-img" src="../images/svg/fly.svg" alt="">
-          <div class="brand-txt">
-            <span class="brand-zh">文创商店</span>
-            <span class="brand-en">Cultural Creation</span>
-          </div>
-        </div>
-        <div class="search-btn"><img src="../images/svg/search.svg" alt=""></div>
-      </div>
-
-      <!-- 分段 + 搜索栏 -->
-      <div class="seg-row">
-        <div class="seg">
-          <div class="seg-item seg-on">到店</div>
-          <div class="seg-item">邮寄</div>
-        </div>
-        <div class="search-bar">
-          <img src="../images/svg/search.svg" alt="">
-          <span class="search-ph">搜索商品 · 纹样 · 礼包…</span>
-        </div>
-      </div>
-
-      <!-- 限时首发条 -->
-      <div class="promo-band">
-        <img class="promo-icon" src="../images/svg/sun-gold.svg" alt="">
-        <span class="promo-txt">新品首发 · 文化对话盒 · 蝶语款 · 限时立减 ¥30</span>
-        <span class="promo-arrow">›</span>
-      </div>
-
-      <!-- 分类 tabs -->
-      <div class="cat-list">
-        <div class="cat-item cat-on"><span class="cat-txt">推荐</span><div class="cat-line"></div></div>
-        <div class="cat-item"><span class="cat-txt">特色</span></div>
-        <div class="cat-item"><span class="cat-txt">文创</span></div>
-        <div class="cat-item"><span class="cat-txt">工艺品</span></div>
-        <div class="cat-item"><span class="cat-txt">礼包</span></div>
-      </div>
-
-      <!-- 区块标题 -->
-      <div class="sec">
-        <div class="bar"></div>
-        <span class="t">精选文创</span>
-        <span class="en">Miao Crafts</span>
-        <span class="more">共 8 件</span>
-      </div>
-
-      <!-- 商品网格 2列 -->
-      <div class="prod-grid">
-
-        <!-- s001 文化对话盒·蝶语款 -->
-        <div class="prod-card">
-          <div class="prod-art art-0">
-            <img class="art-motif" src="../images/svg/tuan.svg" alt="">
-            <div class="art-wrap"><img src="../images/svg/box.svg" alt=""></div>
-            <div class="promo-tag">限时</div>
-          </div>
-          <div class="prod-body">
-            <div class="prod-name">文化对话盒 · 蝶语款</div>
-            <div class="price-row"><span class="p-now">¥268</span><span class="p-old">¥298</span></div>
-          </div>
-        </div>
-
-        <!-- s002 文化对话盒·龙纹款 -->
-        <div class="prod-card">
-          <div class="prod-art art-0">
-            <img class="art-motif" src="../images/svg/tuan.svg" alt="">
-            <div class="art-wrap"><img src="../images/svg/box.svg" alt=""></div>
-            <div class="promo-tag">限时</div>
-          </div>
-          <div class="prod-body">
-            <div class="prod-name">文化对话盒 · 龙纹款</div>
-            <div class="price-row"><span class="p-now">¥268</span><span class="p-old">¥298</span></div>
-          </div>
-        </div>
-
-        <!-- s003 苗绣手提袋·锦领蝶舞 -->
-        <div class="prod-card">
-          <div class="prod-art art-1">
-            <img class="art-motif" src="../images/svg/fly.svg" alt="">
-            <div class="art-wrap"><img src="../images/svg/bag.svg" alt=""></div>
-          </div>
-          <div class="prod-body">
-            <div class="prod-name">苗绣手提袋 · 锦领蝶舞</div>
-            <div class="price-row"><span class="p-now">¥168</span></div>
-          </div>
-        </div>
-
-        <!-- s004 苗绣手提袋·四姐妹 -->
-        <div class="prod-card">
-          <div class="prod-art art-1">
-            <img class="art-motif" src="../images/svg/fly.svg" alt="">
-            <div class="art-wrap"><img src="../images/svg/bag.svg" alt=""></div>
-          </div>
-          <div class="prod-body">
-            <div class="prod-name">苗绣手提袋 · 四姐妹</div>
-            <div class="price-row"><span class="p-now">¥198</span></div>
-          </div>
-        </div>
-
-        <!-- s005 明信片套装·锦领蝶舞 -->
-        <div class="prod-card">
-          <div class="prod-art art-2">
-            <img class="art-motif" src="../images/svg/hui.svg" alt="">
-            <div class="art-wrap"><img src="../images/svg/heart.svg" alt=""></div>
-          </div>
-          <div class="prod-body">
-            <div class="prod-name">明信片套装 · 锦领蝶舞</div>
-            <div class="price-row"><span class="p-now">¥58</span></div>
-          </div>
-        </div>
-
-        <!-- s006 明信片套装·墨染团花 -->
-        <div class="prod-card">
-          <div class="prod-art art-2">
-            <img class="art-motif" src="../images/svg/hui.svg" alt="">
-            <div class="art-wrap"><img src="../images/svg/heart.svg" alt=""></div>
-          </div>
-          <div class="prod-body">
-            <div class="prod-name">明信片套装 · 墨染团花</div>
-            <div class="price-row"><span class="p-now">¥58</span></div>
-          </div>
-        </div>
-
-        <!-- s007 明信片套装·彩绣回纹 -->
-        <div class="prod-card">
-          <div class="prod-art art-3">
-            <img class="art-motif" src="../images/svg/hui.svg" alt="">
-            <div class="art-wrap"><img src="../images/svg/heart.svg" alt=""></div>
-          </div>
-          <div class="prod-body">
-            <div class="prod-name">明信片套装 · 彩绣回纹</div>
-            <div class="price-row"><span class="p-now">¥58</span></div>
-          </div>
-        </div>
-
-        <!-- s008 明信片套装·青黛菱纹 -->
-        <div class="prod-card">
-          <div class="prod-art art-3">
-            <img class="art-motif" src="../images/svg/hui.svg" alt="">
-            <div class="art-wrap"><img src="../images/svg/heart.svg" alt=""></div>
-          </div>
-          <div class="prod-body">
-            <div class="prod-name">明信片套装 · 青黛菱纹</div>
-            <div class="price-row"><span class="p-now">¥58</span></div>
-          </div>
-        </div>
-
-      </div>
-
-      <!-- 页尾 -->
-      <div class="foot-deco">
-        <div class="foot-rule"></div>
-        <span class="foot-txt">非遗文创 · 源自苗寨 · 手工有温度</span>
-        <span class="foot-en">Miao Embroidery · Cultural Heritage</span>
-      </div>
-
-    </div>
-  </div>
-
-  <!-- TabBar -->
-  <div class="tabbar">
-    <div class="tab-item">
-      <img src="../images/svg/tab-home.svg" alt="">
-      <span class="tab-txt">首页</span>
-    </div>
-    <div class="tab-item">
-      <img src="../images/svg/tab-pattern.svg" alt="">
-      <span class="tab-txt">纹样库</span>
-    </div>
-    <div class="tab-item tab-on">
-      <img src="../images/svg/tab-shop-on.svg" alt="">
-      <span class="tab-txt">文创商店</span>
-    </div>
-    <div class="tab-item">
-      <img src="../images/svg/tab-mine.svg" alt="">
-      <span class="tab-txt">我的</span>
-    </div>
-  </div>
-</div>
-
+<script src="proto.js"></script>
 </body>
 </html>

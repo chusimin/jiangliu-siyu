@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>江流丝语 · 纹样详情预览</title>
+<link rel="stylesheet" href="proto.css">
 <style>
 :root{
   --c-brown:#6B4A2F; --c-brown-deep:#3C2715; --c-ochre:#B5763A;
@@ -17,37 +18,15 @@
   --sh-card:0 8px 22px rgba(107,74,47,.10);
   --sh-float:0 7px 15px rgba(60,39,21,.30);
 }
-*{margin:0;padding:0;box-sizing:border-box;-webkit-font-smoothing:antialiased;}
-body{
-  font-family:var(--sans);
-  background:#2a211a radial-gradient(circle at 30% 20%,#3a2c20,#1a140f);
-  min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:48px 20px;gap:18px;
-}
-.cap{color:#c9b48f;font-family:var(--serif);letter-spacing:3px;font-size:15px;text-align:center;}
-.cap small{display:block;color:#7d6b52;font-size:11px;letter-spacing:1px;margin-top:4px;font-family:var(--sans);}
 
-/* 手机外壳 */
-.phone{width:393px;background:var(--c-cream);border-radius:46px;
-  box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 11px #14100c,0 0 0 13px #2c2118;overflow:hidden;position:relative;}
-.statusbar{height:50px;display:flex;align-items:center;justify-content:space-between;
-  padding:0 30px 0 34px;font-size:15px;font-weight:600;color:var(--c-text);position:relative;z-index:5;}
-.statusbar .r{display:flex;align-items:center;gap:7px;}
-.island{position:absolute;top:11px;left:50%;transform:translateX(-50%);width:108px;height:30px;background:#000;border-radius:18px;}
-.sig{display:flex;gap:2px;align-items:flex-end;height:11px;}
-.sig i{width:3px;background:var(--c-text);border-radius:1px;}
-.sig i:nth-child(1){height:4px}.sig i:nth-child(2){height:6px}.sig i:nth-child(3){height:8px}.sig i:nth-child(4){height:11px}
-.bat{width:25px;height:12px;border:1.5px solid var(--c-text);border-radius:3px;position:relative;padding:1.5px;}
-.bat::after{content:"";position:absolute;right:-3px;top:3px;width:2px;height:5px;background:var(--c-text);border-radius:0 1px 1px 0;}
-.bat i{display:block;height:100%;width:75%;background:var(--c-text);border-radius:1px;}
+.pf-screen{background:var(--c-cream);}
+.pf-scroll{background:var(--c-cream);}
 
-/* 滚动区 */
-.screen{min-height:770px;background:var(--c-cream);overflow-y:auto;padding-bottom:80px;position:relative;}
-.screen::-webkit-scrollbar{display:none;}
-.screen::before{
+.wrap{position:relative;z-index:1;}
+.wrap::before{
   content:"";position:absolute;top:0;right:0;width:220px;height:120px;z-index:0;opacity:.4;pointer-events:none;
   background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='120'><g fill='none' stroke='%23B5763A' stroke-width='2' opacity='.5'><path d='M10 60 q20 -26 44 -10 q10 -22 36 -8 q26 -14 40 10 q24 -6 30 18'/><path d='M30 80 q16 -16 34 -6'/></g></svg>") no-repeat right 0 top 8px;
 }
-.wrap{position:relative;z-index:1;}
 
 /* ===== 自定义头 ===== */
 .pd-nav{display:flex;align-items:center;justify-content:space-between;padding:6px 18px 10px;}
@@ -66,7 +45,6 @@ body{
   display:flex;align-items:center;justify-content:center;
   background:linear-gradient(150deg,#8a3a20,#4a1808);
 }
-/* 斜纹底纹 */
 .pd-hero::before{
   content:"";position:absolute;inset:0;
   background-image:repeating-linear-gradient(45deg,transparent 0 25px,rgba(200,168,107,.04) 25px 26px);
@@ -170,11 +148,14 @@ body{
 .pd-bar{
   background:rgba(251,246,236,.97);border-top:1px solid var(--c-line);
   display:flex;align-items:center;gap:9px;padding:9px 16px 16px;
-  border-radius:0 0 34px 34px;
 }
 .pd-bar-fav,.pd-bar-card{display:flex;flex-direction:column;align-items:center;gap:3px;flex-shrink:0;padding:0 3px;}
-.pd-bar-fav img,.pd-bar-card img{width:23px;height:23px;opacity:.6;}
 .pd-bar-fav span,.pd-bar-card span{font-size:10px;color:var(--c-sub);letter-spacing:.5px;}
+.pd-bar-fav-ic,.pd-bar-card-ic{
+  width:23px;height:23px;opacity:.6;
+  display:flex;align-items:center;justify-content:center;
+}
+.pd-bar-fav-ic svg,.pd-bar-card-ic svg{width:23px;height:23px;color:var(--c-sub);}
 .pd-bar-buy{
   flex:1;height:44px;border-radius:var(--r-xl);
   background:linear-gradient(135deg,#9a3a28,var(--c-sha));color:#fff;
@@ -186,11 +167,7 @@ body{
 </style>
 </head>
 <body>
-<div class="cap">江流丝语 · 纹样详情（暖棕国风 · VI迭代版）
-  <small>自定义头+返回 · 大图art · 双标签条 · 寓意故事 · 纹样相关 · 起源探究 · 更多体验</small>
-</div>
 
-<!-- SVG 图形库 -->
 <svg width="0" height="0" style="position:absolute"><defs>
   <symbol id="back" viewBox="0 0 100 100"><path d="M64 20 L36 50 L64 80" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="search" viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round"><circle cx="44" cy="44" r="26"/><path d="M64 64 L82 82"/></g></symbol>
@@ -201,131 +178,131 @@ body{
   <symbol id="heart" viewBox="0 0 100 100"><path d="M50 80 C18 56 16 34 31 27 C42 21 50 31 50 40 C50 31 58 21 69 27 C84 34 82 56 50 80Z" fill="none" stroke="currentColor" stroke-width="5"/></symbol>
 </defs></svg>
 
-<div class="phone">
-  <!-- 状态栏 -->
-  <div class="statusbar"><span>9:41</span><div class="island"></div>
-    <div class="r"><div class="sig"><i></i><i></i><i></i><i></i></div><span style="font-size:12px;font-weight:700">5G</span><div class="bat"><i></i></div></div>
-  </div>
+<div class="pf-device">
+  <div class="pf-notch"></div>
+  <div class="pf-screen">
+    <div class="pf-statusbar"></div>
+    <div class="pf-scroll">
+      <div class="wrap">
 
-  <div class="screen">
-    <div class="wrap">
-
-      <!-- 自定义头 -->
-      <div class="pd-nav">
-        <div class="pd-nav-back">
-          <svg viewBox="0 0 100 100"><use href="#back"/></svg>
+        <!-- 自定义头（跟随滚动，作为 .pf-scroll 第一个子元素内的第一块） -->
+        <div class="pd-nav">
+          <div class="pd-nav-back" data-nav="back">
+            <svg viewBox="0 0 100 100"><use href="#back"/></svg>
+          </div>
+          <span class="pd-nav-title">纹样介绍</span>
+          <div class="pd-nav-search" data-nav="toast:搜索功能正式版上线后开放，敬请期待 ❖">
+            <svg viewBox="0 0 100 100"><use href="#search"/></svg>
+          </div>
         </div>
-        <span class="pd-nav-title">纹样介绍</span>
-        <div class="pd-nav-search">
-          <svg viewBox="0 0 100 100"><use href="#search"/></svg>
-        </div>
-      </div>
 
-      <!-- 大图 art 卡：蝴蝶妈妈 -->
-      <div class="pd-hero">
-        <svg class="pd-hero-svg" viewBox="0 0 100 100"><use href="#fly"/></svg>
-        <div class="pd-hero-frame"></div>
-        <div class="pd-hero-seal">非遗</div>
-        <div class="pd-hero-name">
-          <span class="pd-hero-zh">蝴蝶妈妈</span>
-          <span class="pd-hero-en">Miaoxiu · 蝶纹</span>
+        <!-- 大图 art 卡：蝴蝶妈妈 -->
+        <div class="pd-hero">
+          <svg class="pd-hero-svg" viewBox="0 0 100 100"><use href="#fly"/></svg>
+          <div class="pd-hero-frame"></div>
+          <div class="pd-hero-seal">非遗</div>
+          <div class="pd-hero-name">
+            <span class="pd-hero-zh">蝴蝶妈妈</span>
+            <span class="pd-hero-en">Miaoxiu · 蝶纹</span>
+          </div>
         </div>
-      </div>
 
-      <!-- 两条标签条 -->
-      <div class="pd-tags">
-        <div class="pd-tag">
-          <span class="pd-tag-label">贵州苗绣：</span>
-          <span class="pd-tag-val">蝴蝶妈妈</span>
+        <!-- 两条标签条 -->
+        <div class="pd-tags">
+          <div class="pd-tag">
+            <span class="pd-tag-label">贵州苗绣：</span>
+            <span class="pd-tag-val">蝴蝶妈妈</span>
+          </div>
+          <div class="pd-tag">
+            <span class="pd-tag-label">所属基元：</span>
+            <span class="pd-tag-val">蝶纹</span>
+          </div>
         </div>
-        <div class="pd-tag">
-          <span class="pd-tag-label">所属基元：</span>
-          <span class="pd-tag-val">蝶纹</span>
+
+        <!-- 寓意故事 -->
+        <div class="sec"><div class="bar"></div><span class="t">寓意 / 故事</span><span class="en">Origin Story</span></div>
+        <div class="pd-story-box">
+          <p class="pd-story">苗族创世神话中，蝴蝶妈妈从枫木心中诞生，孵化十二枚蛋，其中一枚孵出人类始祖姜央。蝶纹因此成为苗绣最神圣的母题——它不是小虫，是祖母、是生命。</p>
         </div>
-      </div>
 
-      <!-- 寓意故事 -->
-      <div class="sec"><div class="bar"></div><span class="t">寓意 / 故事</span><span class="en">Origin Story</span></div>
-      <div class="pd-story-box">
-        <p class="pd-story">苗族创世神话中，蝴蝶妈妈从枫木心中诞生，孵化十二枚蛋，其中一枚孵出人类始祖姜央。蝶纹因此成为苗绣最神圣的母题——它不是小虫，是祖母、是生命。</p>
-      </div>
+        <!-- 纹样相关 -->
+        <div class="sec"><div class="bar"></div><span class="t">纹样相关</span><span class="en">Related Patterns</span></div>
+        <div class="pd-related-grid">
+          <div class="pd-rel-card" data-nav="pattern-detail">
+            <div class="pd-rel-art butterfly">
+              <svg viewBox="0 0 100 100"><use href="#fly"/></svg>
+            </div>
+            <div class="pd-rel-info">
+              <span class="pd-rel-name">锦领蝶舞</span>
+              <span class="pd-rel-cat">蝶纹</span>
+            </div>
+          </div>
+          <div class="pd-rel-card" data-nav="pattern-detail">
+            <div class="pd-rel-art flower">
+              <svg viewBox="0 0 100 100"><use href="#tuan"/></svg>
+            </div>
+            <div class="pd-rel-info">
+              <span class="pd-rel-name">墨染团花</span>
+              <span class="pd-rel-cat">花鸟</span>
+            </div>
+          </div>
+        </div>
 
-      <!-- 纹样相关 -->
-      <div class="sec"><div class="bar"></div><span class="t">纹样相关</span><span class="en">Related Patterns</span></div>
-      <div class="pd-related-grid">
-        <div class="pd-rel-card">
-          <div class="pd-rel-art butterfly">
+        <!-- 起源探究 -->
+        <div class="sec"><div class="bar"></div><span class="t">起源探究</span><span class="en">Origins</span></div>
+        <div class="pd-origin-box">
+          <div class="pd-origin-art">
             <svg viewBox="0 0 100 100"><use href="#fly"/></svg>
           </div>
-          <div class="pd-rel-info">
-            <span class="pd-rel-name">锦领蝶舞</span>
-            <span class="pd-rel-cat">蝶纹</span>
+          <p class="pd-origin-text">蝴蝶妈妈信仰来源于苗族最古老的创世神话。相传远古时期，一棵千年枫树被雷击倒，从树心飞出了蝴蝶妈妈。她与水泡恋爱，生下十二枚蛋，孵化出了世间万物，包括人类始祖姜央。</p>
+        </div>
+
+        <!-- 更多体验 -->
+        <div class="sec"><div class="bar"></div><span class="t">更多体验</span><span class="en">Explore More</span></div>
+        <div class="pd-more-grid">
+          <!-- AI 讲解 -->
+          <div class="pd-more-card pd-more-ai" data-nav="ai-chat">
+            <svg class="pd-more-pat" viewBox="0 0 100 100"><use href="#fly"/></svg>
+            <img class="pd-more-girl" src="../images/ip/ip-girl-full.png" alt="丝丝">
+            <div class="pd-more-body">
+              <span class="pd-more-title">进入AI讲解</span>
+              <span class="pd-more-sub">问问蝴蝶妈妈</span>
+              <span class="pd-more-btn">立即对话 ›</span>
+            </div>
+          </div>
+          <!-- VR 陈列馆 -->
+          <div class="pd-more-card pd-more-vr" data-nav="toast:AI赋能VR陈列馆正式版上线后开放，敬请期待 ❖">
+            <svg class="pd-more-pat2" viewBox="0 0 100 100"><use href="#sun"/></svg>
+            <div class="pd-more-body">
+              <span class="pd-more-title">VR陈列馆</span>
+              <span class="pd-more-sub">沉浸式苗绣展览</span>
+              <span class="pd-more-btn gold">探索展馆 ›</span>
+            </div>
           </div>
         </div>
-        <div class="pd-rel-card">
-          <div class="pd-rel-art flower">
-            <svg viewBox="0 0 100 100"><use href="#tuan"/></svg>
-          </div>
-          <div class="pd-rel-info">
-            <span class="pd-rel-name">墨染团花</span>
-            <span class="pd-rel-cat">花鸟</span>
-          </div>
-        </div>
-      </div>
 
-      <!-- 起源探究 -->
-      <div class="sec"><div class="bar"></div><span class="t">起源探究</span><span class="en">Origins</span></div>
-      <div class="pd-origin-box">
-        <div class="pd-origin-art">
-          <svg viewBox="0 0 100 100"><use href="#fly"/></svg>
-        </div>
-        <p class="pd-origin-text">蝴蝶妈妈信仰来源于苗族最古老的创世神话。相传远古时期，一棵千年枫树被雷击倒，从树心飞出了蝴蝶妈妈。她与水泡恋爱，生下十二枚蛋，孵化出了世间万物，包括人类始祖姜央。</p>
-      </div>
-
-      <!-- 更多体验 -->
-      <div class="sec"><div class="bar"></div><span class="t">更多体验</span><span class="en">Explore More</span></div>
-      <div class="pd-more-grid">
-        <!-- AI 讲解 -->
-        <div class="pd-more-card pd-more-ai">
-          <svg class="pd-more-pat" viewBox="0 0 100 100"><use href="#fly"/></svg>
-          <img class="pd-more-girl" src="../images/ip/ip-girl-full.png" alt="丝丝">
-          <div class="pd-more-body">
-            <span class="pd-more-title">进入AI讲解</span>
-            <span class="pd-more-sub">问问蝴蝶妈妈</span>
-            <span class="pd-more-btn">立即对话 ›</span>
+        <!-- 底部悬浮操作栏（跟随滚动，置于 .pf-scroll 内最底部） -->
+        <div class="pd-bar">
+          <div class="pd-bar-fav">
+            <div class="pd-bar-fav-ic"><svg viewBox="0 0 100 100"><use href="#heart"/></svg></div>
+            <span>收藏</span>
+          </div>
+          <div class="pd-bar-card" data-nav="postcard">
+            <div class="pd-bar-card-ic"><svg viewBox="0 0 100 100"><use href="#heart"/></svg></div>
+            <span>做明信片</span>
+          </div>
+          <div class="pd-bar-buy" data-nav="toast:版权购买正式版上线后开放，敬请期待 ❖">
+            购买版权 · <span class="pd-bar-price">¥29</span>
           </div>
         </div>
-        <!-- VR 陈列馆 -->
-        <div class="pd-more-card pd-more-vr">
-          <svg class="pd-more-pat2" viewBox="0 0 100 100"><use href="#sun"/></svg>
-          <div class="pd-more-body">
-            <span class="pd-more-title">VR陈列馆</span>
-            <span class="pd-more-sub">沉浸式苗绣展览</span>
-            <span class="pd-more-btn gold">探索展馆 ›</span>
-          </div>
-        </div>
-      </div>
 
-      <div style="height:20px;"></div>
+        <div style="height:20px;"></div>
 
-    </div><!-- /wrap -->
-  </div><!-- /screen -->
+      </div><!-- /wrap -->
+    </div><!-- /pf-scroll -->
+  </div><!-- /pf-screen -->
+</div><!-- /pf-device -->
 
-  <!-- 底部悬浮操作栏 -->
-  <div class="pd-bar">
-    <div class="pd-bar-fav">
-      <img src="../images/svg/heart.svg" alt="收藏">
-      <span>收藏</span>
-    </div>
-    <div class="pd-bar-card">
-      <img src="../images/svg/heart.svg" alt="明信片">
-      <span>做明信片</span>
-    </div>
-    <div class="pd-bar-buy">
-      购买版权 · <span class="pd-bar-price">¥29</span>
-    </div>
-  </div>
-</div><!-- /phone -->
-
+<script src="proto.js"></script>
 </body>
 </html>

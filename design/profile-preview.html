@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>江流丝语 · 我的页设计预览</title>
+<title>江流丝语 · 我的</title>
+<link rel="stylesheet" href="proto.css">
 <style>
 :root{
   --c-brown:#6B4A2F; --c-brown-deep:#3C2715; --c-ochre:#B5763A;
@@ -13,30 +14,6 @@
   --serif:"Songti SC","STSong","SimSun",serif;
   --sans:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
 }
-*{margin:0;padding:0;box-sizing:border-box;-webkit-font-smoothing:antialiased;}
-body{font-family:var(--sans);background:#2a211a radial-gradient(circle at 30% 20%,#3a2c20,#1a140f);
-  min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:48px 20px;gap:18px;}
-.cap{color:#c9b48f;font-family:var(--serif);letter-spacing:3px;font-size:15px;text-align:center;}
-.cap small{display:block;color:#7d6b52;font-size:11px;letter-spacing:1px;margin-top:4px;font-family:var(--sans);}
-
-/* ===== 手机外壳 ===== */
-.phone{width:393px;background:var(--c-cream);border-radius:46px;
-  box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 11px #14100c,0 0 0 13px #2c2118;overflow:hidden;position:relative;}
-.statusbar{height:50px;display:flex;align-items:center;justify-content:space-between;
-  padding:0 30px 0 34px;font-size:15px;font-weight:600;color:#F3EBDD;position:relative;z-index:5;
-  background:linear-gradient(160deg,#3C2715,#5A3C25);}
-.statusbar .r{display:flex;align-items:center;gap:7px;}
-.island{position:absolute;top:11px;left:50%;transform:translateX(-50%);width:108px;height:30px;background:#000;border-radius:18px;}
-.sig{display:flex;gap:2px;align-items:flex-end;height:11px;}
-.sig i{width:3px;background:#F3EBDD;border-radius:1px;}
-.sig i:nth-child(1){height:4px}.sig i:nth-child(2){height:6px}.sig i:nth-child(3){height:8px}.sig i:nth-child(4){height:11px}
-.bat{width:25px;height:12px;border:1.5px solid #F3EBDD;border-radius:3px;position:relative;padding:1.5px;}
-.bat::after{content:"";position:absolute;right:-3px;top:3px;width:2px;height:5px;background:#F3EBDD;border-radius:0 1px 1px 0;}
-.bat i{display:block;height:100%;width:75%;background:#F3EBDD;border-radius:1px;}
-
-/* ===== 滚动区 ===== */
-.screen{min-height:770px;position:relative;background:var(--c-cream);overflow-y:auto;max-height:820px;}
-.screen::-webkit-scrollbar{display:none;}
 
 /* ===== 顶部 banner ===== */
 .pf-banner{
@@ -88,7 +65,7 @@ body{font-family:var(--sans);background:#2a211a radial-gradient(circle at 30% 20
   display:flex;align-items:center;justify-content:center;
   flex-shrink:0;overflow:hidden;
 }
-.pf-avatar img{width:40px;height:40px;}
+.pf-avatar svg{width:40px;height:40px;}
 .pf-user-info{flex:1;min-width:0;}
 .pf-name{
   font-family:var(--serif);font-size:20px;color:var(--c-brown);
@@ -98,7 +75,7 @@ body{font-family:var(--sans);background:#2a211a radial-gradient(circle at 30% 20
   font-family:"Times New Roman",serif;font-size:12px;color:var(--c-sub);
   letter-spacing:1px;margin-top:4px;
 }
-.pf-view-info{display:flex;align-items:center;gap:3px;flex-shrink:0;cursor:pointer;}
+.pf-view-info{display:flex;align-items:center;gap:3px;flex-shrink:0;}
 .pf-view-info span{font-size:11px;color:var(--c-ochre);letter-spacing:.5px;white-space:nowrap;}
 .pf-view-info svg{width:14px;height:14px;opacity:.7;}
 
@@ -110,10 +87,10 @@ body{font-family:var(--sans);background:#2a211a radial-gradient(circle at 30% 20
 }
 .pf-menu-item{
   display:flex;align-items:center;gap:12px;
-  padding:15px 20px;cursor:pointer;
+  padding:15px 20px;
   transition:background .15s;
 }
-.pf-menu-item:hover{background:rgba(107,74,47,.04);}
+.pf-menu-item:active{background:rgba(107,74,47,.06);}
 .pf-menu-divider{height:1px;background:var(--c-line);margin:0 20px;}
 .pf-menu-icon-wrap{
   width:40px;height:40px;border-radius:12px;
@@ -136,11 +113,11 @@ body{font-family:var(--sans);background:#2a211a radial-gradient(circle at 30% 20
 /* 子菜单 */
 .pf-sub-item{
   display:flex;align-items:center;gap:10px;
-  padding:11px 20px;cursor:pointer;
+  padding:11px 20px;
   background:rgba(107,74,47,.025);
   transition:background .15s;
 }
-.pf-sub-item:hover{background:rgba(107,74,47,.05);}
+.pf-sub-item:active{background:rgba(107,74,47,.07);}
 .pf-sub-indent{width:16px;flex-shrink:0;}
 
 /* ===== promo 双卡 ===== */
@@ -148,15 +125,12 @@ body{font-family:var(--sans);background:#2a211a radial-gradient(circle at 30% 20
 .pf-promo-card{
   flex:1;height:100px;border-radius:14px;overflow:hidden;position:relative;
   background:linear-gradient(135deg,#3C2715,#7A5232);
-  box-shadow:0 8px 18px rgba(107,74,47,.2);cursor:pointer;
+  box-shadow:0 8px 18px rgba(107,74,47,.2);
 }
-.pf-promo-card:hover{filter:brightness(1.05);}
+.pf-promo-card:active{filter:brightness(1.08);}
 .pf-promo-motif{
   position:absolute;right:-10px;top:-10px;width:70px;height:70px;opacity:.12;
   color:var(--c-gold);
-}
-.pf-promo-img{
-  position:absolute;right:0;bottom:0;width:65px;height:65px;object-fit:cover;
 }
 .pf-promo-overlay{
   position:absolute;inset:0;
@@ -183,17 +157,13 @@ body{font-family:var(--sans);background:#2a211a radial-gradient(circle at 30% 20
 </style>
 </head>
 <body>
-<div class="cap">江流丝语 · 我的页（暖棕国风 · VI 重绘版）
-  <small>沉浸式banner · 用户卡 · 菜单大卡（含子项）· promo双卡 · TabBar</small>
-</div>
-
 <!-- ===== SVG 图形库 ===== -->
 <svg width="0" height="0" style="position:absolute"><defs>
   <!-- 团花 -->
   <symbol id="tuan" viewBox="0 0 100 100"><g fill="currentColor"><circle cx="50" cy="50" r="7"/><g id="pet"><path d="M50 43 Q42 26 50 12 Q58 26 50 43Z"/></g><use href="#pet" transform="rotate(60 50 50)"/><use href="#pet" transform="rotate(120 50 50)"/><use href="#pet" transform="rotate(180 50 50)"/><use href="#pet" transform="rotate(240 50 50)"/><use href="#pet" transform="rotate(300 50 50)"/></g><circle cx="50" cy="50" r="40" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 4"/></symbol>
   <!-- 蝴蝶妈妈 -->
   <symbol id="fly" viewBox="0 0 100 100"><g fill="currentColor"><ellipse cx="50" cy="50" rx="3.4" ry="20"/><circle cx="50" cy="29" r="4.6"/><path d="M47 42 Q18 24 13 44 Q11 62 44 56 Z"/><path d="M53 42 Q82 24 87 44 Q89 62 56 56 Z"/><path d="M47 56 Q22 56 24 76 Q30 90 46 70 Z"/><path d="M53 56 Q78 56 76 76 Q70 90 54 70 Z"/></g><path d="M48 26 q-9 -13 -16 -8 M52 26 q9 -13 16 -8" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol>
-  <!-- logo-butterfly (简化版蝶，用于头像显示) -->
+  <!-- logo-butterfly -->
   <symbol id="butterfly-logo" viewBox="0 0 200 200">
     <g transform="translate(100,100)">
       <circle cx="0" cy="-56" r="8" fill="#c8d0dc"/><circle cx="0" cy="-57.5" r="3.2" fill="#1B2A4A"/>
@@ -229,150 +199,141 @@ body{font-family:var(--sans);background:#2a211a radial-gradient(circle at 30% 20
   <symbol id="person" viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><circle cx="50" cy="36" r="16"/><path d="M22 82 a28 24 0 0 1 56 0"/></g></symbol>
 </defs></svg>
 
-<div class="phone">
-  <div class="statusbar">
-    <span>9:41</span>
-    <div class="island"></div>
-    <div class="r">
-      <div class="sig"><i></i><i></i><i></i><i></i></div>
-      <span style="font-size:12px;font-weight:700">5G</span>
-      <div class="bat"><i></i></div>
-    </div>
-  </div>
+<div class="pf-device">
+  <div class="pf-notch"></div>
+  <div class="pf-screen dark">
+    <div class="pf-statusbar"></div>
+    <div class="pf-scroll">
 
-  <div class="screen">
-
-    <!-- ① 顶部沉浸式 banner -->
-    <div class="pf-banner">
-      <svg class="pf-banner-motif" style="color:var(--c-gold)"><use href="#tuan"/></svg>
-      <svg class="pf-banner-motif2" style="color:rgba(243,235,221,.8)"><use href="#fly"/></svg>
-      <div class="pf-banner-inner">
-        <div class="pf-banner-title">我的</div>
-        <div class="pf-banner-en">MY PROFILE</div>
-      </div>
-    </div>
-
-    <!-- ② 用户卡 -->
-    <div class="pf-user-card">
-      <div class="pf-avatar">
-        <svg style="width:40px;height:40px;color:#c8d0dc"><use href="#butterfly-logo"/></svg>
-      </div>
-      <div class="pf-user-info">
-        <div class="pf-name">江苗绣友</div>
-        <div class="pf-id">ID：1234567890</div>
-      </div>
-      <div class="pf-view-info">
-        <span>查看我的信息</span>
-        <svg class="pf-chevron sub"><use href="#chevron"/></svg>
-      </div>
-    </div>
-
-    <!-- ③ 菜单大卡 -->
-    <div class="pf-menu-card">
-
-      <!-- 我的券包 -->
-      <div class="pf-menu-item">
-        <div class="pf-menu-icon-wrap"><svg><use href="#m-wallet"/></svg></div>
-        <span class="pf-menu-text">我的券包</span>
-        <svg class="pf-chevron"><use href="#chevron"/></svg>
-      </div>
-
-      <div class="pf-menu-divider"></div>
-
-      <!-- 我的预约 -->
-      <div class="pf-menu-item">
-        <div class="pf-menu-icon-wrap"><svg><use href="#m-booking"/></svg></div>
-        <span class="pf-menu-text">我的预约</span>
-        <svg class="pf-chevron"><use href="#chevron"/></svg>
-      </div>
-
-      <div class="pf-menu-divider"></div>
-
-      <!-- 我的勋章 -->
-      <div class="pf-menu-item">
-        <div class="pf-menu-icon-wrap"><svg><use href="#m-medal"/></svg></div>
-        <span class="pf-menu-text">我的勋章</span>
-        <svg class="pf-chevron"><use href="#chevron"/></svg>
-      </div>
-
-      <div class="pf-menu-divider"></div>
-
-      <!-- 关于我们 -->
-      <div class="pf-menu-item">
-        <div class="pf-menu-icon-wrap"><svg><use href="#m-about"/></svg></div>
-        <span class="pf-menu-text">关于我们</span>
-        <svg class="pf-chevron"><use href="#chevron"/></svg>
-      </div>
-
-      <!-- 子项：意见反馈 -->
-      <div class="pf-sub-item">
-        <div class="pf-sub-indent"></div>
-        <div class="pf-menu-icon-wrap sub"><svg><use href="#m-feedback"/></svg></div>
-        <span class="pf-menu-text sub">意见反馈</span>
-        <svg class="pf-chevron sub"><use href="#chevron"/></svg>
-      </div>
-
-      <!-- 子项：联系客服 -->
-      <div class="pf-sub-item">
-        <div class="pf-sub-indent"></div>
-        <div class="pf-menu-icon-wrap sub"><svg><use href="#m-service"/></svg></div>
-        <span class="pf-menu-text sub">联系客服</span>
-        <svg class="pf-chevron sub"><use href="#chevron"/></svg>
-      </div>
-
-      <!-- 子项：设置 -->
-      <div class="pf-sub-item">
-        <div class="pf-sub-indent"></div>
-        <div class="pf-menu-icon-wrap sub"><svg><use href="#m-setting"/></svg></div>
-        <span class="pf-menu-text sub">设置</span>
-        <svg class="pf-chevron sub"><use href="#chevron"/></svg>
-      </div>
-
-      <!-- 子项：我的收藏 -->
-      <div class="pf-sub-item">
-        <div class="pf-sub-indent"></div>
-        <div class="pf-menu-icon-wrap sub"><svg><use href="#m-star"/></svg></div>
-        <span class="pf-menu-text sub">我的收藏</span>
-        <svg class="pf-chevron sub"><use href="#chevron"/></svg>
-      </div>
-
-    </div>
-
-    <!-- ④ promo 双卡 -->
-    <div class="pf-promo-row">
-      <!-- 左卡 -->
-      <div class="pf-promo-card">
-        <svg class="pf-promo-motif" style="color:var(--c-gold)"><use href="#tuan"/></svg>
-        <img class="pf-promo-img" src="../images/products/bag-butterfly.png" alt="文创礼">
-        <div class="pf-promo-overlay"></div>
-        <div class="pf-promo-body">
-          <div class="pf-promo-title">传统工艺 匠心好礼</div>
-          <div class="pf-promo-cta">点击了解更多</div>
+      <!-- ① 顶部沉浸式 banner -->
+      <div class="pf-banner">
+        <svg class="pf-banner-motif" style="color:var(--c-gold)"><use href="#tuan"/></svg>
+        <svg class="pf-banner-motif2" style="color:rgba(243,235,221,.8)"><use href="#fly"/></svg>
+        <div class="pf-banner-inner">
+          <div class="pf-banner-title">我的</div>
+          <div class="pf-banner-en">MY PROFILE</div>
         </div>
       </div>
-      <!-- 右卡 -->
-      <div class="pf-promo-card">
-        <svg class="pf-promo-motif" style="color:rgba(243,235,221,.8)"><use href="#fly"/></svg>
-        <img class="pf-promo-img" src="../images/products/box-butterfly.png" alt="工艺盒">
-        <div class="pf-promo-overlay"></div>
-        <div class="pf-promo-body">
-          <div class="pf-promo-title">传统工艺盒</div>
-          <div class="pf-promo-sub">内含绒线、绣绷、苗案卡</div>
+
+      <!-- ② 用户卡 -->
+      <div class="pf-user-card">
+        <div class="pf-avatar">
+          <svg style="width:40px;height:40px;color:#c8d0dc"><use href="#butterfly-logo"/></svg>
+        </div>
+        <div class="pf-user-info">
+          <div class="pf-name">江苗绣友</div>
+          <div class="pf-id">ID：1234567890</div>
+        </div>
+        <div class="pf-view-info" data-nav="toast:个人信息正式版上线后开放，敬请期待 ❖">
+          <span>查看我的信息</span>
+          <svg class="pf-chevron sub"><use href="#chevron"/></svg>
         </div>
       </div>
+
+      <!-- ③ 菜单大卡 -->
+      <div class="pf-menu-card">
+
+        <!-- 我的券包 -->
+        <div class="pf-menu-item" data-nav="toast:我的券包正式版上线后开放，敬请期待 ❖">
+          <div class="pf-menu-icon-wrap"><svg><use href="#m-wallet"/></svg></div>
+          <span class="pf-menu-text">我的券包</span>
+          <svg class="pf-chevron"><use href="#chevron"/></svg>
+        </div>
+
+        <div class="pf-menu-divider"></div>
+
+        <!-- 我的预约 -->
+        <div class="pf-menu-item" data-nav="toast:我的预约正式版上线后开放，敬请期待 ❖">
+          <div class="pf-menu-icon-wrap"><svg><use href="#m-booking"/></svg></div>
+          <span class="pf-menu-text">我的预约</span>
+          <svg class="pf-chevron"><use href="#chevron"/></svg>
+        </div>
+
+        <div class="pf-menu-divider"></div>
+
+        <!-- 我的勋章 -->
+        <div class="pf-menu-item" data-nav="toast:我的勋章正式版上线后开放，敬请期待 ❖">
+          <div class="pf-menu-icon-wrap"><svg><use href="#m-medal"/></svg></div>
+          <span class="pf-menu-text">我的勋章</span>
+          <svg class="pf-chevron"><use href="#chevron"/></svg>
+        </div>
+
+        <div class="pf-menu-divider"></div>
+
+        <!-- 关于我们 -->
+        <div class="pf-menu-item" data-nav="toast:关于我们正式版上线后开放，敬请期待 ❖">
+          <div class="pf-menu-icon-wrap"><svg><use href="#m-about"/></svg></div>
+          <span class="pf-menu-text">关于我们</span>
+          <svg class="pf-chevron"><use href="#chevron"/></svg>
+        </div>
+
+        <!-- 子项：意见反馈 -->
+        <div class="pf-sub-item" data-nav="toast:意见反馈正式版上线后开放，敬请期待 ❖">
+          <div class="pf-sub-indent"></div>
+          <div class="pf-menu-icon-wrap sub"><svg><use href="#m-feedback"/></svg></div>
+          <span class="pf-menu-text sub">意见反馈</span>
+          <svg class="pf-chevron sub"><use href="#chevron"/></svg>
+        </div>
+
+        <!-- 子项：联系客服 -->
+        <div class="pf-sub-item" data-nav="toast:联系客服正式版上线后开放，敬请期待 ❖">
+          <div class="pf-sub-indent"></div>
+          <div class="pf-menu-icon-wrap sub"><svg><use href="#m-service"/></svg></div>
+          <span class="pf-menu-text sub">联系客服</span>
+          <svg class="pf-chevron sub"><use href="#chevron"/></svg>
+        </div>
+
+        <!-- 子项：设置 -->
+        <div class="pf-sub-item" data-nav="toast:设置正式版上线后开放，敬请期待 ❖">
+          <div class="pf-sub-indent"></div>
+          <div class="pf-menu-icon-wrap sub"><svg><use href="#m-setting"/></svg></div>
+          <span class="pf-menu-text sub">设置</span>
+          <svg class="pf-chevron sub"><use href="#chevron"/></svg>
+        </div>
+
+        <!-- 子项：我的收藏 -->
+        <div class="pf-sub-item" data-nav="toast:我的收藏正式版上线后开放，敬请期待 ❖">
+          <div class="pf-sub-indent"></div>
+          <div class="pf-menu-icon-wrap sub"><svg><use href="#m-star"/></svg></div>
+          <span class="pf-menu-text sub">我的收藏</span>
+          <svg class="pf-chevron sub"><use href="#chevron"/></svg>
+        </div>
+
+      </div>
+
+      <!-- ④ promo 双卡 -->
+      <div class="pf-promo-row">
+        <!-- 左卡 -->
+        <div class="pf-promo-card" data-nav="tab:shop">
+          <svg class="pf-promo-motif" style="color:var(--c-gold)"><use href="#tuan"/></svg>
+          <div class="pf-promo-overlay"></div>
+          <div class="pf-promo-body">
+            <div class="pf-promo-title">传统工艺 匠心好礼</div>
+            <div class="pf-promo-cta">点击了解更多</div>
+          </div>
+        </div>
+        <!-- 右卡 -->
+        <div class="pf-promo-card" data-nav="tab:shop">
+          <svg class="pf-promo-motif" style="color:rgba(243,235,221,.8)"><use href="#fly"/></svg>
+          <div class="pf-promo-overlay"></div>
+          <div class="pf-promo-body">
+            <div class="pf-promo-title">传统工艺盒</div>
+            <div class="pf-promo-sub">内含绒线、绣绷、苗案卡</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="height:20px"></div>
+    </div><!-- /pf-scroll -->
+
+    <div class="pf-tabbar tabbar">
+      <div class="tab" data-nav="tab:home"><svg><use href="#drum"/></svg><span>首页</span></div>
+      <div class="tab" data-nav="tab:pattern"><svg><use href="#tuan-tab"/></svg><span>纹样库</span></div>
+      <div class="tab" data-nav="tab:shop"><svg><use href="#bag"/></svg><span>文创商店</span></div>
+      <div class="tab on"><svg><use href="#person"/></svg><span>我的</span></div>
     </div>
-
-    <div style="height:20px"></div>
-  </div><!-- /screen -->
-
-  <div class="tabbar">
-    <div class="tab"><svg><use href="#drum"/></svg><span>首页</span></div>
-    <div class="tab"><svg><use href="#tuan-tab"/></svg><span>纹样库</span></div>
-    <div class="tab"><svg><use href="#bag"/></svg><span>文创商店</span></div>
-    <div class="tab on"><svg><use href="#person"/></svg><span>我的</span></div>
-  </div>
+  </div><!-- /pf-screen -->
 </div>
-
-<div class="cap" style="font-size:12px;color:#6f5d46">↑ 暖棕国风 · 我的页 · 沉浸式banner + 用户卡 + 菜单大卡 + promo双卡</div>
+<script src="proto.js"></script>
 </body>
 </html>
