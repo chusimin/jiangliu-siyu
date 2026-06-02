@@ -1,0 +1,75 @@
+<view class="sd-page">
+
+  <!-- 商品大图 -->
+  <view class="sd-hero sd-hero-{{coverIdx}}">
+    <text class="sd-hero-emoji">{{coverEmoji}}</text>
+    <view class="sd-hero-mask"></view>
+    <view class="sd-promo" wx:if="{{product.originPrice}}">限时首发</view>
+  </view>
+
+  <!-- 标题区 -->
+  <view class="sd-head card">
+    <view class="sd-price-row">
+      <text class="price-now">¥{{product.price}}</text>
+      <text class="price-old" wx:if="{{product.originPrice}}">¥{{product.originPrice}}</text>
+      <text class="price-save" wx:if="{{product.originPrice}}">省 ¥{{product.originPrice - product.price}}</text>
+    </view>
+    <view class="sd-name">{{product.name}}</view>
+    <view class="sd-desc">{{product.desc}}</view>
+    <view class="sd-tags">
+      <text class="tag">· 非遗苗绣 ·</text>
+      <text class="tag">· 手工制作 ·</text>
+      <text class="tag">· 支持退换 ·</text>
+    </view>
+  </view>
+
+  <!-- 详情 -->
+  <view class="sd-section">
+    <view class="sec-head">
+      <text class="sec-dot">❖</text>
+      <text class="sec-title">商品详情</text>
+      <text class="sec-dot">❖</text>
+    </view>
+    <view class="sd-detail">
+      <view class="dt-line">【品名】{{product.name}}</view>
+      <view class="dt-line">【工艺】苗绣手工 + 机绣混合工艺</view>
+      <view class="dt-line">【材质】纯棉织布 + 真丝绣线</view>
+      <view class="dt-line">【尺寸】详情图为准</view>
+      <view class="dt-line">【产地】贵州 · 黔东南</view>
+      <view class="dt-line">【发货】下单后 3-5 个工作日</view>
+      <view class="dt-line-note">
+        每一件都由苗族绣娘手工完成，针脚略有差异，正是文化的温度。
+      </view>
+    </view>
+  </view>
+
+  <!-- 文化故事 -->
+  <view class="sd-section">
+    <view class="sec-head">
+      <text class="sec-dot">❖</text>
+      <text class="sec-title">文化故事</text>
+      <text class="sec-dot">❖</text>
+    </view>
+    <view class="sd-story">
+      苗绣是国家级非物质文化遗产。这件作品源自贵州黔东南苗寨，
+      由当地绣娘以传统针法一针一线完成。纹样背后蕴含苗族创世神话与族群迁徙的历史记忆，
+      你买下的不只是一件商品，更是对非遗传承的支持。
+    </view>
+  </view>
+
+  <view class="foot-gap" style="height: 200rpx;"></view>
+
+  <!-- 底部悬浮栏 -->
+  <view class="sd-bottom-bar">
+    <view class="bar-btn bar-btn-ghost" bindtap="onFav">
+      <text class="bar-btn-icon">{{isFav ? '♥' : '♡'}}</text>
+      <text class="bar-btn-sub">收藏</text>
+    </view>
+    <view class="bar-btn bar-btn-ghost" bindtap="onService">
+      <text class="bar-btn-icon">💬</text>
+      <text class="bar-btn-sub">客服</text>
+    </view>
+    <view class="bar-btn bar-btn-cart" bindtap="onAddCart">加入购物车</view>
+    <view class="bar-btn bar-btn-buy" bindtap="onBuy">立即购买</view>
+  </view>
+</view>

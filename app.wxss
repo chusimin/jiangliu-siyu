@@ -1,0 +1,117 @@
+/* ===== 江流丝语 全局样式 · 设计 token ===== */
+
+page {
+  --c-primary: #112B4D;
+  --c-primary-deep: #031447;
+  --c-ink: #101A2C;
+  --c-indigo: #264B6F;
+  --c-blue: #1D4184;
+  --c-cream: #F4EFDF;
+  --c-gold: #D5B370;
+  --c-sha: #B22122;
+  --c-jade: #33674C;
+  --c-text: #1a1a1a;
+  --c-text-sub: #6b6b6b;
+  --c-line: rgba(17, 43, 77, 0.12);
+
+  --r-sm: 8rpx;
+  --r-md: 16rpx;
+  --r-lg: 24rpx;
+  --r-xl: 40rpx;
+
+  --font-title: "Songti SC", "STSong", "SimSun", serif;
+  --font-body: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+
+  background: var(--c-cream);
+  color: var(--c-text);
+  font-family: var(--font-body);
+  font-size: 28rpx;
+  line-height: 1.6;
+}
+
+/* ---- 通用容器 ---- */
+.page-wrap {
+  min-height: 100vh;
+  padding-bottom: 40rpx;
+}
+
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* ---- 文字 ---- */
+.title-serif {
+  font-family: var(--font-title);
+  font-weight: 600;
+  color: var(--c-primary);
+  letter-spacing: 4rpx;
+}
+
+.subtitle-en {
+  font-family: "Times New Roman", "Georgia", serif;
+  font-style: italic;
+  letter-spacing: 2rpx;
+  font-size: 22rpx;
+  color: var(--c-indigo);
+}
+
+.text-sub {
+  color: var(--c-text-sub);
+  font-size: 24rpx;
+}
+
+/* ---- 按钮 ---- */
+.btn-primary {
+  background: var(--c-primary);
+  color: var(--c-cream);
+  border-radius: var(--r-lg);
+  padding: 20rpx 40rpx;
+  text-align: center;
+  font-size: 28rpx;
+  letter-spacing: 4rpx;
+  border: 1rpx solid var(--c-gold);
+}
+
+.btn-primary::after { border: none; }
+
+.btn-ghost {
+  background: transparent;
+  color: var(--c-primary);
+  border: 1rpx solid var(--c-primary);
+  border-radius: var(--r-lg);
+  padding: 18rpx 36rpx;
+  text-align: center;
+  font-size: 26rpx;
+}
+
+/* ---- 卡片 ---- */
+.card {
+  background: #fff;
+  border-radius: var(--r-lg);
+  box-shadow: 0 4rpx 20rpx rgba(17, 43, 77, 0.08);
+  overflow: hidden;
+}
+
+/* ---- 雷纹装饰条 ---- */
+.miao-border {
+  width: 100%;
+  height: 8rpx;
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--c-gold) 0 12rpx,
+    transparent 12rpx 16rpx,
+    var(--c-gold) 16rpx 18rpx,
+    transparent 18rpx 24rpx
+  );
+  opacity: 0.7;
+}
+
+/* ---- 导航返回间距兼容 ---- */
+.nav-gap { height: 88rpx; }
+
+/* ---- 隐藏默认滚动条 ---- */
+::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  display: none;
+}

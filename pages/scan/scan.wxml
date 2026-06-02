@@ -1,0 +1,49 @@
+<view class="scan-page">
+
+  <!-- 模拟取景器 -->
+  <view class="scan-viewport">
+    <view class="vp-bg"></view>
+
+    <!-- 中央扫描框 -->
+    <view class="scan-box">
+      <view class="corner corner-tl"></view>
+      <view class="corner corner-tr"></view>
+      <view class="corner corner-bl"></view>
+      <view class="corner corner-br"></view>
+      <view class="scan-line {{scanning ? 'scan-line-on' : ''}}"></view>
+
+      <!-- 纹样图预览（模拟已识别的图像） -->
+      <view class="vp-pattern-preview" wx:if="{{!scanning && !recognized}}">
+        <text class="vp-ph-icon">❖</text>
+      </view>
+      <view class="vp-pattern-result" wx:if="{{recognized}}">
+        <text class="vp-res-emoji">🦋</text>
+      </view>
+    </view>
+
+    <view class="scan-hint">
+      <text wx:if="{{!scanning && !recognized}}">将纹样或产品二维码对准取景框</text>
+      <text wx:if="{{scanning}}">正在识别中…</text>
+      <text wx:if="{{recognized}}">✓ 识别成功：{{resultName}}</text>
+    </view>
+  </view>
+
+  <!-- 底部操作 -->
+  <view class="scan-bottom">
+    <view class="scan-tips-title">扫码识纹功能</view>
+    <view class="scan-tips-text">
+      在文创产品上扫描苗绣二维码，即可了解纹样名字、出处、文化含义。演示版点击下方按钮模拟识别。
+    </view>
+
+    <view class="scan-actions">
+      <button class="scan-btn scan-btn-ghost" bindtap="onBack" wx:if="{{!recognized}}">取消</button>
+      <button class="scan-btn scan-btn-primary" bindtap="onSimulate" wx:if="{{!scanning && !recognized}}">
+        ⊟ 模拟扫码识别
+      </button>
+      <button class="scan-btn scan-btn-primary" bindtap="onGoResult" wx:if="{{recognized}}">
+        查看纹样详情 ›
+      </button>
+      <button class="scan-btn scan-btn-ghost" bindtap="onRescan" wx:if="{{recognized}}">再扫一次</button>
+    </view>
+  </view>
+</view>

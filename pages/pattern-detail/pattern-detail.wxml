@@ -1,0 +1,78 @@
+<view class="pd-page">
+
+  <!-- 纹样大图 -->
+  <view class="pd-hero pd-hero-{{pattern.category}}">
+    <text class="pd-hero-emoji">{{catEmoji[pattern.category]}}</text>
+    <view class="pd-hero-mask"></view>
+    <view class="pd-cat-tag">{{catName[pattern.category]}}</view>
+  </view>
+
+  <!-- 纹样名字 + 价格 -->
+  <view class="pd-title-row">
+    <view>
+      <view class="pd-title">{{pattern.name}}</view>
+      <view class="pd-title-en">Miaoxiu · {{pattern.category}}</view>
+    </view>
+    <view class="pd-price">¥ {{pattern.price}}<text class="pd-price-unit"> / 版权</text></view>
+  </view>
+
+  <!-- 纹样故事 -->
+  <view class="pd-section">
+    <view class="pd-sec-head">
+      <text class="pd-sec-dot">❖</text>
+      <text class="pd-sec-title">纹样故事</text>
+      <text class="pd-sec-dot">❖</text>
+    </view>
+    <view class="pd-story">{{pattern.story}}</view>
+  </view>
+
+  <!-- 使用建议 -->
+  <view class="pd-section">
+    <view class="pd-sec-head">
+      <text class="pd-sec-dot">❖</text>
+      <text class="pd-sec-title">使用建议</text>
+      <text class="pd-sec-dot">❖</text>
+    </view>
+    <view class="pd-tips">
+      <view class="tip-item">
+        <text class="tip-num">01</text>
+        <text class="tip-text">用于明信片、信纸、帆布包的图案印制</text>
+      </view>
+      <view class="tip-item">
+        <text class="tip-num">02</text>
+        <text class="tip-text">商用需购买版权授权，个人学习免费</text>
+      </view>
+      <view class="tip-item">
+        <text class="tip-num">03</text>
+        <text class="tip-text">支持高清矢量文件下载（AI/SVG/PNG）</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- AI 了解更多 -->
+  <view class="pd-ai" bindtap="onAskMom">
+    <view class="pd-ai-avatar">🦋</view>
+    <view class="pd-ai-body">
+      <view class="pd-ai-name">问问蝴蝶妈妈</view>
+      <view class="pd-ai-say">"这个纹样背后还有更深的故事…"</view>
+    </view>
+    <view class="pd-ai-go">›</view>
+  </view>
+
+  <view class="foot-gap" style="height: 200rpx;"></view>
+
+  <!-- 悬浮底部按钮 -->
+  <view class="pd-bottom-bar">
+    <view class="bar-btn bar-btn-fav" bindtap="onFav">
+      <text class="bar-btn-icon">{{isFav ? '♥' : '♡'}}</text>
+      <text class="bar-btn-text">{{isFav ? '已收藏' : '收藏'}}</text>
+    </view>
+    <view class="bar-btn bar-btn-card" bindtap="onMakeCard">
+      <text class="bar-btn-icon">✉</text>
+      <text class="bar-btn-text">做明信片</text>
+    </view>
+    <view class="bar-btn bar-btn-buy" bindtap="onBuy">
+      购买版权 ¥{{pattern.price}}
+    </view>
+  </view>
+</view>

@@ -1,0 +1,54 @@
+<!-- 启始页 · 江流丝语 -->
+<view class="splash">
+
+  <!-- 背景纹样装饰层 -->
+  <view class="bg-pattern-layer">
+    <view class="pattern-group pattern-tl">
+      <view class="swirl swirl-1"></view>
+      <view class="swirl swirl-2"></view>
+      <view class="zigzag zigzag-1"></view>
+    </view>
+    <view class="pattern-group pattern-tr">
+      <view class="swirl swirl-3"></view>
+      <view class="zigzag zigzag-2"></view>
+      <view class="diamond diamond-1"></view>
+    </view>
+    <view class="pattern-group pattern-bl">
+      <view class="swirl swirl-4"></view>
+      <view class="swirl swirl-5"></view>
+      <view class="zigzag zigzag-3"></view>
+    </view>
+    <view class="pattern-group pattern-br">
+      <view class="swirl swirl-6"></view>
+      <view class="diamond diamond-2"></view>
+      <view class="zigzag zigzag-4"></view>
+    </view>
+    <view class="pattern-group pattern-center-l">
+      <view class="swirl swirl-7"></view>
+      <view class="swirl swirl-8"></view>
+    </view>
+    <view class="pattern-group pattern-center-r">
+      <view class="swirl swirl-9"></view>
+      <view class="swirl swirl-10"></view>
+    </view>
+  </view>
+
+  <!-- 中心内容 -->
+  <view class="center-content {{show ? 'show' : ''}}">
+    <image class="logo-img" src="/images/logo-butterfly.svg" mode="aspectFit"></image>
+
+    <!-- 竖排标题 -->
+    <view class="title-vertical">
+      <text class="title-char">江</text>
+      <text class="title-dot">·</text>
+      <text class="title-char">流</text>
+      <text class="title-dot">·</text>
+      <text class="title-char">丝</text>
+      <text class="title-dot">·</text>
+      <text class="title-char">语</text>
+    </view>
+  </view>
+
+  <!-- 全屏点击进入 -->
+  <view class="touch-area" bindtap="onEnter" wx:if="{{ready}}"></view>
+</view>

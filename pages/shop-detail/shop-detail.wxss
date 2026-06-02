@@ -1,0 +1,208 @@
+.sd-page {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #F4EFDF 0%, #EFE8D0 100%);
+}
+
+/* 商品大图 */
+.sd-hero {
+  width: 100%;
+  height: 600rpx;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.sd-hero-0 { background: linear-gradient(135deg, #264B6F, #112B4D); }
+.sd-hero-1 { background: linear-gradient(135deg, #B22122, #6a1010); }
+.sd-hero-2 { background: linear-gradient(135deg, #D5B370, #8a7030); }
+.sd-hero-3 { background: linear-gradient(135deg, #33674C, #1a3a2a); }
+.sd-hero::before {
+  content: '';
+  position: absolute;
+  inset: 40rpx;
+  border: 2rpx solid rgba(255,255,255,0.25);
+  border-radius: 16rpx;
+}
+.sd-hero-emoji {
+  font-size: 260rpx;
+  filter: brightness(1.2);
+  opacity: 0.95;
+}
+.sd-hero-mask {
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    45deg,
+    transparent 0 30rpx,
+    rgba(213, 179, 112, 0.06) 30rpx 31rpx
+  );
+}
+.sd-promo {
+  position: absolute;
+  top: 30rpx;
+  left: 30rpx;
+  padding: 8rpx 20rpx;
+  background: rgba(178, 33, 34, 0.95);
+  color: var(--c-cream);
+  font-size: 22rpx;
+  border-radius: 20rpx;
+  letter-spacing: 2rpx;
+  border: 1rpx solid var(--c-gold);
+  z-index: 2;
+}
+
+/* 头部卡片 */
+.sd-head {
+  margin: 30rpx 40rpx 0;
+  padding: 32rpx;
+  background: #fff;
+}
+.sd-price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 14rpx;
+  margin-bottom: 16rpx;
+}
+.price-now {
+  color: var(--c-sha);
+  font-family: var(--font-title);
+  font-size: 60rpx;
+  font-weight: 600;
+}
+.price-old {
+  color: var(--c-text-sub);
+  font-size: 26rpx;
+  text-decoration: line-through;
+}
+.price-save {
+  padding: 2rpx 12rpx;
+  background: rgba(178, 33, 34, 0.1);
+  color: var(--c-sha);
+  font-size: 20rpx;
+  border-radius: 8rpx;
+}
+.sd-name {
+  font-family: var(--font-title);
+  font-size: 36rpx;
+  color: var(--c-primary);
+  letter-spacing: 3rpx;
+  font-weight: 500;
+  line-height: 1.4;
+  margin-bottom: 12rpx;
+}
+.sd-desc {
+  color: var(--c-text-sub);
+  font-size: 24rpx;
+  line-height: 1.6;
+  margin-bottom: 20rpx;
+}
+.sd-tags {
+  display: flex;
+  gap: 20rpx;
+  padding-top: 18rpx;
+  border-top: 1rpx dashed var(--c-line);
+}
+.tag {
+  color: var(--c-gold);
+  font-size: 22rpx;
+  letter-spacing: 2rpx;
+}
+
+/* 分节 */
+.sd-section {
+  margin: 30rpx 40rpx 0;
+  background: #fff;
+  border-radius: var(--r-lg);
+  padding: 30rpx 36rpx;
+  box-shadow: 0 4rpx 20rpx rgba(17,43,77,0.06);
+  border: 1rpx solid rgba(213, 179, 112, 0.2);
+}
+.sec-head {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16rpx;
+  margin-bottom: 24rpx;
+}
+.sec-dot { color: var(--c-gold); font-size: 22rpx; }
+.sec-title {
+  font-family: var(--font-title);
+  font-size: 30rpx;
+  color: var(--c-primary);
+  letter-spacing: 6rpx;
+  font-weight: 500;
+}
+.sd-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 14rpx;
+}
+.dt-line {
+  color: var(--c-text);
+  font-size: 26rpx;
+  line-height: 1.8;
+  letter-spacing: 1rpx;
+}
+.dt-line-note {
+  margin-top: 16rpx;
+  padding: 16rpx;
+  background: rgba(213, 179, 112, 0.1);
+  color: var(--c-indigo);
+  font-size: 24rpx;
+  line-height: 1.6;
+  border-left: 4rpx solid var(--c-gold);
+  border-radius: 0 8rpx 8rpx 0;
+}
+.sd-story {
+  color: var(--c-text);
+  font-size: 28rpx;
+  line-height: 2;
+  letter-spacing: 1rpx;
+  text-indent: 2em;
+}
+
+/* 底部栏 */
+.sd-bottom-bar {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  background: #fff;
+  box-shadow: 0 -4rpx 20rpx rgba(17,43,77,0.12);
+  display: flex;
+  align-items: center;
+  padding: 16rpx 30rpx;
+  padding-bottom: calc(16rpx + env(safe-area-inset-bottom));
+  gap: 12rpx;
+}
+.bar-btn {
+  border-radius: 40rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26rpx;
+}
+.bar-btn-ghost {
+  flex-direction: column;
+  padding: 12rpx 18rpx;
+  color: var(--c-primary);
+}
+.bar-btn-icon { font-size: 32rpx; }
+.bar-btn-sub { font-size: 20rpx; margin-top: 2rpx; }
+.bar-btn-cart {
+  flex: 1;
+  background: linear-gradient(135deg, #D5B370, #a8834a);
+  color: var(--c-primary);
+  height: 80rpx;
+  font-family: var(--font-title);
+  letter-spacing: 3rpx;
+  font-weight: 500;
+}
+.bar-btn-buy {
+  flex: 1;
+  background: linear-gradient(135deg, var(--c-sha), #8a1818);
+  color: var(--c-cream);
+  height: 80rpx;
+  font-family: var(--font-title);
+  letter-spacing: 3rpx;
+  border: 1rpx solid var(--c-gold);
+}

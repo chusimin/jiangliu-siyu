@@ -1,0 +1,119 @@
+<view class="pc-page">
+
+  <!-- 顶部说明 -->
+  <view class="pc-hero">
+    <view class="hero-title">明信片定制</view>
+    <view class="hero-sub">三步做出你的独一无二</view>
+  </view>
+
+  <!-- 步骤条 -->
+  <view class="step-bar">
+    <view class="step-item {{step >= 1 ? 'step-on' : ''}}">
+      <view class="step-num">1</view>
+      <view class="step-label">选底板</view>
+    </view>
+    <view class="step-line {{step >= 2 ? 'step-line-on' : ''}}"></view>
+    <view class="step-item {{step >= 2 ? 'step-on' : ''}}">
+      <view class="step-num">2</view>
+      <view class="step-label">选纹样</view>
+    </view>
+    <view class="step-line {{step >= 3 ? 'step-line-on' : ''}}"></view>
+    <view class="step-item {{step >= 3 ? 'step-on' : ''}}">
+      <view class="step-num">3</view>
+      <view class="step-label">写寄语</view>
+    </view>
+  </view>
+
+  <!-- 步骤 1：选底板 -->
+  <view wx:if="{{step === 1}}" class="pc-body">
+    <view class="body-title">选一款你喜欢的明信片底板</view>
+    <view class="base-grid">
+      <view class="base-card {{chosenBase.id === item.id ? 'base-card-on' : ''}}"
+            wx:for="{{bases}}" wx:key="id"
+            bindtap="onPickBase" data-id="{{item.id}}">
+        <view class="base-preview" style="background: {{item.color}};">
+          <view class="base-corner base-corner-tl">❖</view>
+          <view class="base-corner base-corner-br">❖</view>
+          <view class="base-emoji">✉</view>
+        </view>
+        <view class="base-name">{{item.name}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 步骤 2：选纹样 -->
+  <view wx:if="{{step === 2}}" class="pc-body">
+    <view class="body-title">挑一枚喜欢的苗绣纹样</view>
+    <view class="pat-grid">
+      <view class="pat-card {{chosenPattern.id === item.id ? 'pat-card-on' : ''}}"
+            wx:for="{{patterns}}" wx:key="id"
+            bindtap="onPickPattern" data-id="{{item.id}}">
+        <view class="pat-preview pat-preview-{{item.category}}">
+          <text class="pat-emoji">{{catEmoji[item.category]}}</text>
+        </view>
+        <view class="pat-name">{{item.name}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 步骤 3：写寄语 -->
+  <view wx:if="{{step === 3}}" class="pc-body">
+    <view class="body-title">写下想对 Ta 说的话</view>
+
+    <!-- 预览卡 -->
+    <view class="preview-card" style="background: {{chosenBase.color}};">
+      <view class="preview-corner preview-corner-tl">❖</view>
+      <view class="preview-corner preview-corner-tr">❖</view>
+      <view class="preview-corner preview-corner-bl">❖</view>
+      <view class="preview-corner preview-corner-br">❖</view>
+
+      <view class="preview-band">
+        <text class="preview-band-arrow">&gt;&gt;&gt;</text>
+        <text class="preview-band-text">江流丝语 · JiangLiuSiYu</text>
+        <text class="preview-band-arrow">&lt;&lt;&lt;</text>
+      </view>
+
+      <view class="preview-pattern preview-pattern-{{chosenPattern.category}}">
+        <text class="preview-pattern-emoji">{{catEmoji[chosenPattern.category]}}</text>
+      </view>
+      <view class="preview-text-area">
+        <text class="preview-msg">{{message || '（你的寄语会出现在这里）'}}</text>
+      </view>
+      <view class="preview-sig">
+        <view class="preview-from">来自 · {{userName}}</view>
+        <view class="preview-date">{{today}}</view>
+      </view>
+      <view class="preview-brand">江流丝语 · {{chosenPattern.name}}</view>
+
+      <view class="preview-band">
+        <text class="preview-band-arrow">&gt;&gt;&gt;</text>
+        <text class="preview-band-text">苗绣数字人文交互平台</text>
+        <text class="preview-band-arrow">&lt;&lt;&lt;</text>
+      </view>
+    </view>
+
+    <view class="msg-input-wrap">
+      <textarea class="msg-input"
+                placeholder="在此写下你的寄语，不超过 60 字…"
+                placeholder-class="msg-input-ph"
+                value="{{message}}"
+                maxlength="60"
+                bindinput="onMsgInput"
+                auto-height />
+      <view class="msg-counter">{{message.length}} / 60</view>
+    </view>
+  </view>
+
+  <view class="foot-gap" style="height: 200rpx;"></view>
+
+  <!-- 底部按钮 -->
+  <view class="pc-bottom">
+    <view class="btn-ghost-bar" bindtap="onBack" wx:if="{{step > 1}}">上一步</view>
+    <view class="btn-primary-bar {{canNext ? '' : 'btn-disabled'}}" bindtap="onNext" wx:if="{{step < 3}}">
+      下一步
+    </view>
+    <view class="btn-primary-bar" bindtap="onGenerate" wx:if="{{step === 3}}">
+      ✦ 生成我的明信片 ✦
+    </view>
+  </view>
+</view>

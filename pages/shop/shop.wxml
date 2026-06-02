@@ -1,0 +1,56 @@
+<view class="shop-page">
+
+  <!-- 顶部 Hero（统一组件） -->
+  <miao-header
+    title="文创商店"
+    enTitle="Miaoxiu · Cultural Creation Shop"
+    subtitle="把苗绣 · 带回家"
+  />
+
+  <!-- 分类 Tab -->
+  <view class="shop-cat">
+    <view class="cat-item {{activeCat === item.id ? 'cat-item-on' : ''}}"
+          wx:for="{{categories}}" wx:key="id"
+          bindtap="onCatTap" data-id="{{item.id}}">
+      <text class="cat-icon">{{item.icon}}</text>
+      <text class="cat-text">{{item.name}}</text>
+    </view>
+  </view>
+
+  <!-- 精选头条 -->
+  <view class="shop-headline">
+    <view class="hl-tag">NEW</view>
+    <view class="hl-title">文化对话盒 · 蝶语款</view>
+    <view class="hl-desc">内含张样、苗绣基础针法教程、绣线、绣针、布片、绣撑、剪刀、水溶笔</view>
+    <view class="hl-price">¥268 <text class="hl-price-old">¥298</text></view>
+    <view class="hl-badge">限时首发 ›</view>
+  </view>
+
+  <!-- 商品网格 -->
+  <view class="section-head">
+    <view class="section-title">全部商品</view>
+    <text class="section-sub">共 {{filteredProducts.length}} 件</text>
+  </view>
+
+  <view class="prod-grid">
+    <view class="prod-card" wx:for="{{filteredProducts}}" wx:key="id"
+          bindtap="onProdTap" data-id="{{item.id}}">
+      <view class="prod-cover prod-cover-{{index % 4}}">
+        <text class="prod-emoji">{{prodEmoji[index % 4]}}</text>
+        <view class="prod-promo" wx:if="{{item.originPrice}}">限时</view>
+      </view>
+      <view class="prod-body">
+        <view class="prod-name">{{item.name}}</view>
+        <view class="prod-desc">{{item.desc}}</view>
+        <view class="prod-price-row">
+          <text class="price-now">¥{{item.price}}</text>
+          <text class="price-old" wx:if="{{item.originPrice}}">¥{{item.originPrice}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="miao-border"></view>
+  <view class="foot-text">非遗文创 · 源自苗寨 · 手工有温度</view>
+  <view class="foot-gap"></view>
+</view>

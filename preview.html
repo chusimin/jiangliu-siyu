@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>江流丝语 · 小程序预览</title>
+<style>
+/* ===== Reset & Token ===== */
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --c-primary:#112B4D;--c-deep:#031447;--c-ink:#101A2C;
+  --c-indigo:#264B6F;--c-blue:#1D4184;--c-cream:#F4EFDF;
+  --c-gold:#D5B370;--c-sha:#B22122;--c-jade:#33674C;
+  --c-text:#1a1a1a;--c-text-sub:#6b6b6b;--c-line:rgba(17,43,77,.12);
+  --r-sm:4px;--r-md:8px;--r-lg:12px;--r-xl:20px;
+  --font-title:"Songti SC","STSong","SimSun",serif;
+  --font-body:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+}
+html,body{font-family:var(--font-body);font-size:14px;color:var(--c-text);background:#e8e0cc;-webkit-font-smoothing:antialiased}
+
+/* ===== Phone Frame ===== */
+.phone-frame{
+  width:390px;max-width:100vw;height:844px;max-height:100vh;
+  margin:0 auto;background:var(--c-cream);position:relative;overflow:hidden;
+  border-radius:40px;box-shadow:0 20px 80px rgba(0,0,0,.25);
+  display:flex;flex-direction:column;
+}
+@media(max-width:420px){.phone-frame{border-radius:0;height:100vh;width:100vw}}
+
+/* ===== Status bar ===== */
+.status-bar{height:48px;background:var(--c-primary);display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px;color:var(--c-cream);font-size:13px;font-weight:500;letter-spacing:1px;flex-shrink:0}
+
+/* ===== Nav bar ===== */
+.nav-bar{height:44px;background:var(--c-primary);display:flex;align-items:center;justify-content:center;color:var(--c-cream);font-size:16px;letter-spacing:3px;font-family:var(--font-title);font-weight:500;flex-shrink:0;border-bottom:1px solid rgba(213,179,112,.2)}
+.nav-bar .back{position:absolute;left:16px;font-size:20px;color:var(--c-gold);cursor:pointer}
+
+/* ===== Tab bar ===== */
+.tab-bar{height:60px;background:var(--c-cream);border-top:1px solid var(--c-line);display:flex;flex-shrink:0}
+.tab-item{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;color:#8a8a8a;font-size:10px;transition:.2s}
+.tab-item.active{color:var(--c-primary);font-weight:600}
+.tab-icon{font-size:20px}
+
+/* ===== Page Container ===== */
+.page-container{flex:1;overflow-y:auto;overflow-x:hidden;position:relative;-webkit-overflow-scrolling:touch}
+.page{display:none;min-height:100%}
+.page.active{display:block}
+#pg-splash.active{display:flex;height:100%}
+
+/* ===== Splash ===== */
+.splash{
+  width:100%;height:100%;min-height:100%;
+  background:linear-gradient(168deg,#C8D0DC 0%,#B8C4D4 20%,#C2C8D8 40%,#C8B8C0 60%,#B0A8B8 80%,#A8A0B0 100%);
+  display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;animation:fadeUp 1s ease both;
+}
+.splash .bg-patterns{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.splash .bg-patterns .swirl{position:absolute;border-radius:50%;border:2px solid rgba(255,255,255,.18)}
+.splash .bg-patterns .swirl-1{width:100px;height:100px;top:40px;left:20px;border-color:rgba(180,140,160,.2);border-right-color:transparent;transform:rotate(-30deg)}
+.splash .bg-patterns .swirl-2{width:70px;height:70px;top:80px;left:50px;border-color:rgba(255,255,255,.15);border-bottom-color:transparent;transform:rotate(45deg)}
+.splash .bg-patterns .swirl-3{width:130px;height:130px;top:30px;right:10px;border-color:rgba(180,140,160,.18);border-left-color:transparent;transform:rotate(20deg)}
+.splash .bg-patterns .swirl-4{width:110px;height:110px;bottom:80px;left:10px;border-color:rgba(180,140,160,.22);border-top-color:transparent;transform:rotate(-15deg)}
+.splash .bg-patterns .swirl-5{width:120px;height:120px;bottom:40px;right:5px;border-color:rgba(180,140,160,.2);border-bottom-color:transparent;transform:rotate(-40deg)}
+.splash .bg-patterns .swirl-6{width:90px;height:90px;top:50%;left:20px;border-color:rgba(255,255,255,.15);border-left-color:transparent;transform:translateY(-50%) rotate(30deg)}
+.splash .bg-patterns .swirl-7{width:100px;height:100px;top:45%;right:10px;border-color:rgba(255,255,255,.14);border-right-color:transparent;transform:translateY(-50%) rotate(15deg)}
+.splash .bg-patterns .zigzag{position:absolute;height:3px;background:repeating-linear-gradient(90deg,transparent 0,transparent 5px,rgba(180,140,160,.2) 5px,rgba(180,140,160,.2) 10px)}
+.splash .bg-patterns .zigzag-1{width:120px;top:160px;left:30px;transform:rotate(35deg)}
+.splash .bg-patterns .zigzag-2{width:100px;top:140px;right:20px;transform:rotate(-25deg)}
+.splash .bg-patterns .zigzag-3{width:90px;bottom:160px;left:20px;transform:rotate(-30deg)}
+.splash .bg-patterns .zigzag-4{width:110px;bottom:120px;right:15px;transform:rotate(20deg)}
+.splash .bg-patterns .diamond{position:absolute;width:40px;height:40px;border:2px solid rgba(180,140,160,.18);transform:rotate(45deg)}
+.splash .bg-patterns .diamond-1{top:180px;right:30px}
+.splash .bg-patterns .diamond-2{bottom:170px;right:40px;width:30px;height:30px;border-color:rgba(255,255,255,.14)}
+.splash .center-content{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:30px;margin-top:-40px}
+.splash .logo-img{width:120px;height:120px;border-radius:50%;box-shadow:0 4px 20px rgba(27,42,74,.3)}
+.splash .title-vertical{display:flex;flex-direction:column;align-items:center;gap:4px}
+.splash .title-char{font-family:var(--font-title);font-size:28px;color:#2A3A50;letter-spacing:2px;font-weight:500;line-height:1.3}
+.splash .title-dot{font-size:14px;color:#4A5A6A;line-height:1}
+
+/* ===== Home (redesign) ===== */
+#pg-home{background:#EDE8DC}
+.home-search{display:flex;align-items:center;justify-content:space-between;margin:10px 16px 10px;padding:9px 10px 9px 16px;background:#fff;border-radius:20px;box-shadow:0 1px 6px rgba(0,0,0,.06)}
+.home-search .hs-text{color:#b0b0b0;font-size:14px;letter-spacing:1px}
+.home-search .hs-icon{width:28px;height:28px;background:#112B4D;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;font-weight:700;font-family:serif}
+.home-banner{margin:0 16px;height:180px;border-radius:12px;overflow:hidden;position:relative;background:linear-gradient(135deg,#d8cfc0,#c2baa8);display:flex;align-items:center;justify-content:center;color:#888;font-size:13px}
+.home-banner img{width:100%;height:100%;object-fit:cover}
+.daily-quote{padding:8px 18px;display:flex;align-items:center;gap:4px;font-size:13px}
+.daily-quote .ql{color:#444;font-weight:500}
+.daily-quote .qt{color:#666;font-style:italic}
+.home-grid{margin:6px 16px 12px;background:#fff;border-radius:12px;padding:16px 10px 12px;box-shadow:0 1px 8px rgba(0,0,0,.04)}
+.home-grid .hg{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 4px}
+.home-grid .gi{display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer}
+.home-grid .gi-icon{width:50px;height:50px;border-radius:14px;background:#f0ede6;display:flex;align-items:center;justify-content:center;font-size:24px}
+.home-grid .gi-label{font-size:12px;color:#333;letter-spacing:1px}
+.sec-header{padding:8px 18px 4px;font-family:var(--font-title);font-size:16px;color:var(--c-primary);letter-spacing:2px;font-weight:600}
+.featured-card{margin:6px 16px 4px;height:150px;border-radius:12px;overflow:hidden;position:relative;background:linear-gradient(135deg,#264B6F,#112B4D)}
+.featured-card img{width:100%;height:100%;object-fit:cover}
+.featured-card .fo{position:absolute;bottom:0;left:0;right:0;padding:10px 12px;background:linear-gradient(transparent,rgba(0,0,0,.5))}
+.featured-card .fo-t{color:#fff;font-size:15px;font-weight:600;letter-spacing:1px;font-family:var(--font-title)}
+.featured-card .fo-s{color:rgba(255,255,255,.85);font-size:11px;margin-top:2px}
+.featured-card .fa{position:absolute;top:50%;transform:translateY(-50%);width:24px;height:24px;background:rgba(255,255,255,.7);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;color:#333;cursor:pointer}
+.featured-card .fa-l{left:8px}
+.featured-card .fa-r{right:8px}
+.featured-dots{display:flex;gap:5px;justify-content:center;padding:6px 0}
+.featured-dots span{width:6px;height:6px;border-radius:50%;background:rgba(17,43,77,.15)}
+.featured-dots span.on{background:#112B4D}
+.ai-entry{margin:6px 16px 10px;display:flex;align-items:flex-end;gap:0;position:relative}
+.ai-entry .ae-avatar{width:80px;height:100px;border-radius:8px;object-fit:cover;flex-shrink:0}
+.ai-entry .ae-bubble{background:#fff;border-radius:10px;padding:8px 10px;margin-left:-6px;margin-bottom:44px;box-shadow:0 1px 6px rgba(0,0,0,.06);position:relative;font-size:11px;color:#333;line-height:1.5}
+.ai-entry .ae-bubble::before{content:'';position:absolute;left:-6px;bottom:10px;border:4px solid transparent;border-right-color:#fff}
+.ai-entry .ae-badge{position:absolute;left:20px;bottom:0;display:flex;align-items:center;gap:4px}
+.ai-entry .ae-badge .ab-btn{background:linear-gradient(135deg,#4A7BD5,#6C5CE7);color:#fff;font-size:10px;padding:4px 8px;border-radius:4px;letter-spacing:.5px}
+.ai-entry .ae-badge .ab-sub{font-size:9px;color:#6C5CE7;font-weight:600;line-height:1.2}
+.create-section{margin:0 16px 12px;display:flex;align-items:center;justify-content:center;gap:30px;padding:12px 0}
+.create-section .cs-center{display:flex;flex-direction:column;align-items:center;gap:6px}
+.create-section .cs-icon{width:60px;height:60px}
+.create-section .cs-label{font-size:14px;color:#333;letter-spacing:2px;font-family:var(--font-title)}
+.create-section .cs-btn{display:flex;align-items:center;gap:4px;padding:8px 14px;background:#D4544A;border-radius:18px;color:#fff;font-size:12px;letter-spacing:1px;cursor:pointer}
+
+/* Home Banner Content */
+.home-banner{background:linear-gradient(135deg,#e8e0d0,#d8cfc0);position:relative}
+.hb-content{width:100%;height:100%;position:relative;overflow:hidden;
+  background:linear-gradient(165deg,#f0ebe0 0%,#e0d8c8 30%,#c8bfae 60%,#b8ae9a 100%)}
+.hb-art{position:absolute;inset:0}
+.hb-mountain{position:absolute;bottom:0;left:0;right:0;height:60%;
+  background:linear-gradient(180deg,transparent 0%,rgba(120,110,95,.12) 40%,rgba(100,90,75,.2) 100%);
+  clip-path:polygon(0 60%,15% 30%,30% 50%,45% 20%,60% 45%,75% 15%,90% 40%,100% 25%,100% 100%,0 100%)}
+.hb-cloud{position:absolute;background:rgba(255,255,255,.35);border-radius:50%;filter:blur(8px)}
+.hb-c1{width:100px;height:30px;top:20px;left:20px}
+.hb-c2{width:70px;height:20px;top:35px;right:30px}
+.hb-hand{position:absolute;right:20px;top:30px;width:80px;height:80px;
+  background:radial-gradient(ellipse at center,rgba(180,150,120,.4),transparent 70%);border-radius:50%}
+.hb-needle{position:absolute;right:55px;top:25px;width:2px;height:50px;
+  background:linear-gradient(180deg,rgba(180,160,130,.6),rgba(213,179,112,.8));transform:rotate(-30deg)}
+.hb-girl{position:absolute;left:20px;bottom:10px;width:60px;height:90px}
+.hb-girl-head{width:24px;height:24px;background:rgba(200,170,140,.5);border-radius:50%;margin:0 auto}
+.hb-girl-body{width:36px;height:50px;background:linear-gradient(180deg,rgba(178,33,34,.3),rgba(178,33,34,.15));
+  border-radius:8px 8px 12px 12px;margin:2px auto 0;position:relative}
+.hb-girl-crown{position:absolute;top:-8px;left:50%;transform:translateX(-50%);font-size:16px;color:rgba(192,192,192,.6)}
+.hb-text-layer{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;z-index:2}
+.hb-ink-title{font-family:var(--font-title);font-size:24px;color:rgba(40,35,30,.7);letter-spacing:6px;font-weight:500;
+  text-shadow:0 1px 4px rgba(255,255,255,.5)}
+.hb-ink-sub{font-size:11px;color:rgba(60,55,45,.5);letter-spacing:2px;margin-top:4px;font-style:italic}
+
+/* Featured Card Scene */
+.fc-scene{width:100%;height:100%;position:absolute;inset:0;
+  background:linear-gradient(135deg,#1a3a5c 0%,#264B6F 30%,#1a3050 60%,#112540 100%);overflow:hidden}
+.fc-miao-girl{position:absolute;left:20px;bottom:30px;width:50px;height:70px;
+  background:linear-gradient(180deg,rgba(200,170,140,.3),rgba(200,170,140,.15));
+  border-radius:12px 12px 8px 8px;opacity:.6}
+.fc-butterfly{position:absolute;font-size:18px;opacity:.7}
+.fc-b1{top:15px;right:25px;transform:rotate(-15deg);font-size:22px;opacity:.8}
+.fc-b2{top:30px;right:60px;font-size:16px;opacity:.5;transform:rotate(10deg)}
+.fc-b3{top:50px;right:40px;font-size:14px;opacity:.4;transform:rotate(-5deg)}
+.fc-stars{position:absolute;top:12px;left:15px;color:rgba(255,255,255,.3);font-size:10px;letter-spacing:4px}
+
+/* ===== Pattern Page ===== */
+.pat-hero{background:radial-gradient(ellipse at top right,rgba(213,179,112,.18),transparent 60%),linear-gradient(180deg,#112B4D,#031447);padding:16px 20px 20px;color:var(--c-cream);border-radius:0 0 20px 20px;position:relative;overflow:hidden}
+.pat-hero::before{content:'';position:absolute;inset:0;background-image:repeating-linear-gradient(45deg,transparent 0 20px,rgba(213,179,112,.04) 20px 20.5px);pointer-events:none}
+.pat-hero .hero-title{font-family:var(--font-title);font-size:24px;letter-spacing:4px;font-weight:500}
+.pat-hero .hero-sub{color:rgba(244,239,223,.75);font-size:12px;letter-spacing:1px;margin-top:4px;margin-bottom:16px}
+.scan-entry{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.1);border:1px solid rgba(213,179,112,.5);border-radius:var(--r-lg);padding:12px 14px;cursor:pointer;backdrop-filter:blur(4px)}
+.scan-entry .si{width:36px;height:36px;border-radius:8px;background:var(--c-gold);color:var(--c-primary);display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:bold}
+.scan-entry .sl{flex:1}
+.scan-entry .st{color:var(--c-cream);font-size:15px;letter-spacing:2px;font-family:var(--font-title)}
+.scan-entry .stip{color:rgba(244,239,223,.65);font-size:11px}
+.scan-entry .sg{color:var(--c-gold);font-size:24px}
+
+.cat-tabs{display:flex;gap:8px;padding:12px 20px 6px;overflow-x:auto}
+.cat-tab{padding:7px 14px;background:#fff;color:var(--c-text);font-size:13px;border-radius:15px;border:1px solid var(--c-line);cursor:pointer;white-space:nowrap;flex-shrink:0}
+.cat-tab.on{background:var(--c-primary);color:var(--c-cream);border-color:var(--c-gold);box-shadow:0 2px 8px rgba(17,43,77,.2)}
+
+.pat-grid-2{padding:10px 20px 16px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pat-card-2{background:#fff;border-radius:var(--r-md);overflow:hidden;box-shadow:0 3px 12px rgba(17,43,77,.08);border:1px solid rgba(213,179,112,.25);cursor:pointer}
+.pat-card-2 .cover{width:100%;height:140px;display:flex;align-items:center;justify-content:center;font-size:60px;position:relative}
+.pat-card-2 .cover::after{content:'';position:absolute;inset:8px;border:1px solid rgba(255,255,255,.3);border-radius:4px}
+.pat-card-2 .badge{position:absolute;top:8px;right:8px;padding:2px 7px;background:rgba(178,33,34,.9);color:var(--c-cream);font-size:11px;border-radius:10px}
+.pat-card-2 .info{padding:10px 11px}
+.pat-card-2 .pname{font-family:var(--font-title);font-size:15px;color:var(--c-primary);letter-spacing:2px;margin-bottom:5px;font-weight:500}
+.pat-card-2 .pstory{color:var(--c-text-sub);font-size:11px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
+/* ===== Shop Page ===== */
+.shop-hero{background:radial-gradient(ellipse at top right,rgba(213,179,112,.2),transparent 60%),linear-gradient(180deg,#112B4D,#031447);padding:16px 20px 20px;color:var(--c-cream);border-radius:0 0 20px 20px}
+.shop-hero::before{content:'';position:absolute;inset:0;background-image:repeating-linear-gradient(-45deg,transparent 0 20px,rgba(213,179,112,.04) 20px 20.5px);pointer-events:none}
+.shop-hero .hero-title{font-family:var(--font-title);font-size:24px;letter-spacing:4px}
+.shop-hero .hero-sub{color:var(--c-gold);font-size:12px;letter-spacing:3px;margin-top:4px}
+.shop-headline{margin:16px 20px 10px;padding:18px;background:radial-gradient(circle at right,rgba(213,179,112,.25),transparent 60%),linear-gradient(135deg,#B22122,#6a1010);color:var(--c-cream);border-radius:var(--r-lg);border:1px solid rgba(213,179,112,.5);position:relative;overflow:hidden}
+.shop-headline .hl-tag{display:inline-block;padding:2px 7px;background:var(--c-gold);color:var(--c-primary);font-family:"Times New Roman",serif;font-weight:bold;font-size:10px;border-radius:3px;margin-bottom:6px}
+.shop-headline .hl-title{font-family:var(--font-title);font-size:20px;letter-spacing:2px;margin-bottom:5px}
+.shop-headline .hl-desc{font-size:11px;color:rgba(244,239,223,.8);line-height:1.5;margin-bottom:8px}
+.shop-headline .hl-price{font-family:var(--font-title);font-size:22px;color:var(--c-gold);font-weight:600}
+.shop-headline .hl-old{font-size:11px;color:rgba(244,239,223,.5);text-decoration:line-through;margin-left:5px;font-weight:normal}
+.shop-headline .hl-badge{position:absolute;right:16px;bottom:18px;padding:5px 11px;background:var(--c-gold);color:var(--c-primary);font-size:12px;border-radius:15px;font-family:var(--font-title)}
+.shop-cat{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:16px 20px 10px}
+.shop-cat-item{background:#fff;border-radius:var(--r-md);padding:10px 0;display:flex;flex-direction:column;align-items:center;gap:4px;border:1px solid rgba(213,179,112,.25);cursor:pointer;font-size:11px}
+.shop-cat-item .ci{font-size:18px}
+.shop-cat-item.on{background:var(--c-primary);color:var(--c-cream);border-color:var(--c-gold)}
+
+/* ===== Profile ===== */
+.pf-head{background:radial-gradient(ellipse at bottom left,rgba(213,179,112,.2),transparent 60%),linear-gradient(180deg,#112B4D,#031447);color:var(--c-cream);padding:16px 20px 26px;border-radius:0 0 20px 20px;position:relative;overflow:hidden}
+.pf-head::before{content:'';position:absolute;inset:0;background-image:repeating-linear-gradient(45deg,transparent 0 20px,rgba(213,179,112,.04) 20px 20.5px);pointer-events:none}
+.pf-user{display:flex;align-items:center;gap:12px;margin:10px 0 16px;position:relative;z-index:1}
+.pf-avatar{width:70px;height:70px;border-radius:50%;background:var(--c-cream);display:flex;align-items:center;justify-content:center;font-size:36px;border:2px solid var(--c-gold);box-shadow:0 0 16px rgba(213,179,112,.35);flex-shrink:0}
+.pf-info{flex:1}
+.pf-name{font-family:var(--font-title);font-size:20px;letter-spacing:2px;margin-bottom:4px}
+.pf-id{font-family:"Times New Roman",serif;color:rgba(244,239,223,.65);font-size:11px;margin-bottom:6px}
+.pf-tag{display:inline-block;padding:2px 8px;background:rgba(213,179,112,.2);color:var(--c-gold);font-size:10px;border-radius:8px;border:1px solid rgba(213,179,112,.4)}
+.pf-stats{display:flex;align-items:center;background:rgba(255,255,255,.08);border-radius:var(--r-md);border:1px solid rgba(213,179,112,.25);padding:10px 0;position:relative;z-index:1}
+.stat{flex:1;text-align:center}
+.stat-num{font-family:var(--font-title);font-size:19px;color:var(--c-gold);font-weight:500;line-height:1;margin-bottom:3px}
+.stat-label{color:rgba(244,239,223,.75);font-size:10px}
+.stat-div{width:1px;height:24px;background:rgba(213,179,112,.3)}
+
+.pf-order{margin:16px 20px 10px;background:#fff;border-radius:var(--r-lg);padding:14px;box-shadow:0 4px 20px rgba(17,43,77,.06)}
+.pf-order .oh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;padding-left:8px;border-left:3px solid var(--c-gold)}
+.pf-order .oh-title{font-family:var(--font-title);font-size:15px;color:var(--c-primary);letter-spacing:2px}
+.pf-order .oh-more{color:var(--c-indigo);font-size:11px;cursor:pointer}
+.order-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.order-item{display:flex;flex-direction:column;align-items:center;gap:5px;padding:8px 0;font-size:22px;cursor:pointer}
+.order-item .ol{font-size:11px;color:var(--c-text)}
+
+.pf-menu{margin:10px 20px;background:#fff;border-radius:var(--r-lg);padding:6px 0;box-shadow:0 4px 20px rgba(17,43,77,.06)}
+.menu-item{display:flex;align-items:center;padding:13px 16px;gap:10px;border-bottom:1px solid var(--c-line);cursor:pointer}
+.menu-item:last-child{border-bottom:none}
+.menu-item .mi{font-size:16px}
+.menu-item .mt{flex:1;font-size:14px;letter-spacing:1px}
+.menu-item .ma{color:var(--c-text-sub);font-size:18px}
+
+/* AI Card in profile */
+.pf-ai{margin:10px 20px;padding:12px 14px;background:linear-gradient(135deg,rgba(17,43,77,.95),rgba(3,20,71,.95));border:1px solid rgba(213,179,112,.4);border-radius:var(--r-lg);display:flex;align-items:center;gap:10px;cursor:pointer}
+.pf-ai-av{width:36px;height:36px;border-radius:50%;background:var(--c-cream);display:flex;align-items:center;justify-content:center;font-size:18px;border:1px solid var(--c-gold)}
+.pf-ai-body{flex:1}
+.pf-ai-title{color:var(--c-cream);font-family:var(--font-title);font-size:14px;letter-spacing:2px}
+.pf-ai-sub{color:rgba(244,239,223,.7);font-size:11px;margin-top:2px}
+.pf-ai-go{color:var(--c-gold);font-size:20px}
+
+/* ===== AI Chat (丝丝) ===== */
+.chat-page-inner{height:100%;display:flex;flex-direction:column;background:#F5F6FA}
+.chat-nav{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;background:#fff;border-bottom:1px solid #eee}
+.chat-nav-back{font-size:24px;color:#333;width:30px;text-align:center;cursor:pointer}
+.chat-nav-title{font-family:var(--font-title);font-size:18px;color:#333;letter-spacing:3px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.chat-nav-right{display:flex;align-items:center;gap:10px}
+.chat-nav-dots{font-size:14px;color:#666;letter-spacing:1px}
+.chat-nav-close{font-size:18px;color:#666;cursor:pointer}
+
+.chat-body{flex:1;overflow-y:auto;padding:10px 0}
+
+.welcome-card{margin:10px 16px;border-radius:12px;padding:16px;position:relative;overflow:hidden;background:linear-gradient(135deg,#E8F0FF 0%,#F0E8FF 30%,#FFE8F0 60%,#FFE0D0 100%);min-height:200px}
+.wc-left{position:relative;z-index:1;max-width:60%}
+.wc-hello{font-size:12px;color:#666;margin-bottom:4px}
+.wc-title{font-size:18px;color:#222;font-weight:700;line-height:1.4;margin-bottom:10px}
+.wc-tag{display:inline-block;background:linear-gradient(135deg,#FF6B6B,#FF8E53);color:#fff;font-size:11px;padding:5px 10px;border-radius:6px;line-height:1.5}
+.wc-avatar{position:absolute;right:-5px;top:-5px;width:150px;height:170px;z-index:0;object-fit:contain}
+.wc-knowledge{margin-top:12px;background:rgba(255,255,255,.85);border-radius:8px;padding:10px 12px;position:relative;z-index:1}
+.wck-title{font-size:14px;color:#333;font-weight:600}
+.wck-sub{font-size:11px;color:#888;margin-top:2px}
+.wck-arrow{position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:16px;color:#999}
+.wc-dots{display:flex;justify-content:center;gap:5px;margin-top:10px;position:relative;z-index:1}
+.wc-dot{width:6px;height:3px;border-radius:2px;background:rgba(0,0,0,.15)}
+.wc-dot-on{width:12px;background:#4A7BD5}
+
+.suggest-bar{display:flex;gap:6px;padding:6px 16px;overflow-x:auto;flex-shrink:0}
+.suggest-bar::-webkit-scrollbar{display:none}
+.suggest-bar-bottom{border-top:1px solid #eee;background:#fff}
+.suggest-item{padding:6px 11px;background:#fff;color:#555;border:1px solid #e0e0e0;font-size:12px;border-radius:15px;white-space:nowrap;cursor:pointer;flex-shrink:0;letter-spacing:.5px}
+
+.msg-list{padding:10px 16px}
+.msg{display:flex;margin-bottom:14px;gap:7px;align-items:flex-start}
+.msg-ai{justify-content:flex-start}
+.msg-user{justify-content:flex-end}
+.msg-av{width:32px;height:32px;border-radius:50%;flex-shrink:0;object-fit:cover}
+.msg-bubble{max-width:72%;padding:10px 12px;border-radius:10px;font-size:14px;line-height:1.7}
+.msg-bubble-ai{background:#fff;color:#333;border-top-left-radius:3px;box-shadow:0 1px 4px rgba(0,0,0,.05)}
+.msg-bubble-user{background:#4A7BD5;color:#fff;border-top-right-radius:3px}
+
+.typing-dots{display:flex;gap:4px;padding:4px 0}
+.td{width:6px;height:6px;border-radius:50%;background:#bbb;animation:bounce 1s ease-in-out infinite}
+.td:nth-child(2){animation-delay:.15s}
+.td:nth-child(3){animation-delay:.3s}
+
+.input-bar{background:#fff;border-top:1px solid #eee;padding:8px 12px;display:flex;align-items:center;gap:8px;flex-shrink:0}
+.input-wrap{flex:1;background:#F5F6FA;border-radius:20px;padding:0 14px;border:1px solid #e8e8e8;height:36px;display:flex;align-items:center}
+.input-wrap input{background:transparent;border:none;outline:none;color:#333;font-size:14px;width:100%}
+.input-wrap input::placeholder{color:#bbb;font-size:13px}
+.input-add{font-size:22px;color:#ccc;cursor:pointer;line-height:1}
+
+/* Page selector nav */
+.page-nav{display:flex;gap:6px;padding:10px;background:#222;overflow-x:auto;position:sticky;top:0;z-index:99;flex-shrink:0}
+.page-nav-item{padding:6px 14px;border-radius:16px;font-size:12px;color:#aaa;cursor:pointer;white-space:nowrap;border:1px solid #444;flex-shrink:0}
+.page-nav-item.pn-active{background:var(--c-gold);color:var(--c-primary);border-color:var(--c-gold);font-weight:600}
+
+/* Animations */
+@keyframes fadeUp{0%{opacity:0;transform:translateY(20px)}100%{opacity:1;transform:translateY(0)}}
+@keyframes glow{0%{box-shadow:0 0 20px rgba(213,179,112,.2)}100%{box-shadow:0 0 40px rgba(213,179,112,.55)}}
+@keyframes bounce{0%,100%{transform:translateY(0);opacity:.4}50%{transform:translateY(-5px);opacity:1}}
+</style>
+</head>
+<body>
+
+<div class="page-nav" id="pageNav">
+  <div class="page-nav-item pn-active" data-page="splash">启动页</div>
+  <div class="page-nav-item" data-page="home">首页</div>
+  <div class="page-nav-item" data-page="pattern">纹样库</div>
+  <div class="page-nav-item" data-page="shop">文创商店</div>
+  <div class="page-nav-item" data-page="profile">个人中心</div>
+  <div class="page-nav-item" data-page="ai-chat">AI 对话</div>
+</div>
+
+<div class="phone-frame">
+  <div class="status-bar"><span>9:41</span></div>
+  <div class="nav-bar" id="navBar" style="display:none"><span id="navTitle">江流丝语</span></div>
+
+  <div class="page-container" id="pageContainer">
+
+    <!-- SPLASH -->
+    <div class="page active" id="pg-splash">
+      <div class="splash">
+        <div class="bg-patterns">
+          <div class="swirl swirl-1"></div><div class="swirl swirl-2"></div>
+          <div class="swirl swirl-3"></div><div class="swirl swirl-4"></div>
+          <div class="swirl swirl-5"></div><div class="swirl swirl-6"></div>
+          <div class="swirl swirl-7"></div>
+          <div class="zigzag zigzag-1"></div><div class="zigzag zigzag-2"></div>
+          <div class="zigzag zigzag-3"></div><div class="zigzag zigzag-4"></div>
+          <div class="diamond diamond-1"></div><div class="diamond diamond-2"></div>
+        </div>
+        <div class="center-content">
+          <img class="logo-img" src="images/logo-butterfly.svg" alt="江流丝语">
+          <div class="title-vertical">
+            <span class="title-char">江</span>
+            <span class="title-dot">·</span>
+            <span class="title-char">流</span>
+            <span class="title-dot">·</span>
+            <span class="title-char">丝</span>
+            <span class="title-dot">·</span>
+            <span class="title-char">语</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- HOME -->
+    <div class="page" id="pg-home">
+      <!-- 搜索栏 -->
+      <div class="home-search">
+        <span class="hs-text">搜索推荐…</span>
+        <div class="hs-icon">Q</div>
+      </div>
+
+      <!-- Banner -->
+      <div class="home-banner">
+        <div class="hb-content">
+          <div class="hb-art">
+            <div class="hb-mountain"></div>
+            <div class="hb-cloud hb-c1"></div>
+            <div class="hb-cloud hb-c2"></div>
+            <div class="hb-hand"></div>
+            <div class="hb-needle"></div>
+          </div>
+          <div class="hb-girl">
+            <div class="hb-girl-head"></div>
+            <div class="hb-girl-body"></div>
+            <div class="hb-girl-crown">♛</div>
+          </div>
+          <div class="hb-text-layer">
+            <div class="hb-ink-title">一针一纹</div>
+            <div class="hb-ink-sub">苗韵千年 · 指尖上的史诗</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 今日纹语 -->
+      <div class="daily-quote">
+        <span class="ql">今日纹语：</span>
+        <span class="qt">蝴蝶妈妈，孕育万物生机</span>
+      </div>
+
+      <!-- 6宫格 -->
+      <div class="home-grid">
+        <div class="hg">
+          <div class="gi" onclick="showPage('pattern')"><div class="gi-icon">🦋</div><div class="gi-label">纹藏库</div></div>
+          <div class="gi"><div class="gi-icon">💌</div><div class="gi-label">绣寄情</div></div>
+          <div class="gi"><div class="gi-icon">🔮</div><div class="gi-label">AR寻秘</div></div>
+          <div class="gi" onclick="showPage('ai-chat')"><div class="gi-icon">💬</div><div class="gi-label">对话盒</div></div>
+          <div class="gi"><div class="gi-icon">👥</div><div class="gi-label">社区</div></div>
+          <div class="gi" onclick="showPage('shop')"><div class="gi-icon">👁</div><div class="gi-label">发现</div></div>
+        </div>
+      </div>
+
+      <!-- 每日精选 -->
+      <div class="sec-header">每日精选</div>
+      <div class="featured-card">
+        <div class="fc-scene">
+          <div class="fc-miao-girl"></div>
+          <div class="fc-butterfly fc-b1">🦋</div>
+          <div class="fc-butterfly fc-b2">🦋</div>
+          <div class="fc-butterfly fc-b3">🦋</div>
+          <div class="fc-stars">✦ ✦ ✦</div>
+        </div>
+        <div class="fo">
+          <div class="fo-t">苗族文化相关知识</div>
+          <div class="fo-s">起源介绍：蝴蝶妈妈的故事</div>
+        </div>
+        <div class="fa fa-l">‹</div>
+        <div class="fa fa-r">›</div>
+      </div>
+      <div class="featured-dots"><span class="on"></span><span></span><span></span><span></span></div>
+
+      <!-- AI 助手入口 -->
+      <div class="ai-entry" onclick="showPage('ai-chat')">
+        <img class="ae-avatar" src="images/ip/ip-miao-girl.jpg" alt="丝丝" onerror="this.style.background='#f0e8d8';this.alt='丝丝'">
+        <div class="ae-bubble">Hi，我是智能<br>助手丝丝</div>
+        <div class="ae-badge">
+          <div class="ab-btn">点我进入<br>AI<br>智能助手</div>
+        </div>
+      </div>
+
+      <!-- 创作区 -->
+      <div class="create-section">
+        <div class="cs-center">
+          <img class="cs-icon" src="images/logo-butterfly.svg" alt="创作">
+          <span class="cs-label">创作</span>
+        </div>
+        <div class="cs-btn">👆 点击即刻定制</div>
+      </div>
+    </div>
+
+    <!-- PATTERN -->
+    <div class="page" id="pg-pattern">
+      <div class="pat-hero">
+        <div style="display:flex;align-items:center;gap:6px;color:var(--c-gold);font-size:10px;opacity:.85;margin-bottom:10px"><span>›››</span><span style="color:var(--c-cream);font-style:italic;font-family:'Times New Roman',serif;font-size:11px">Miaoxiu Pattern Library</span><span>‹‹‹</span></div>
+        <div class="hero-title">苗绣纹样数据库</div>
+        <div class="hero-sub">万物皆可绣 · 每一纹都有故事</div>
+        <div class="scan-entry"><div class="si">⊟</div><div class="sl"><div class="st">扫码识纹</div><div class="stip">线下文创产品一扫即识</div></div><div class="sg">›</div></div>
+      </div>
+      <div class="cat-tabs"><div class="cat-tab on">全部</div><div class="cat-tab">蝶纹</div><div class="cat-tab">龙纹</div><div class="cat-tab">花鸟</div><div class="cat-tab">几何</div><div class="cat-tab">图腾</div></div>
+      <div class="pat-grid-2">
+        <div class="pat-card-2"><div class="cover bg-butterfly">🦋<span class="badge">¥29</span></div><div class="info"><div class="pname">蝴蝶妈妈</div><div class="pstory">苗族创世神话中，蝴蝶妈妈从枫木心中诞生…</div></div></div>
+        <div class="pat-card-2"><div class="cover bg-butterfly">🦋<span class="badge">¥19</span></div><div class="info"><div class="pname">锦领蝶舞</div><div class="pstory">苗家盛装领口常见的蝶舞纹，彩蝶成双…</div></div></div>
+        <div class="pat-card-2"><div class="cover bg-dragon">🐉<span class="badge">¥39</span></div><div class="info"><div class="pname">牛角龙</div><div class="pstory">苗家的龙不在天上，在水里、田里…</div></div></div>
+        <div class="pat-card-2"><div class="cover bg-geometric">◈<span class="badge">¥15</span></div><div class="info"><div class="pname">彩绣回纹</div><div class="pstory">回纹象征绵延不绝…</div></div></div>
+        <div class="pat-card-2"><div class="cover bg-geometric">◈<span class="badge">¥15</span></div><div class="info"><div class="pname">青黛菱纹</div><div class="pstory">菱纹来自鱼鳞与稻田…</div></div></div>
+        <div class="pat-card-2"><div class="cover bg-flower">❀<span class="badge">¥22</span></div><div class="info"><div class="pname">墨染团花</div><div class="pstory">团花是苗绣里最柔情的纹样…</div></div></div>
+        <div class="pat-card-2"><div class="cover bg-totem">☀<span class="badge">¥35</span></div><div class="info"><div class="pname">铜鼓太阳</div><div class="pstory">铜鼓是苗寨的心跳…</div></div></div>
+        <div class="pat-card-2"><div class="cover bg-flower">❀<span class="badge">¥19</span></div><div class="info"><div class="pname">鱼跃纹</div><div class="pstory">鱼在苗绣中象征丰饶与多子…</div></div></div>
+      </div>
+      <div class="miao-border"></div>
+      <div class="foot-text">共 8 枚苗绣纹样 · 持续补录中</div>
+    </div>
+
+    <!-- SHOP -->
+    <div class="page" id="pg-shop">
+      <div class="shop-hero" style="position:relative">
+        <div style="display:flex;align-items:center;gap:6px;color:var(--c-gold);font-size:10px;opacity:.85;margin-bottom:10px;position:relative;z-index:1"><span>›››</span><span style="color:var(--c-cream);font-style:italic;font-family:'Times New Roman',serif;font-size:11px">Miaoxiu · Cultural Creation Shop</span><span>‹‹‹</span></div>
+        <div class="hero-title" style="position:relative;z-index:1">文创商店</div>
+        <div class="hero-sub" style="position:relative;z-index:1">把苗绣 · 带回家</div>
+      </div>
+      <div class="shop-cat">
+        <div class="shop-cat-item on"><span class="ci">❖</span><span>全部</span></div>
+        <div class="shop-cat-item"><span class="ci">▣</span><span>对话盒</span></div>
+        <div class="shop-cat-item"><span class="ci">▤</span><span>手提袋</span></div>
+        <div class="shop-cat-item"><span class="ci">✉</span><span>明信片</span></div>
+      </div>
+      <div class="shop-headline">
+        <div class="hl-tag">NEW</div>
+        <div class="hl-title">文化对话盒 · 蝶语款</div>
+        <div class="hl-desc">内含张样、苗绣基础针法教程、绣线、绣针、布片、绣撑、剪刀、水溶笔</div>
+        <div class="hl-price">¥268 <span class="hl-old">¥298</span></div>
+        <div class="hl-badge">限时首发 ›</div>
+      </div>
+      <div class="section">
+        <div class="sec-head"><span class="sec-title">全部商品</span><span class="sec-more">共 8 件</span></div>
+        <div class="prod-grid">
+          <div class="prod-card"><div class="prod-cover bg-geometric">▣</div><div class="prod-name">文化对话盒 · 蝶语</div><div class="prod-price"><span class="now">¥268</span><span class="old">¥298</span></div></div>
+          <div class="prod-card"><div class="prod-cover bg-butterfly">▣</div><div class="prod-name">文化对话盒 · 龙纹</div><div class="prod-price"><span class="now">¥268</span><span class="old">¥298</span></div></div>
+          <div class="prod-card"><div class="prod-cover bg-flower">🦋</div><div class="prod-name">苗绣手提袋 · 锦领蝶舞</div><div class="prod-price"><span class="now">¥168</span></div></div>
+          <div class="prod-card"><div class="prod-cover bg-dragon">🦋</div><div class="prod-name">苗绣手提袋 · 四姐妹</div><div class="prod-price"><span class="now">¥198</span></div></div>
+          <div class="prod-card"><div class="prod-cover bg-geometric">✉</div><div class="prod-name">明信片套装 · 锦领蝶舞</div><div class="prod-price"><span class="now">¥58</span></div></div>
+          <div class="prod-card"><div class="prod-cover bg-totem">✉</div><div class="prod-name">明信片套装 · 墨染团花</div><div class="prod-price"><span class="now">¥58</span></div></div>
+          <div class="prod-card"><div class="prod-cover bg-flower">✉</div><div class="prod-name">明信片套装 · 彩绣回纹</div><div class="prod-price"><span class="now">¥58</span></div></div>
+          <div class="prod-card"><div class="prod-cover bg-dragon">✉</div><div class="prod-name">明信片套装 · 青黛菱纹</div><div class="prod-price"><span class="now">¥58</span></div></div>
+        </div>
+      </div>
+      <div class="miao-border"></div>
+      <div class="foot-text">非遗文创 · 源自苗寨 · 手工有温度</div>
+    </div>
+
+    <!-- PROFILE -->
+    <div class="page" id="pg-profile">
+      <div class="pf-head">
+        <div style="display:flex;align-items:center;justify-content:center;gap:7px;color:var(--c-gold);font-size:10px;opacity:.9;margin-bottom:12px;position:relative;z-index:1"><span>›››</span><span style="color:var(--c-cream);font-style:italic;font-family:'Times New Roman',serif;font-size:11px">JiangLiuSiYu · My Profile</span><span>‹‹‹</span></div>
+        <div class="pf-user">
+          <div class="pf-avatar">🦋</div>
+          <div class="pf-info">
+            <div class="pf-name">苗绣访客</div>
+            <div class="pf-id">苗绣 ID : JLS2026042101</div>
+            <span class="pf-tag">Z 世代文化探索者</span>
+          </div>
+        </div>
+        <div class="pf-stats">
+          <div class="stat"><div class="stat-num">3</div><div class="stat-label">我的明信片</div></div><div class="stat-div"></div>
+          <div class="stat"><div class="stat-num">7</div><div class="stat-label">收藏纹样</div></div><div class="stat-div"></div>
+          <div class="stat"><div class="stat-num">2</div><div class="stat-label">订单</div></div><div class="stat-div"></div>
+          <div class="stat"><div class="stat-num">120</div><div class="stat-label">绣花积分</div></div>
+        </div>
+      </div>
+      <div class="pf-order">
+        <div class="oh"><span class="oh-title">我的订单</span><span class="oh-more">查看全部 ›</span></div>
+        <div class="order-grid">
+          <div class="order-item"><span>⏳</span><span class="ol">待付款</span></div>
+          <div class="order-item"><span>📦</span><span class="ol">待发货</span></div>
+          <div class="order-item"><span>🚚</span><span class="ol">待收货</span></div>
+          <div class="order-item"><span>✍️</span><span class="ol">待评价</span></div>
+        </div>
+      </div>
+      <div class="pf-menu">
+        <div class="menu-item"><span class="mi">📦</span><span class="mt">我的订单</span><span class="ma">›</span></div>
+        <div class="menu-item"><span class="mi">⭐</span><span class="mt">我的收藏</span><span class="ma">›</span></div>
+        <div class="menu-item"><span class="mi">✉️</span><span class="mt">我的明信片</span><span class="ma">›</span></div>
+        <div class="menu-item"><span class="mi">📍</span><span class="mt">收货地址</span><span class="ma">›</span></div>
+        <div class="menu-item"><span class="mi">🎫</span><span class="mt">优惠券</span><span class="ma">›</span></div>
+        <div class="menu-item"><span class="mi">📖</span><span class="mt">关于我们</span><span class="ma">›</span></div>
+        <div class="menu-item"><span class="mi">💬</span><span class="mt">联系客服</span><span class="ma">›</span></div>
+        <div class="menu-item"><span class="mi">⚙️</span><span class="mt">设置</span><span class="ma">›</span></div>
+      </div>
+      <div class="pf-ai" onclick="showPage('ai-chat')">
+        <div class="pf-ai-av">🦋</div>
+        <div class="pf-ai-body"><div class="pf-ai-title">蝴蝶妈妈在线</div><div class="pf-ai-sub">任何苗绣文化疑问，都可以问她</div></div>
+        <div class="pf-ai-go">›</div>
+      </div>
+      <div style="text-align:center;margin:30px 0;color:var(--c-text-sub)">
+        <div style="font-family:var(--font-title);color:var(--c-primary);font-size:14px;letter-spacing:3px">❖ 江流丝语 ❖</div>
+        <div style="font-size:11px;letter-spacing:2px;margin-top:4px">苗绣数字人文交互平台</div>
+        <div style="font-size:10px;font-family:'Times New Roman',serif;opacity:.7;margin-top:3px">演示版 v0.1.0 · Since 2026</div>
+      </div>
+    </div>
+
+    <!-- AI CHAT (丝丝) -->
+    <div class="page" id="pg-ai-chat">
+      <div class="chat-page-inner">
+        <div class="chat-nav">
+          <div class="chat-nav-back">‹</div>
+          <div class="chat-nav-title">丝丝</div>
+          <div class="chat-nav-right">
+            <span class="chat-nav-dots">···</span>
+            <span class="chat-nav-close">×</span>
+          </div>
+        </div>
+        <div class="chat-body">
+          <div class="welcome-card">
+            <div class="wc-left">
+              <div class="wc-hello">您好，我是智能助手丝丝</div>
+              <div class="wc-title">请问有什么可以帮您？</div>
+              <div class="wc-tag">试试对我说，<br>苗绣的有趣历史？</div>
+            </div>
+            <img class="wc-avatar" src="images/ip/ip-miao-girl.jpg" alt="丝丝">
+            <div class="wc-knowledge">
+              <div class="wck-title">能介绍文化相关知识</div>
+              <div class="wck-sub">起源介绍：蝴蝶妈妈的故事</div>
+              <div class="wck-arrow">›</div>
+            </div>
+            <div class="wc-dots">
+              <div class="wc-dot wc-dot-on"></div>
+              <div class="wc-dot"></div>
+              <div class="wc-dot"></div>
+              <div class="wc-dot"></div>
+            </div>
+          </div>
+          <div class="suggest-bar">
+            <div class="suggest-item">"蝴蝶妈妈"对于苗绣的意义？</div>
+            <div class="suggest-item">长江流域苗绣的种类和经典具体纹样</div>
+            <div class="suggest-item">苗龙和汉龙有什么不同？</div>
+            <div class="suggest-item">怎么定制明信片？</div>
+          </div>
+        </div>
+        <div class="input-bar">
+          <div class="input-wrap"><input type="text" placeholder="和丝丝聊聊…"></div>
+          <span class="input-add">⊕</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="tab-bar" id="tabBar">
+    <div class="tab-item active" data-page="home"><span class="tab-icon">🏠</span><span>首页</span></div>
+    <div class="tab-item" data-page="pattern"><span class="tab-icon">❖</span><span>纹样库</span></div>
+    <div class="tab-item" data-page="shop"><span class="tab-icon">♦</span><span>文创</span></div>
+    <div class="tab-item" data-page="profile"><span class="tab-icon">👤</span><span>我的</span></div>
+  </div>
+</div>
+
+<script>
+const titles={splash:'',home:'江流丝语',pattern:'纹样库 · Patterns',shop:'文创商店 · Shop',profile:'我的 · Profile','ai-chat':''};
+const navBar=document.getElementById('navBar'),tabBar=document.getElementById('tabBar'),navTitle=document.getElementById('navTitle');
+
+function showPage(name){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('pg-'+name).classList.add('active');
+  const statusBar=document.querySelector('.status-bar');
+  navBar.style.display=(name==='splash'||name==='home'||name==='ai-chat')?'none':'flex';
+  tabBar.style.display=(name==='splash'||name==='ai-chat')?'none':'flex';
+  if(statusBar){
+    if(name==='splash'){statusBar.style.background='#C8D0DC';statusBar.style.color='#2A3A50'}
+    else if(name==='home'){statusBar.style.background='#EDE8DC';statusBar.style.color='#333'}
+    else if(name==='ai-chat'){statusBar.style.background='#fff';statusBar.style.color='#333'}
+    else{statusBar.style.background='var(--c-primary)';statusBar.style.color='var(--c-cream)'}
+  }
+  navTitle.textContent=titles[name]||'';
+  document.querySelectorAll('.page-nav-item').forEach(i=>i.classList.remove('pn-active'));
+  document.querySelector(`.page-nav-item[data-page="${name}"]`).classList.add('pn-active');
+  document.querySelectorAll('.tab-item').forEach(i=>i.classList.remove('active'));
+  const tab=document.querySelector(`.tab-item[data-page="${name}"]`);
+  if(tab)tab.classList.add('active');
+  document.getElementById('pageContainer').scrollTop=0;
+}
+
+document.querySelectorAll('.page-nav-item').forEach(item=>{item.addEventListener('click',()=>showPage(item.dataset.page))});
+document.querySelectorAll('.tab-item').forEach(item=>{item.addEventListener('click',()=>showPage(item.dataset.page))});
+</script>
+</body>
+</html>

@@ -1,0 +1,140 @@
+.scan-page {
+  min-height: 100vh;
+  background: #000;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+}
+
+.scan-viewport {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  padding: 40rpx;
+  min-height: 70vh;
+}
+.vp-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at center, rgba(17,43,77,0.3) 0%, #000 70%),
+    repeating-linear-gradient(45deg, #0a0a0a 0 40rpx, #111 40rpx 80rpx);
+}
+
+.scan-box {
+  width: 520rpx;
+  height: 520rpx;
+  position: relative;
+  z-index: 2;
+  background: rgba(0, 0, 0, 0.4);
+  border-radius: 20rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 四角 */
+.corner {
+  position: absolute;
+  width: 60rpx;
+  height: 60rpx;
+  border: 6rpx solid var(--c-gold);
+}
+.corner-tl { top: 0; left: 0; border-right: none; border-bottom: none; border-top-left-radius: 8rpx; }
+.corner-tr { top: 0; right: 0; border-left: none; border-bottom: none; border-top-right-radius: 8rpx; }
+.corner-bl { bottom: 0; left: 0; border-right: none; border-top: none; border-bottom-left-radius: 8rpx; }
+.corner-br { bottom: 0; right: 0; border-left: none; border-top: none; border-bottom-right-radius: 8rpx; }
+
+/* 扫描线 */
+.scan-line {
+  position: absolute;
+  left: 20rpx;
+  right: 20rpx;
+  height: 3rpx;
+  background: linear-gradient(90deg, transparent, var(--c-gold), transparent);
+  box-shadow: 0 0 20rpx var(--c-gold);
+  top: 20rpx;
+  opacity: 0;
+}
+.scan-line-on {
+  animation: scanMove 1.8s linear infinite;
+  opacity: 1;
+}
+@keyframes scanMove {
+  0% { top: 20rpx; }
+  50% { top: calc(100% - 20rpx); }
+  100% { top: 20rpx; }
+}
+
+/* 模拟预览 / 结果 */
+.vp-pattern-preview {
+  font-size: 200rpx;
+  color: rgba(213, 179, 112, 0.4);
+}
+.vp-pattern-result {
+  font-size: 260rpx;
+  animation: resultPop 0.6s ease both;
+}
+@keyframes resultPop {
+  0% { transform: scale(0.3); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.scan-hint {
+  margin-top: 60rpx;
+  text-align: center;
+  color: var(--c-cream);
+  font-size: 28rpx;
+  letter-spacing: 3rpx;
+  position: relative;
+  z-index: 2;
+}
+
+/* 底部操作 */
+.scan-bottom {
+  background: rgba(17, 43, 77, 0.95);
+  padding: 40rpx 40rpx calc(40rpx + env(safe-area-inset-bottom));
+  border-top: 1rpx solid rgba(213, 179, 112, 0.4);
+}
+.scan-tips-title {
+  color: var(--c-gold);
+  font-family: var(--font-title);
+  font-size: 28rpx;
+  letter-spacing: 4rpx;
+  margin-bottom: 10rpx;
+}
+.scan-tips-text {
+  color: rgba(244, 239, 223, 0.7);
+  font-size: 24rpx;
+  line-height: 1.6;
+  margin-bottom: 30rpx;
+}
+.scan-actions {
+  display: flex;
+  gap: 16rpx;
+}
+.scan-btn {
+  flex: 1;
+  border-radius: 40rpx;
+  font-size: 28rpx;
+  letter-spacing: 3rpx;
+  padding: 20rpx 0;
+  height: auto;
+  line-height: 1.5;
+}
+.scan-btn::after { border: none; }
+.scan-btn-primary {
+  background: var(--c-gold);
+  color: var(--c-primary);
+  font-family: var(--font-title);
+  font-weight: 500;
+}
+.scan-btn-ghost {
+  background: transparent;
+  color: var(--c-cream);
+  border: 1rpx solid rgba(244, 239, 223, 0.5);
+}

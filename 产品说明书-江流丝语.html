@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>江流丝语 · 产品说明书 v0.1.0</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --navy:#112B4D;--deep:#031447;--indigo:#264B6F;
+  --gold:#D5B370;--cream:#F4EFDF;--sha:#B22122;--jade:#33674C;
+  --text:#1a1a1a;--sub:#6b6b6b;--line:rgba(17,43,77,.12);
+  --title:"Songti SC","STSong","SimSun",serif;
+  --body:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);font-size:15px;color:var(--text);background:var(--cream);line-height:1.8;-webkit-font-smoothing:antialiased}
+
+/* Cover */
+.cover{min-height:100vh;background:radial-gradient(ellipse at top,var(--indigo),var(--navy) 45%,var(--deep));display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:var(--cream);padding:60px 24px;position:relative;overflow:hidden}
+.cover::before{content:'';position:absolute;inset:0;background-image:repeating-linear-gradient(135deg,transparent 0 20px,rgba(213,179,112,.04) 20px 20.5px);pointer-events:none}
+.cover .band{display:flex;align-items:center;gap:8px;color:var(--gold);font-size:11px;margin-bottom:30px;position:relative;z-index:1}
+.cover .band-en{color:var(--cream);font-style:italic;font-family:"Times New Roman",serif;font-size:12px}
+.cover .logo{width:100px;height:100px;border-radius:50%;background:var(--navy);border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:52px;box-shadow:0 0 40px rgba(213,179,112,.3);margin-bottom:20px;position:relative;z-index:1}
+.cover h1{font-family:var(--title);font-size:56px;letter-spacing:10px;text-shadow:0 3px 16px rgba(0,0,0,.4);position:relative;z-index:1;display:flex;align-items:center;gap:14px}
+.cover h1 .knot{color:var(--gold);font-size:22px}
+.cover .sub-en{font-family:"Times New Roman",serif;font-style:italic;font-size:16px;letter-spacing:2px;opacity:.8;margin-top:8px;position:relative;z-index:1}
+.cover .sub-cn{font-size:15px;letter-spacing:5px;margin-top:6px;opacity:.9;position:relative;z-index:1}
+.cover .divider{width:80px;height:1.5px;background:var(--gold);margin:28px 0;opacity:.6;position:relative;z-index:1}
+.cover .doc-title{color:var(--gold);font-family:var(--title);font-size:28px;letter-spacing:6px;position:relative;z-index:1}
+.cover .doc-meta{color:rgba(244,239,223,.6);font-size:12px;letter-spacing:2px;margin-top:16px;line-height:2;position:relative;z-index:1}
+
+/* Nav */
+.doc-nav{position:sticky;top:0;z-index:99;background:var(--navy);border-bottom:1px solid rgba(213,179,112,.2);padding:0 24px;display:flex;align-items:center;gap:6px;overflow-x:auto;-ms-overflow-style:none;scrollbar-width:none}
+.doc-nav::-webkit-scrollbar{display:none}
+.doc-nav a{padding:12px 16px;color:rgba(244,239,223,.7);font-size:13px;text-decoration:none;white-space:nowrap;letter-spacing:1px;border-bottom:2px solid transparent;transition:.2s;flex-shrink:0}
+.doc-nav a:hover,.doc-nav a:focus{color:var(--gold);border-bottom-color:var(--gold)}
+
+/* Container */
+.container{max-width:900px;margin:0 auto;padding:0 24px}
+
+/* Section */
+.section{padding:60px 0 40px}
+.section-num{color:var(--gold);font-family:"Times New Roman",serif;font-style:italic;font-size:13px;letter-spacing:2px;margin-bottom:4px}
+.section h2{font-family:var(--title);font-size:28px;color:var(--navy);letter-spacing:5px;font-weight:500;display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.section h2 .knot{color:var(--gold);font-size:16px}
+.section .sec-sub{color:var(--sub);font-size:13px;font-family:"Times New Roman",serif;font-style:italic;letter-spacing:1px;margin-bottom:24px}
+.section h3{font-family:var(--title);font-size:19px;color:var(--navy);letter-spacing:3px;font-weight:500;margin:28px 0 12px;padding-left:12px;border-left:3px solid var(--gold)}
+
+/* Cards */
+.card{background:#fff;border-radius:12px;padding:24px;margin-bottom:16px;box-shadow:0 4px 20px rgba(17,43,77,.06);border:1px solid rgba(213,179,112,.2)}
+.card-dark{background:linear-gradient(135deg,var(--navy),var(--deep));color:var(--cream);border-color:rgba(213,179,112,.4)}
+.card-dark h4{color:var(--gold)}
+.card-dark p{color:rgba(244,239,223,.85)}
+.card-gold{background:linear-gradient(135deg,var(--gold),#a8834a);color:var(--navy);border-color:var(--gold)}
+
+.card h4{font-family:var(--title);font-size:17px;color:var(--navy);letter-spacing:2px;margin-bottom:8px;font-weight:500}
+.card p{color:var(--sub);font-size:14px;line-height:1.8}
+
+/* Grid layouts */
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+.grid-4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:12px}
+@media(max-width:700px){.grid-2,.grid-3,.grid-4{grid-template-columns:1fr}}
+
+/* Table */
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}
+th{background:var(--navy);color:var(--cream);font-family:var(--title);font-weight:500;letter-spacing:2px;padding:12px 14px;text-align:left}
+td{padding:10px 14px;border-bottom:1px solid var(--line)}
+tr:hover td{background:rgba(213,179,112,.06)}
+.tag{display:inline-block;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:500}
+.tag-navy{background:var(--navy);color:var(--cream)}
+.tag-gold{background:rgba(213,179,112,.2);color:#8a6a28}
+.tag-red{background:rgba(178,33,34,.1);color:var(--sha)}
+.tag-green{background:rgba(51,103,76,.1);color:var(--jade)}
+
+/* Flow */
+.flow{display:flex;align-items:center;gap:0;margin:16px 0;flex-wrap:wrap;justify-content:center}
+.flow-step{padding:10px 18px;background:#fff;border:1px solid var(--line);border-radius:8px;font-size:13px;font-family:var(--title);letter-spacing:1px;text-align:center}
+.flow-step.active{background:var(--navy);color:var(--cream);border-color:var(--gold)}
+.flow-arrow{color:var(--gold);font-size:18px;margin:0 4px;flex-shrink:0}
+
+/* Token swatch */
+.swatch-row{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0}
+.swatch{width:70px;text-align:center}
+.swatch-color{width:70px;height:48px;border-radius:8px;margin-bottom:4px;border:1px solid rgba(0,0,0,.08)}
+.swatch-name{font-size:11px;color:var(--sub)}
+.swatch-hex{font-size:10px;font-family:"SF Mono","Menlo",monospace;color:var(--navy)}
+
+/* List */
+.feature-list{list-style:none;padding:0}
+.feature-list li{padding:8px 0 8px 24px;position:relative;border-bottom:1px solid var(--line);font-size:14px}
+.feature-list li::before{content:'❖';position:absolute;left:0;color:var(--gold);font-size:11px;top:10px}
+
+/* Stat row */
+.stat-row{display:flex;gap:16px;flex-wrap:wrap;margin:16px 0}
+.stat-box{flex:1;min-width:120px;background:#fff;border-radius:12px;padding:20px;text-align:center;border:1px solid rgba(213,179,112,.25);box-shadow:0 2px 10px rgba(17,43,77,.05)}
+.stat-num{font-family:var(--title);font-size:36px;color:var(--navy);font-weight:600;line-height:1}
+.stat-label{font-size:12px;color:var(--sub);margin-top:6px;letter-spacing:1px}
+
+/* Miao border */
+.miao-border{width:100%;height:4px;background-image:repeating-linear-gradient(90deg,var(--gold) 0 6px,transparent 6px 8px,var(--gold) 8px 9px,transparent 9px 12px);opacity:.5;margin:30px 0}
+
+/* Architecture diagram */
+.arch-box{background:#fff;border-radius:12px;padding:30px;border:1px solid rgba(213,179,112,.2);margin:16px 0;overflow-x:auto}
+.arch-layer{display:flex;align-items:stretch;gap:10px;margin:8px 0;min-width:600px}
+.arch-label{width:90px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-family:var(--title);font-size:13px;letter-spacing:2px;color:var(--cream);border-radius:8px;padding:10px 6px;text-align:center}
+.arch-label-blue{background:var(--navy)}
+.arch-label-gold{background:linear-gradient(135deg,var(--gold),#a8834a);color:var(--navy)}
+.arch-label-red{background:var(--sha)}
+.arch-label-green{background:var(--jade)}
+.arch-items{flex:1;display:flex;gap:8px;flex-wrap:wrap}
+.arch-item{padding:8px 14px;background:var(--cream);border:1px solid var(--line);border-radius:6px;font-size:12px;display:flex;align-items:center;gap:4px}
+.arch-item.highlight{border-color:var(--gold);background:rgba(213,179,112,.1)}
+
+/* Footer */
+.doc-footer{background:var(--navy);color:var(--cream);text-align:center;padding:40px 24px;margin-top:40px}
+.doc-footer .ft-brand{font-family:var(--title);font-size:20px;letter-spacing:4px;margin-bottom:6px;display:flex;align-items:center;justify-content:center;gap:8px}
+.doc-footer .ft-brand .knot{color:var(--gold);font-size:14px}
+.doc-footer .ft-sub{color:rgba(244,239,223,.6);font-size:12px;letter-spacing:2px;margin-top:4px}
+
+/* Print */
+@media print{
+  .doc-nav{display:none}
+  .cover{min-height:auto;padding:40px 24px;page-break-after:always}
+  .section{page-break-inside:avoid}
+  body{background:#fff}
+}
+</style>
+</head>
+<body>
+
+<!-- ==================== COVER ==================== -->
+<div class="cover">
+  <div class="band"><span>›››››››››</span><span class="band-en">JiangLiuSiYu · Product Specification</span><span>‹‹‹‹‹‹‹‹‹</span></div>
+  <div class="logo">🦋</div>
+  <h1><span class="knot">❖</span>江 流 丝 语<span class="knot">❖</span></h1>
+  <div class="sub-en">JiangLiuSiYu · Miaoxiu Digital Humanities Interactive Platform</div>
+  <div class="sub-cn">苗 绣 数 字 人 文 交 互 平 台</div>
+  <div class="divider"></div>
+  <div class="doc-title">产 品 说 明 书</div>
+  <div class="doc-meta">
+    版本：v0.1.0 Demo · 演示版<br>
+    团队：项目团队 · 西南大学<br>
+    赛道：挑战杯省赛 / 含弘杯<br>
+    日期：2026 年 4 月
+  </div>
+</div>
+
+<!-- ==================== NAV ==================== -->
+<nav class="doc-nav">
+  <a href="#overview">产品概述</a>
+  <a href="#positioning">产品定位</a>
+  <a href="#features">功能清单</a>
+  <a href="#pages">页面说明</a>
+  <a href="#flow">用户流程</a>
+  <a href="#architecture">技术架构</a>
+  <a href="#design">设计体系</a>
+  <a href="#data">数据模型</a>
+  <a href="#ai">AI 策略</a>
+  <a href="#business">商业模式</a>
+  <a href="#roadmap">迭代路线</a>
+</nav>
+
+<div class="container">
+
+<!-- ==================== 1. 产品概述 ==================== -->
+<div class="section" id="overview">
+  <div class="section-num">Section 01</div>
+  <h2><span class="knot">❖</span> 产品概述 <span class="knot">❖</span></h2>
+  <div class="sec-sub">Product Overview</div>
+
+  <div class="card card-dark">
+    <h4>一句话定义</h4>
+    <p>「江流丝语」是一款以苗绣非遗文化为核心的微信小程序，通过 <strong>数字纹样库 + AI 文化向导 + 文创电商 + 明信片 DIY</strong> 四大板块，让 Z 世代用户在指尖触碰千年苗绣之美，实现"文化认知 → 情感连接 → 消费转化"的完整闭环。</p>
+  </div>
+
+  <div class="stat-row">
+    <div class="stat-box"><div class="stat-num">11</div><div class="stat-label">功能页面</div></div>
+    <div class="stat-box"><div class="stat-num">4</div><div class="stat-label">核心板块</div></div>
+    <div class="stat-box"><div class="stat-num">8</div><div class="stat-label">苗绣纹样</div></div>
+    <div class="stat-box"><div class="stat-num">8</div><div class="stat-label">文创商品</div></div>
+    <div class="stat-box"><div class="stat-num">6</div><div class="stat-label">AI 问答对</div></div>
+  </div>
+
+  <h3>项目背景</h3>
+  <div class="card">
+    <p>苗绣是国家级非物质文化遗产，被誉为"穿在身上的史书"。然而，苗绣传承面临绣娘老龄化、年轻人认知度低、商业化路径单一等困境。</p>
+    <p style="margin-top:8px">「江流丝语」希望借助数字技术与交互设计，搭建一座连接千年苗绣文化与当代青年的桥梁——让文化"可看、可听、可玩、可买"。</p>
+  </div>
+
+  <h3>核心价值主张</h3>
+  <div class="grid-3">
+    <div class="card" style="text-align:center">
+      <div style="font-size:36px;margin-bottom:8px">📖</div>
+      <h4>文化可读</h4>
+      <p>8 枚纹样 × 完整故事，让苗绣从博物馆走到手机里</p>
+    </div>
+    <div class="card" style="text-align:center">
+      <div style="font-size:36px;margin-bottom:8px">🦋</div>
+      <h4>AI 可对话</h4>
+      <p>蝴蝶妈妈 AI 向导，以苗族创世母神的口吻讲述文化</p>
+    </div>
+    <div class="card" style="text-align:center">
+      <div style="font-size:36px;margin-bottom:8px">✉️</div>
+      <h4>文创可带走</h4>
+      <p>明信片 DIY + 文创商城，让文化体验转化为实物记忆</p>
+    </div>
+  </div>
+</div>
+
+<div class="miao-border"></div>
+
+<!-- ==================== 2. 产品定位 ==================== -->
+<div class="section" id="positioning">
+  <div class="section-num">Section 02</div>
+  <h2><span class="knot">❖</span> 产品定位 <span class="knot">❖</span></h2>
+  <div class="sec-sub">Product Positioning</div>
+
+  <h3>目标用户</h3>
+  <div class="grid-2">
+    <div class="card">
+      <h4>核心用户 · Z 世代文化探索者</h4>
+      <p><strong>画像：</strong>18-28 岁大学生及年轻白领<br>
+      <strong>特征：</strong>对非遗文化有朦胧兴趣，喜欢国潮/汉服/博物馆文创，愿意为"有故事的东西"付费<br>
+      <strong>痛点：</strong>想了解苗绣但缺乏入口，博物馆太远、书籍太枯燥</p>
+    </div>
+    <div class="card">
+      <h4>拓展用户 · 苗绣文化从业者</h4>
+      <p><strong>画像：</strong>绣娘、非遗传承人、文化旅游从业者<br>
+      <strong>特征：</strong>希望苗绣被更多人看到，需要数字化传播工具<br>
+      <strong>痛点：</strong>缺乏线上展示与销售渠道</p>
+    </div>
+  </div>
+
+  <h3>竞品差异</h3>
+  <table>
+    <tr><th>维度</th><th>传统非遗平台</th><th>江流丝语</th></tr>
+    <tr><td>内容呈现</td><td>图文罗列，静态展示</td><td>AI 对话 + 纹样故事 + 互动 DIY</td></tr>
+    <tr><td>文化体验</td><td>单向输出</td><td>双向对话，蝴蝶妈妈 AI 角色化讲述</td></tr>
+    <tr><td>商业闭环</td><td>跳转外部电商</td><td>内嵌文创商城 + 明信片定制</td></tr>
+    <tr><td>视觉调性</td><td>传统国风</td><td>藏青+金 轻奢非遗美学</td></tr>
+    <tr><td>技术门槛</td><td>需下载 APP</td><td>微信小程序，扫码即用</td></tr>
+  </table>
+
+  <h3>产品定位矩阵</h3>
+  <div class="card card-dark" style="text-align:center">
+    <p style="font-size:18px;color:var(--gold);font-family:var(--title);letter-spacing:4px;margin-bottom:8px">
+      "非遗文化的交互式入口 × Z 世代的文创消费平台"
+    </p>
+    <p>不是博物馆 App，不是纯电商——是一个让你在了解苗绣故事后自然想带走一件的"沉浸式文化体验 + 轻消费"小程序。</p>
+  </div>
+</div>
+
+<div class="miao-border"></div>
+
+<!-- ==================== 3. 功能清单 ==================== -->
+<div class="section" id="features">
+  <div class="section-num">Section 03</div>
+  <h2><span class="knot">❖</span> 功能清单 <span class="knot">❖</span></h2>
+  <div class="sec-sub">Feature Map</div>
+
+  <table>
+    <tr><th>板块</th><th>功能模块</th><th>功能点</th><th>状态</th></tr>
+    <tr><td rowspan="5"><strong>首页</strong></td><td>品牌头部</td><td>品牌名 + slogan + 金色装饰带</td><td><span class="tag tag-green">已完成</span></td></tr>
+    <tr><td>搜索栏</td><td>全局搜索入口（壳）</td><td><span class="tag tag-green">已完成</span></td></tr>
+    <tr><td>Banner 轮播</td><td>3 张运营位 Banner</td><td><span class="tag tag-green">已完成</span></td></tr>
+    <tr><td>六宫格导航</td><td>蝴蝶妈妈 / 纹样库 / 明信片 / 扫码 / 商店 / 故事</td><td><span class="tag tag-green">已完成</span></td></tr>
+    <tr><td>内容推荐</td><td>纹样精选横滑 + 文创推荐双列</td><td><span class="tag tag-green">已完成</span></td></tr>
+
+    <tr><td rowspan="4"><strong>纹样库</strong></td><td>纹样浏览</td><td>6 分类标签 + 双列卡片 + 8 枚纹样</td><td><span class="tag tag-green">已完成</span></td></tr>
+    <tr><td>纹样详情</td><td>大图 + 价格 + 文化故事 + 使用建议</td><td><span class="tag tag-green">已完成</span></td></tr>
+    <tr><td>扫码识纹</td><td>摄像头界面 + 模拟识别动画 + 结果跳转</td><td><span class="tag tag-green">已完成</span></td></tr>
+    <tr><td>收藏/分享</td><td>收藏按钮 + 分享提示（壳）</td><td><span class="tag tag-green">已完成</span></td></tr>
+
+    <tr><td rowspan="3"><strong>文创商店</strong></td><td>商品浏览</td><td>4 分类 + 头条推荐 + 双列商品</td><td><span class="tag tag-green">已完成</span></td></tr>
+    <tr><td>商品详情</td><td>大图 + 价格 + 详情 + 文化故事</td><td><span class="tag tag-green">已完成</span></td></tr>
+    <tr><td>购买流程</td><td>加购/立即购买弹窗（壳，未接支付）</td><td><span class="tag tag-green">已完成</span></td></tr>
+
+    <tr><td rowspan="2"><strong>AI 对话</strong></td><td>蝴蝶妈妈</td><td>角色化 AI 向导，关键词匹配 6 组问答</td><td><span class="tag tag-green">已完成</span></td></tr>
+    <tr><td>快捷引导</td><td>6 个推荐问题 + 输入框 + 打字动画</td><td><span class="tag tag-green">已完成</span></td></tr>
+
+    <tr><td rowspan="2"><strong>明信片 DIY</strong></td><td>三步定制</td><td>选底色(4) → 选纹样(6) → 写祝福 + 实时预览</td><td><span class="tag tag-green">已完成</span></td></tr>
+    <tr><td>结果页</td><td>成品展示 + 分享/下单/再做按钮</td><td><span class="tag tag-green">已完成</span></td></tr>
+
+    <tr><td rowspan="3"><strong>个人中心</strong></td><td>用户卡片</td><td>头像 + ID + 标签 + 四维数据</td><td><span class="tag tag-green">已完成</span></td></tr>
+    <tr><td>订单管理</td><td>4 状态 + 8 项菜单（壳）</td><td><span class="tag tag-green">已完成</span></td></tr>
+    <tr><td>AI 入口</td><td>蝴蝶妈妈快捷入口</td><td><span class="tag tag-green">已完成</span></td></tr>
+
+    <tr><td><strong>启动页</strong></td><td>品牌 Splash</td><td>CSS 蝴蝶 logo + 品牌信息 + 加载动画</td><td><span class="tag tag-green">已完成</span></td></tr>
+  </table>
+</div>
+
+<div class="miao-border"></div>
+
+<!-- ==================== 4. 页面说明 ==================== -->
+<div class="section" id="pages">
+  <div class="section-num">Section 04</div>
+  <h2><span class="knot">❖</span> 页面说明 <span class="knot">❖</span></h2>
+  <div class="sec-sub">Page Specification · 11 Pages</div>
+
+  <div class="grid-2">
+    <div class="card">
+      <h4>P0 · 启动页 Splash</h4>
+      <p><strong>路径：</strong>pages/splash/splash<br>
+      <strong>功能：</strong>品牌展示 + 自动跳转首页<br>
+      <strong>设计：</strong>藏青径向渐变背景，CSS 蝴蝶 Logo 居中，品牌名+slogan+加载动画<br>
+      <strong>交互：</strong>2.6s 后自动 switchTab 至首页</p>
+    </div>
+    <div class="card">
+      <h4>P1 · 首页 Home</h4>
+      <p><strong>路径：</strong>pages/home/home<br>
+      <strong>Tab：</strong>底部 Tab 第 1 项<br>
+      <strong>结构：</strong>品牌头部 → 搜索栏 → Banner(3) → 六宫格 → AI卡片 → 纹样精选(横滑) → 文创推荐(双列)<br>
+      <strong>数据源：</strong>banners / homeGrid / patterns / products</p>
+    </div>
+    <div class="card">
+      <h4>P2 · 纹样库 Pattern</h4>
+      <p><strong>路径：</strong>pages/pattern/pattern<br>
+      <strong>Tab：</strong>底部 Tab 第 2 项<br>
+      <strong>结构：</strong>Hero区(扫码入口) → 6分类标签 → 双列纹样卡片<br>
+      <strong>交互：</strong>分类切换过滤 / 卡片点击进详情<br>
+      <strong>数据源：</strong>patternCategories / patterns</p>
+    </div>
+    <div class="card">
+      <h4>P3 · 纹样详情 Pattern Detail</h4>
+      <p><strong>路径：</strong>pages/pattern-detail/pattern-detail<br>
+      <strong>参数：</strong>?id=p001<br>
+      <strong>结构：</strong>大图Hero → 名称+价格 → 文化故事 → 使用建议 → AI链接 → 底部操作栏<br>
+      <strong>操作：</strong>收藏 / 做明信片 / 购买版权(弹窗)</p>
+    </div>
+    <div class="card">
+      <h4>P4 · 扫码识纹 Scan</h4>
+      <p><strong>路径：</strong>pages/scan/scan<br>
+      <strong>功能：</strong>模拟摄像头识别苗绣纹样<br>
+      <strong>设计：</strong>黑色视窗 + 四角标记 + 扫描线动画<br>
+      <strong>交互：</strong>点击"开始识别" → 1.8s动画 → 显示蝴蝶妈妈结果 → 跳转详情</p>
+    </div>
+    <div class="card">
+      <h4>P5 · 文创商店 Shop</h4>
+      <p><strong>路径：</strong>pages/shop/shop<br>
+      <strong>Tab：</strong>底部 Tab 第 3 项<br>
+      <strong>结构：</strong>Hero区 → 4分类 → 头条推荐(红卡) → 双列商品<br>
+      <strong>数据源：</strong>products(8件商品)</p>
+    </div>
+    <div class="card">
+      <h4>P6 · 商品详情 Shop Detail</h4>
+      <p><strong>路径：</strong>pages/shop-detail/shop-detail<br>
+      <strong>参数：</strong>?id=s001<br>
+      <strong>结构：</strong>大图 → 价格区 → 商品详情 → 文化故事 → 底部操作栏<br>
+      <strong>操作：</strong>收藏 / 客服 / 加购物车 / 立即购买(弹窗)</p>
+    </div>
+    <div class="card">
+      <h4>P7 · 个人中心 Profile</h4>
+      <p><strong>路径：</strong>pages/profile/profile<br>
+      <strong>Tab：</strong>底部 Tab 第 4 项<br>
+      <strong>结构：</strong>用户卡片(头像+ID+标签+4维数据) → 订单(4状态) → 8项菜单 → AI入口 → 品牌Footer</p>
+    </div>
+    <div class="card">
+      <h4>P8 · AI 对话 AI Chat</h4>
+      <p><strong>路径：</strong>pages/ai-chat/ai-chat<br>
+      <strong>参数：</strong>?query=xxx（可选，从纹样详情带入）<br>
+      <strong>结构：</strong>角色Hero → 消息流 → 推荐问题栏 → 输入栏<br>
+      <strong>AI引擎：</strong>关键词匹配，6组QA + fallback<br>
+      <strong>交互：</strong>打字动画 / 自动滚底 / 推荐问快捷填入</p>
+    </div>
+    <div class="card">
+      <h4>P9 · 明信片定制 Postcard DIY</h4>
+      <p><strong>路径：</strong>pages/postcard/postcard<br>
+      <strong>三步流程：</strong><br>
+      ① 选底色（4种：素绢/藏青/青黛/丹砂）<br>
+      ② 选纹样（6枚可选）<br>
+      ③ 写祝福（120字上限 + 实时预览卡片）</p>
+    </div>
+    <div class="card">
+      <h4>P10 · 明信片结果 Postcard Result</h4>
+      <p><strong>路径：</strong>pages/postcard-result/postcard-result<br>
+      <strong>参数：</strong>?base=b1&pattern=p001&msg=xxx<br>
+      <strong>功能：</strong>展示生成的成品卡片<br>
+      <strong>操作：</strong>分享好友 / 下单实体(¥58) / 再做一张</p>
+    </div>
+  </div>
+</div>
+
+<div class="miao-border"></div>
+
+<!-- ==================== 5. 用户流程 ==================== -->
+<div class="section" id="flow">
+  <div class="section-num">Section 05</div>
+  <h2><span class="knot">❖</span> 用户流程 <span class="knot">❖</span></h2>
+  <div class="sec-sub">User Flow</div>
+
+  <h3>主流程 · 文化认知 → 情感连接 → 消费转化</h3>
+  <div class="flow">
+    <div class="flow-step active">启动页</div><span class="flow-arrow">→</span>
+    <div class="flow-step active">首页</div><span class="flow-arrow">→</span>
+    <div class="flow-step">纹样库</div><span class="flow-arrow">→</span>
+    <div class="flow-step">纹样详情</div><span class="flow-arrow">→</span>
+    <div class="flow-step" style="border-color:var(--gold)">AI 对话</div><span class="flow-arrow">→</span>
+    <div class="flow-step">明信片 DIY</div><span class="flow-arrow">→</span>
+    <div class="flow-step" style="background:var(--sha);color:var(--cream);border-color:var(--sha)">下单购买</div>
+  </div>
+
+  <h3>分支流程</h3>
+  <div class="grid-2">
+    <div class="card">
+      <h4>路径 A · 文化探索型</h4>
+      <p>首页 → 纹样库 → 详情(读故事) → AI对话(深聊) → 收藏 → 下次再来</p>
+    </div>
+    <div class="card">
+      <h4>路径 B · 即时消费型</h4>
+      <p>首页 → 文创商店 → 商品详情 → 加购下单</p>
+    </div>
+    <div class="card">
+      <h4>路径 C · 社交分享型</h4>
+      <p>首页 → 明信片 DIY → 选底色+纹样+祝福 → 生成 → 分享好友</p>
+    </div>
+    <div class="card">
+      <h4>路径 D · 线下联动型</h4>
+      <p>线下扫码 → 纹样识别 → 详情(读故事) → AI对话 → 下单同款</p>
+    </div>
+  </div>
+
+  <h3>页面跳转关系</h3>
+  <table>
+    <tr><th>出发页</th><th>目标页</th><th>触发方式</th></tr>
+    <tr><td>启动页</td><td>首页</td><td>2.6s 自动跳转 (switchTab)</td></tr>
+    <tr><td>首页</td><td>AI 对话</td><td>点击蝴蝶妈妈卡片 (navigateTo)</td></tr>
+    <tr><td>首页六宫格</td><td>各功能页</td><td>点击图标 (navigateTo/switchTab)</td></tr>
+    <tr><td>纹样库</td><td>纹样详情</td><td>点击卡片 (navigateTo?id=xxx)</td></tr>
+    <tr><td>纹样库</td><td>扫码识纹</td><td>点击扫码入口 (navigateTo)</td></tr>
+    <tr><td>纹样详情</td><td>AI 对话</td><td>点击"问蝴蝶妈妈" (navigateTo?query=xxx)</td></tr>
+    <tr><td>纹样详情</td><td>明信片定制</td><td>点击"做明信片" (navigateTo)</td></tr>
+    <tr><td>商店</td><td>商品详情</td><td>点击卡片 (navigateTo?id=xxx)</td></tr>
+    <tr><td>明信片定制</td><td>明信片结果</td><td>点击"生成明信片" (navigateTo?base&pattern&msg)</td></tr>
+    <tr><td>扫码识纹</td><td>纹样详情</td><td>识别完成后跳转 (redirectTo?id=p001)</td></tr>
+    <tr><td>个人中心</td><td>AI 对话</td><td>点击底部 AI 入口 (navigateTo)</td></tr>
+  </table>
+</div>
+
+<div class="miao-border"></div>
+
+<!-- ==================== 6. 技术架构 ==================== -->
+<div class="section" id="architecture">
+  <div class="section-num">Section 06</div>
+  <h2><span class="knot">❖</span> 技术架构 <span class="knot">❖</span></h2>
+  <div class="sec-sub">Technical Architecture</div>
+
+  <div class="arch-box">
+    <div class="arch-layer">
+      <div class="arch-label arch-label-blue">表现层</div>
+      <div class="arch-items">
+        <div class="arch-item">WXML 模板</div>
+        <div class="arch-item">WXSS 样式</div>
+        <div class="arch-item">CSS 变量设计 Token</div>
+        <div class="arch-item">宋体 Serif 标题</div>
+        <div class="arch-item">CSS 渐变 + Emoji 占位</div>
+      </div>
+    </div>
+    <div style="text-align:center;color:var(--gold);font-size:16px;margin:4px 0">↕</div>
+    <div class="arch-layer">
+      <div class="arch-label arch-label-gold">逻辑层</div>
+      <div class="arch-items">
+        <div class="arch-item">Page JS 页面逻辑</div>
+        <div class="arch-item">App.js 全局状态</div>
+        <div class="arch-item highlight">ai.js 关键词匹配引擎</div>
+        <div class="arch-item">wx API (导航/弹窗/Toast)</div>
+      </div>
+    </div>
+    <div style="text-align:center;color:var(--gold);font-size:16px;margin:4px 0">↕</div>
+    <div class="arch-layer">
+      <div class="arch-label arch-label-green">数据层</div>
+      <div class="arch-items">
+        <div class="arch-item highlight">mock.js 本地 Mock 数据</div>
+        <div class="arch-item">8 纹样 + 8 商品 + 6 AI QA</div>
+        <div class="arch-item">无后端 / 无网络请求</div>
+      </div>
+    </div>
+    <div style="text-align:center;color:var(--gold);font-size:16px;margin:4px 0">↕</div>
+    <div class="arch-layer">
+      <div class="arch-label arch-label-red">平台层</div>
+      <div class="arch-items">
+        <div class="arch-item">微信小程序原生框架</div>
+        <div class="arch-item">测试 AppID (touristappid)</div>
+        <div class="arch-item">不校验域名</div>
+        <div class="arch-item">ES6 模块化 (require)</div>
+      </div>
+    </div>
+  </div>
+
+  <h3>技术选型说明</h3>
+  <table>
+    <tr><th>维度</th><th>方案</th><th>理由</th></tr>
+    <tr><td>框架</td><td>微信小程序原生</td><td>无需额外编译，评委可直接在开发者工具中查看</td></tr>
+    <tr><td>UI</td><td>纯手写 WXSS</td><td>设计一致性强，不引入第三方 UI 库</td></tr>
+    <tr><td>数据</td><td>本地 JS Mock</td><td>演示版无需后端，数据可控，零延迟</td></tr>
+    <tr><td>AI</td><td>关键词匹配</td><td>Demo 阶段够用，正式版可接入大模型 API</td></tr>
+    <tr><td>图片</td><td>CSS 渐变 + Emoji</td><td>零资源依赖，加载极快，可随时替换真图</td></tr>
+  </table>
+
+  <h3>目录结构</h3>
+  <div class="card" style="font-family:'SF Mono','Menlo',monospace;font-size:13px;line-height:2;white-space:pre;overflow-x:auto">jinxiu-miniapp/
+├── app.js                  # 全局入口 + globalData
+├── app.json                # 页面路由 + tabBar + 窗口配置
+├── app.wxss                # 全局设计 Token + 公共样式
+├── project.config.json     # 开发者工具配置
+├── sitemap.json            # 站点地图
+├── utils/
+│   ├── mock.js             # 全部 Mock 数据（纹样/商品/AI/明信片）
+│   └── ai.js               # 蝴蝶妈妈关键词匹配引擎
+├── pages/
+│   ├── splash/             # P0 启动页
+│   ├── home/               # P1 首页 (Tab)
+│   ├── pattern/            # P2 纹样库 (Tab)
+│   ├── pattern-detail/     # P3 纹样详情
+│   ├── scan/               # P4 扫码识纹
+│   ├── shop/               # P5 文创商店 (Tab)
+│   ├── shop-detail/        # P6 商品详情
+│   ├── profile/            # P7 个人中心 (Tab)
+│   ├── ai-chat/            # P8 AI 对话
+│   ├── postcard/           # P9 明信片定制
+│   └── postcard-result/    # P10 明信片结果
+├── preview.html            # 浏览器预览版（交互式）
+└── 落地图-全页面展示.html   # 全页面设计落地图</div>
+</div>
+
+<div class="miao-border"></div>
+
+<!-- ==================== 7. 设计体系 ==================== -->
+<div class="section" id="design">
+  <div class="section-num">Section 07</div>
+  <h2><span class="knot">❖</span> 设计体系 <span class="knot">❖</span></h2>
+  <div class="sec-sub">Design System</div>
+
+  <h3>色彩体系</h3>
+  <p style="margin-bottom:12px">以"藏青 + 金"为核心双色调，传递非遗文化的深沉与珍贵感。</p>
+  <div class="swatch-row">
+    <div class="swatch"><div class="swatch-color" style="background:#112B4D"></div><div class="swatch-name">藏青</div><div class="swatch-hex">#112B4D</div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#031447"></div><div class="swatch-name">深海蓝</div><div class="swatch-hex">#031447</div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#264B6F"></div><div class="swatch-name">靛蓝</div><div class="swatch-hex">#264B6F</div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#1D4184"></div><div class="swatch-name">宝蓝</div><div class="swatch-hex">#1D4184</div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#D5B370"></div><div class="swatch-name">鎏金</div><div class="swatch-hex">#D5B370</div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#F4EFDF"></div><div class="swatch-name">素绢</div><div class="swatch-hex">#F4EFDF</div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#B22122"></div><div class="swatch-name">丹砂红</div><div class="swatch-hex">#B22122</div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#33674C"></div><div class="swatch-name">苗岭翠</div><div class="swatch-hex">#33674C</div></div>
+  </div>
+
+  <h3>纹样色系映射</h3>
+  <table>
+    <tr><th>纹样分类</th><th>主色</th><th>渐变</th><th>代表纹样</th></tr>
+    <tr><td>蝶纹 butterfly</td><td style="color:#B22122">丹砂红</td><td>#B22122 → #6a1010</td><td>蝴蝶妈妈 / 锦领蝶舞</td></tr>
+    <tr><td>龙纹 dragon</td><td style="color:#33674C">苗岭翠</td><td>#33674C → #1a3a2a</td><td>牛角龙</td></tr>
+    <tr><td>花鸟 flower</td><td style="color:#8a7030">鎏金</td><td>#D5B370 → #8a7030</td><td>墨染团花 / 鱼跃纹</td></tr>
+    <tr><td>几何 geometric</td><td style="color:#264B6F">靛蓝</td><td>#264B6F → #112B4D</td><td>彩绣回纹 / 青黛菱纹</td></tr>
+    <tr><td>图腾 totem</td><td style="color:#1D4184">宝蓝</td><td>#031447 → #1D4184</td><td>铜鼓太阳</td></tr>
+  </table>
+
+  <h3>字体策略</h3>
+  <div class="grid-2">
+    <div class="card">
+      <h4>标题字体</h4>
+      <p><strong>font-family：</strong>"Songti SC", "STSong", "SimSun", serif<br>
+      <strong>适用场景：</strong>品牌名、页面标题、卡片标题、按钮文字<br>
+      <strong>设计意图：</strong>宋体的横细竖粗与苗绣的"一针一纹"呼应</p>
+    </div>
+    <div class="card">
+      <h4>正文字体</h4>
+      <p><strong>font-family：</strong>-apple-system, "PingFang SC", "Microsoft YaHei", sans-serif<br>
+      <strong>适用场景：</strong>正文、描述、标签<br>
+      <strong>英文辅助：</strong>"Times New Roman" serif 斜体（品牌英文名、Section 标注）</p>
+    </div>
+  </div>
+
+  <h3>圆角体系</h3>
+  <div class="swatch-row">
+    <div class="card" style="flex:1;text-align:center;min-width:100px"><div style="width:40px;height:40px;background:var(--navy);border-radius:4px;margin:0 auto 6px"></div><p>sm · 4px<br>标签/小按钮</p></div>
+    <div class="card" style="flex:1;text-align:center;min-width:100px"><div style="width:40px;height:40px;background:var(--navy);border-radius:8px;margin:0 auto 6px"></div><p>md · 8px<br>卡片/输入框</p></div>
+    <div class="card" style="flex:1;text-align:center;min-width:100px"><div style="width:40px;height:40px;background:var(--navy);border-radius:12px;margin:0 auto 6px"></div><p>lg · 12px<br>内容区块</p></div>
+    <div class="card" style="flex:1;text-align:center;min-width:100px"><div style="width:40px;height:40px;background:var(--navy);border-radius:20px;margin:0 auto 6px"></div><p>xl · 20px<br>大卡片/预览</p></div>
+  </div>
+
+  <h3>装饰元素</h3>
+  <div class="grid-3">
+    <div class="card" style="text-align:center">
+      <div style="font-size:28px;color:var(--gold);margin-bottom:6px">❖</div>
+      <p>四角装饰符<br>卡片/Banner 角标</p>
+    </div>
+    <div class="card" style="text-align:center">
+      <div style="font-size:14px;color:var(--gold);margin-bottom:6px">››››› ‹‹‹‹‹</div>
+      <p>雷纹装饰带<br>品牌区域上下边界</p>
+    </div>
+    <div class="card" style="text-align:center">
+      <div style="height:4px;background-image:repeating-linear-gradient(90deg,var(--gold) 0 6px,transparent 6px 8px,var(--gold) 8px 9px,transparent 9px 12px);margin-bottom:10px"></div>
+      <p>苗绣分隔线<br>页面底部/章节分隔</p>
+    </div>
+  </div>
+</div>
+
+<div class="miao-border"></div>
+
+<!-- ==================== 8. 数据模型 ==================== -->
+<div class="section" id="data">
+  <div class="section-num">Section 08</div>
+  <h2><span class="knot">❖</span> 数据模型 <span class="knot">❖</span></h2>
+  <div class="sec-sub">Data Model · mock.js</div>
+
+  <p>当前版本所有数据存储于 <code>utils/mock.js</code>，通过 <code>require</code> 导入各页面。以下为各数据实体结构：</p>
+
+  <h3>纹样 Pattern</h3>
+  <table>
+    <tr><th>字段</th><th>类型</th><th>说明</th><th>示例</th></tr>
+    <tr><td>id</td><td>string</td><td>唯一标识</td><td>"p001"</td></tr>
+    <tr><td>name</td><td>string</td><td>纹样名称</td><td>"蝴蝶妈妈"</td></tr>
+    <tr><td>category</td><td>string</td><td>分类：butterfly/dragon/flower/geometric/totem</td><td>"butterfly"</td></tr>
+    <tr><td>image</td><td>string</td><td>图片路径（占位）</td><td>"/images/patterns/p-butterfly-mom.png"</td></tr>
+    <tr><td>price</td><td>number</td><td>版权价格（元）</td><td>29</td></tr>
+    <tr><td>story</td><td>string</td><td>文化故事描述</td><td>"苗族创世神话中…"</td></tr>
+  </table>
+
+  <h3>商品 Product</h3>
+  <table>
+    <tr><th>字段</th><th>类型</th><th>说明</th><th>示例</th></tr>
+    <tr><td>id</td><td>string</td><td>唯一标识</td><td>"s001"</td></tr>
+    <tr><td>name</td><td>string</td><td>商品名称</td><td>"文化对话盒 · 蝶语款"</td></tr>
+    <tr><td>price</td><td>number</td><td>售价（元）</td><td>268</td></tr>
+    <tr><td>originPrice</td><td>number?</td><td>原价（可选）</td><td>298</td></tr>
+    <tr><td>image</td><td>string</td><td>图片路径（占位）</td><td>"/images/products/box-butterfly.png"</td></tr>
+    <tr><td>desc</td><td>string</td><td>商品描述</td><td>"内含苗绣基础针法教程…"</td></tr>
+  </table>
+
+  <h3>AI 问答 aiQA</h3>
+  <table>
+    <tr><th>字段</th><th>类型</th><th>说明</th></tr>
+    <tr><td>keywords</td><td>string[]</td><td>触发关键词数组，用户输入包含任一即命中</td></tr>
+    <tr><td>answer</td><td>string</td><td>蝴蝶妈妈的回复文案</td></tr>
+  </table>
+  <p style="margin-top:8px">共 6 组问答，覆盖：自我介绍 / 苗绣概念 / 蝶纹含义 / 龙纹特征 / 铜鼓文化 / 购买定制。未命中时返回 <code>aiFallback</code> 引导语。</p>
+
+  <h3>明信片底板 PostcardBase</h3>
+  <table>
+    <tr><th>字段</th><th>类型</th><th>说明</th></tr>
+    <tr><td>id</td><td>string</td><td>"b1" ~ "b4"</td></tr>
+    <tr><td>name</td><td>string</td><td>底色名称（素绢米白/藏青墨染/青黛菱格/彩绣回纹）</td></tr>
+    <tr><td>color</td><td>string</td><td>CSS 颜色值</td></tr>
+  </table>
+</div>
+
+<div class="miao-border"></div>
+
+<!-- ==================== 9. AI 策略 ==================== -->
+<div class="section" id="ai">
+  <div class="section-num">Section 09</div>
+  <h2><span class="knot">❖</span> AI 策略 <span class="knot">❖</span></h2>
+  <div class="sec-sub">AI Strategy · Butterfly Mother</div>
+
+  <div class="card card-dark">
+    <h4>🦋 蝴蝶妈妈 · 角色设定</h4>
+    <p><strong>身份：</strong>苗族创世神话中的万物之母<br>
+    <strong>语调：</strong>温柔、有故事感、用"我"的第一人称讲述<br>
+    <strong>知识域：</strong>苗绣纹样故事、苗族文化、非遗常识、平台功能引导<br>
+    <strong>人格化策略：</strong>不像客服机器人，而像一位在枫木心中等你的祖母——用神话口吻讲真实文化</p>
+  </div>
+
+  <h3>当前版本 · 关键词匹配引擎</h3>
+  <div class="card">
+    <h4>实现逻辑 (utils/ai.js)</h4>
+    <p>1. 用户输入 → toLowerCase() 去空格<br>
+    2. 遍历 6 组 aiQA，逐一检查 keywords 数组<br>
+    3. 首个命中即返回 answer<br>
+    4. 无命中 → 返回 aiFallback 引导用户换个问法</p>
+  </div>
+
+  <h3>正式版 · 大模型接入规划</h3>
+  <table>
+    <tr><th>阶段</th><th>方案</th><th>优势</th></tr>
+    <tr><td>Demo（当前）</td><td>本地关键词匹配</td><td>零延迟、零成本、可控</td></tr>
+    <tr><td>v1.0</td><td>接入 Claude / GPT API + 苗绣知识库 RAG</td><td>自然语言理解、开放问答、个性化回复</td></tr>
+    <tr><td>v2.0</td><td>多模态：图片识别纹样 + 语音讲故事</td><td>线下扫码直接出故事、沉浸式体验</td></tr>
+  </table>
+
+  <h3>AI 问答覆盖清单</h3>
+  <div class="grid-2">
+    <div class="card"><h4>Q1 · 自我介绍</h4><p>触发词：你是谁/蝴蝶妈妈/介绍自己<br>回答：创世母神身份 + 十二枚蛋神话</p></div>
+    <div class="card"><h4>Q2 · 苗绣概念</h4><p>触发词：苗绣/什么是/非遗/刺绣<br>回答：穿在身上的史书 + 国家级非遗</p></div>
+    <div class="card"><h4>Q3 · 蝶纹含义</h4><p>触发词：蝶纹/蝶/蝴蝶纹<br>回答：不是小虫是祖母 + 生命起源</p></div>
+    <div class="card"><h4>Q4 · 龙纹特征</h4><p>触发词：龙/龙纹/苗龙/牛角龙<br>回答：苗龙在水里田里 + 与汉龙的区别</p></div>
+    <div class="card"><h4>Q5 · 铜鼓文化</h4><p>触发词：鼓/铜鼓/鼓藏节<br>回答：苗寨心跳 + 太阳纹 + 十二年一轮</p></div>
+    <div class="card"><h4>Q6 · 购买定制</h4><p>触发词：怎么买/定制/明信片/下单<br>回答：明信片 DIY 流程引导</p></div>
+  </div>
+</div>
+
+<div class="miao-border"></div>
+
+<!-- ==================== 10. 商业模式 ==================== -->
+<div class="section" id="business">
+  <div class="section-num">Section 10</div>
+  <h2><span class="knot">❖</span> 商业模式 <span class="knot">❖</span></h2>
+  <div class="sec-sub">Business Model</div>
+
+  <h3>收入模型</h3>
+  <div class="grid-3">
+    <div class="card card-gold" style="text-align:center">
+      <div style="font-size:28px;margin-bottom:6px">🎁</div>
+      <h4 style="color:var(--navy)">文创电商</h4>
+      <p style="color:var(--navy)">文化对话盒 ¥268<br>手提袋 ¥168-198<br>明信片 ¥58/套</p>
+    </div>
+    <div class="card" style="text-align:center">
+      <div style="font-size:28px;margin-bottom:6px">📜</div>
+      <h4>纹样版权</h4>
+      <p>数字纹样授权<br>¥15-39/枚<br>可用于个人创作/商业设计</p>
+    </div>
+    <div class="card" style="text-align:center">
+      <div style="font-size:28px;margin-bottom:6px">🤝</div>
+      <h4>B 端合作</h4>
+      <p>文旅景区合作<br>品牌联名定制<br>企业文化礼品</p>
+    </div>
+  </div>
+
+  <h3>价格策略</h3>
+  <table>
+    <tr><th>品类</th><th>SKU</th><th>定价</th><th>毛利预估</th></tr>
+    <tr><td>文化对话盒</td><td>2 款（蝶语/龙纹）</td><td>¥268</td><td>~55%</td></tr>
+    <tr><td>苗绣手提袋</td><td>2 款</td><td>¥168-198</td><td>~50%</td></tr>
+    <tr><td>明信片套装</td><td>4 款（6张/套）</td><td>¥58</td><td>~65%</td></tr>
+    <tr><td>纹样版权</td><td>8 枚</td><td>¥15-39</td><td>~90%（数字商品）</td></tr>
+  </table>
+</div>
+
+<div class="miao-border"></div>
+
+<!-- ==================== 11. 迭代路线 ==================== -->
+<div class="section" id="roadmap">
+  <div class="section-num">Section 11</div>
+  <h2><span class="knot">❖</span> 迭代路线 <span class="knot">❖</span></h2>
+  <div class="sec-sub">Product Roadmap</div>
+
+  <div class="grid-2">
+    <div class="card card-dark">
+      <h4>v0.1.0 · Demo 演示版 ← 当前</h4>
+      <p>
+        ✅ 11 个页面全部完成<br>
+        ✅ 本地 Mock 数据<br>
+        ✅ AI 关键词匹配 6 组 QA<br>
+        ✅ 明信片 3 步 DIY<br>
+        ✅ 文创商品 8 件<br>
+        ✅ CSS 渐变 + Emoji 视觉占位<br>
+        🎯 用途：比赛演示 + PPT 截图 + 录屏
+      </p>
+    </div>
+    <div class="card">
+      <h4>v1.0 · 正式版（规划中）</h4>
+      <p>
+        ○ 接入云开发后端（微信云 / Supabase）<br>
+        ○ 真实图片资源替换<br>
+        ○ AI 接入大模型 API (RAG + 苗绣知识库)<br>
+        ○ 微信支付 / 支付宝支付<br>
+        ○ 用户注册登录 + 收藏/订单持久化<br>
+        ○ 明信片生成真实图片 + 分享海报
+      </p>
+    </div>
+    <div class="card">
+      <h4>v2.0 · 体验升级版</h4>
+      <p>
+        ○ 多模态 AI：拍照识纹 + 语音讲故事<br>
+        ○ AR 试穿苗绣服饰<br>
+        ○ 纹样创作工具（用户可组合纹样）<br>
+        ○ 社区功能：分享作品 + 绣娘入驻<br>
+        ○ 线下联动：博物馆/苗寨扫码体验
+      </p>
+    </div>
+    <div class="card">
+      <h4>v3.0 · 平台化</h4>
+      <p>
+        ○ 绣娘作品 Marketplace<br>
+        ○ B 端品牌联名定制系统<br>
+        ○ 苗绣 NFT / 数字藏品<br>
+        ○ 文旅景区联动模式<br>
+        ○ 国际化（英文版 + 海外文创出海）
+      </p>
+    </div>
+  </div>
+</div>
+
+</div><!-- .container -->
+
+<!-- ==================== FOOTER ==================== -->
+<div class="doc-footer">
+  <div class="ft-brand"><span class="knot">❖</span> 江流丝语 <span class="knot">❖</span></div>
+  <div style="color:var(--gold);font-size:13px;letter-spacing:3px;margin:6px 0">一针一纹 · 苗韵千年</div>
+  <div class="ft-sub">苗绣数字人文交互平台 · 产品说明书 v0.1.0</div>
+  <div class="ft-sub" style="margin-top:4px">项目团队 · 西南大学 · 挑战杯省赛 / 含弘杯 · 2026</div>
+  <div class="ft-sub" style="margin-top:12px;opacity:.5">本文档为项目演示版配套产品说明，最终解释权归团队所有</div>
+</div>
+
+</body>
+</html>

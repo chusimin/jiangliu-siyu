@@ -1,0 +1,104 @@
+<view class="pf-page">
+
+  <!-- 用户头部 -->
+  <view class="pf-head">
+    <view class="pf-head-band">
+      <text class="band-arrow">&gt;&gt;&gt;</text>
+      <text class="band-en">JiangLiuSiYu · My Profile</text>
+      <text class="band-arrow">&lt;&lt;&lt;</text>
+    </view>
+
+    <view class="pf-user">
+      <view class="pf-avatar">
+        <text class="pf-avatar-emoji">🦋</text>
+      </view>
+      <view class="pf-user-info">
+        <view class="pf-name">{{user.nickname}}</view>
+        <view class="pf-id">苗绣 ID : JLS{{user.id}}</view>
+        <view class="pf-tag">
+          <text class="tag-item">Z 世代文化探索者</text>
+        </view>
+      </view>
+      <view class="pf-edit" bindtap="onEdit">
+        <text class="pf-edit-icon">✎</text>
+      </view>
+    </view>
+
+    <!-- 数据统计条 -->
+    <view class="pf-stats">
+      <view class="stat-item" bindtap="onMenuTap" data-id="card">
+        <view class="stat-num">{{stats.cards}}</view>
+        <view class="stat-label">我的明信片</view>
+      </view>
+      <view class="stat-divider"></view>
+      <view class="stat-item" bindtap="onMenuTap" data-id="fav">
+        <view class="stat-num">{{stats.favs}}</view>
+        <view class="stat-label">收藏纹样</view>
+      </view>
+      <view class="stat-divider"></view>
+      <view class="stat-item" bindtap="onMenuTap" data-id="order">
+        <view class="stat-num">{{stats.orders}}</view>
+        <view class="stat-label">订单</view>
+      </view>
+      <view class="stat-divider"></view>
+      <view class="stat-item">
+        <view class="stat-num">{{stats.points}}</view>
+        <view class="stat-label">绣花积分</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 订单入口 -->
+  <view class="pf-order card">
+    <view class="order-head">
+      <view class="order-title">我的订单</view>
+      <text class="order-more" bindtap="onMenuTap" data-id="order">查看全部 ›</text>
+    </view>
+    <view class="order-grid">
+      <view class="order-item" bindtap="onMenuTap" data-id="order">
+        <view class="order-icon">⏳</view>
+        <view class="order-label">待付款</view>
+      </view>
+      <view class="order-item" bindtap="onMenuTap" data-id="order">
+        <view class="order-icon">📦</view>
+        <view class="order-label">待发货</view>
+      </view>
+      <view class="order-item" bindtap="onMenuTap" data-id="order">
+        <view class="order-icon">🚚</view>
+        <view class="order-label">待收货</view>
+      </view>
+      <view class="order-item" bindtap="onMenuTap" data-id="order">
+        <view class="order-icon">✍️</view>
+        <view class="order-label">待评价</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 菜单列表 -->
+  <view class="pf-menu card">
+    <view class="menu-item" wx:for="{{menu}}" wx:key="id"
+          bindtap="onMenuTap" data-id="{{item.id}}">
+      <text class="menu-icon">{{item.icon}}</text>
+      <text class="menu-text">{{item.text}}</text>
+      <text class="menu-arrow">›</text>
+    </view>
+  </view>
+
+  <!-- AI 对话入口（温和） -->
+  <view class="pf-ai-card" bindtap="onAskMom">
+    <view class="pf-ai-avatar">🦋</view>
+    <view class="pf-ai-body">
+      <view class="pf-ai-title">蝴蝶妈妈在线</view>
+      <view class="pf-ai-sub">任何苗绣文化疑问，都可以问她</view>
+    </view>
+    <view class="pf-ai-go">›</view>
+  </view>
+
+  <!-- 版权信息 -->
+  <view class="pf-foot">
+    <view class="foot-logo">❖ 江流丝语 ❖</view>
+    <view class="foot-sub">苗绣数字人文交互平台</view>
+    <view class="foot-version">演示版 v0.1.0 · Since 2026</view>
+  </view>
+  <view class="foot-gap"></view>
+</view>

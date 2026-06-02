@@ -1,0 +1,156 @@
+.pr-page {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #F4EFDF 0%, #EFE8D0 100%);
+  padding: 40rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.pr-congrats {
+  text-align: center;
+  margin-bottom: 40rpx;
+}
+.pr-congrats-icon {
+  color: var(--c-gold);
+  font-size: 64rpx;
+  margin-bottom: 16rpx;
+  animation: sparkle 1.5s ease-in-out infinite alternate;
+}
+@keyframes sparkle {
+  0% { transform: scale(1) rotate(0); }
+  100% { transform: scale(1.15) rotate(15deg); }
+}
+.pr-congrats-title {
+  font-family: var(--font-title);
+  font-size: 40rpx;
+  color: var(--c-primary);
+  letter-spacing: 6rpx;
+  font-weight: 500;
+}
+.pr-congrats-sub {
+  color: var(--c-text-sub);
+  font-size: 24rpx;
+  letter-spacing: 3rpx;
+  margin-top: 8rpx;
+}
+
+/* 成品卡 */
+.result-card {
+  width: 100%;
+  border-radius: var(--r-xl);
+  padding: 40rpx;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24rpx;
+  position: relative;
+  box-shadow:
+    0 16rpx 60rpx rgba(17,43,77,0.2),
+    inset 0 0 0 2rpx rgba(213,179,112,0.4);
+  animation: cardIn 0.8s ease both;
+}
+@keyframes cardIn {
+  0% { transform: scale(0.85) rotateY(15deg); opacity: 0; }
+  100% { transform: scale(1) rotateY(0); opacity: 1; }
+}
+.rc-corner {
+  position: absolute;
+  color: var(--c-gold);
+  font-size: 32rpx;
+  opacity: 0.8;
+}
+.rc-tl { top: 20rpx; left: 20rpx; }
+.rc-tr { top: 20rpx; right: 20rpx; }
+.rc-bl { bottom: 20rpx; left: 20rpx; }
+.rc-br { bottom: 20rpx; right: 20rpx; }
+
+.rc-band {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+  color: var(--c-gold);
+  font-size: 18rpx;
+  opacity: 0.8;
+}
+.rc-band-arrow { letter-spacing: -2rpx; }
+.rc-brand {
+  color: rgba(244, 239, 223, 0.8);
+  font-family: "Times New Roman", serif;
+  font-style: italic;
+  font-size: 20rpx;
+  letter-spacing: 2rpx;
+}
+
+.rc-pattern {
+  width: 240rpx; height: 240rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 3rpx solid rgba(255,255,255,0.35);
+  box-shadow: 0 0 40rpx rgba(213,179,112,0.3);
+}
+.rc-pattern-butterfly { background: radial-gradient(circle, #D13232, #6a1010); }
+.rc-pattern-dragon { background: radial-gradient(circle, #5a9070, #1a3a2a); }
+.rc-pattern-flower { background: radial-gradient(circle, #E6CA8A, #8a7030); }
+.rc-pattern-geometric { background: radial-gradient(circle, #3A6B9C, #112B4D); }
+.rc-pattern-totem { background: radial-gradient(circle, #2D5CAE, #031447); }
+.rc-pattern-emoji { font-size: 140rpx; filter: brightness(1.2); }
+
+.rc-name {
+  color: var(--c-cream);
+  font-family: var(--font-title);
+  font-size: 36rpx;
+  letter-spacing: 6rpx;
+  text-shadow: 0 2rpx 10rpx rgba(0,0,0,0.3);
+}
+.rc-message {
+  color: var(--c-cream);
+  font-size: 28rpx;
+  letter-spacing: 2rpx;
+  line-height: 1.8;
+  text-align: center;
+  max-width: 85%;
+  text-shadow: 0 1rpx 6rpx rgba(0,0,0,0.2);
+  font-family: var(--font-title);
+}
+.rc-foot {
+  display: flex;
+  gap: 20rpx;
+  color: rgba(244, 239, 223, 0.7);
+  font-size: 22rpx;
+}
+
+/* 操作 */
+.pr-actions {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+  margin-top: 40rpx;
+}
+.pr-btn {
+  width: 100%;
+  text-align: center;
+  padding: 24rpx 0;
+  border-radius: 28rpx;
+  font-size: 30rpx;
+  letter-spacing: 4rpx;
+  font-family: var(--font-title);
+}
+.pr-btn-gold {
+  background: var(--c-gold);
+  color: var(--c-primary);
+}
+.pr-btn-sha {
+  background: var(--c-sha);
+  color: var(--c-cream);
+}
+.pr-btn-ghost {
+  background: transparent;
+  color: var(--c-primary);
+  border: 1rpx solid var(--c-primary);
+}

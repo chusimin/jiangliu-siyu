@@ -1,0 +1,56 @@
+{
+  "pages": [
+    "pages/splash/splash",
+    "pages/home/home",
+    "pages/pattern/pattern",
+    "pages/shop/shop",
+    "pages/profile/profile",
+    "pages/pattern-detail/pattern-detail",
+    "pages/scan/scan",
+    "pages/shop-detail/shop-detail",
+    "pages/ai-chat/ai-chat",
+    "pages/postcard/postcard",
+    "pages/postcard-result/postcard-result"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#112B4D",
+    "navigationBarTextStyle": "white",
+    "navigationBarTitleText": "江流丝语",
+    "backgroundColor": "#F4EFDF",
+    "backgroundTextStyle": "light"
+  },
+  "tabBar": {
+    "color": "#8a8a8a",
+    "selectedColor": "#112B4D",
+    "backgroundColor": "#F4EFDF",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/home/home",
+        "text": "首页",
+        "iconPath": "images/tabbar/home.png",
+        "selectedIconPath": "images/tabbar/home-active.png"
+      },
+      {
+        "pagePath": "pages/pattern/pattern",
+        "text": "纹样库",
+        "iconPath": "images/tabbar/pattern.png",
+        "selectedIconPath": "images/tabbar/pattern-active.png"
+      },
+      {
+        "pagePath": "pages/shop/shop",
+        "text": "文创",
+        "iconPath": "images/tabbar/shop.png",
+        "selectedIconPath": "images/tabbar/shop-active.png"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的",
+        "iconPath": "images/tabbar/profile.png",
+        "selectedIconPath": "images/tabbar/profile-active.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

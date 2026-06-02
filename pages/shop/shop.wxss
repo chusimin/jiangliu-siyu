@@ -1,0 +1,283 @@
+.shop-page {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #F4EFDF 0%, #EFE8D0 100%);
+  padding-bottom: 80rpx;
+}
+
+/* Hero */
+.shop-hero {
+  background:
+    radial-gradient(ellipse at top right, rgba(213,179,112,0.2), transparent 60%),
+    linear-gradient(180deg, #112B4D 0%, #031447 100%);
+  padding: 30rpx 40rpx 40rpx;
+  color: var(--c-cream);
+  border-radius: 0 0 40rpx 40rpx;
+  position: relative;
+  overflow: hidden;
+}
+.shop-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent 0 40rpx,
+    rgba(213, 179, 112, 0.04) 40rpx 41rpx
+  );
+  pointer-events: none;
+}
+.hero-band {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  color: var(--c-gold);
+  font-size: 20rpx;
+  opacity: 0.85;
+  margin-bottom: 20rpx;
+}
+.band-arrow { letter-spacing: -2rpx; }
+.band-en {
+  color: var(--c-cream);
+  font-family: "Times New Roman", serif;
+  font-style: italic;
+  font-size: 22rpx;
+}
+.hero-title {
+  font-family: var(--font-title);
+  font-size: 48rpx;
+  letter-spacing: 8rpx;
+  font-weight: 500;
+}
+.hero-sub {
+  color: var(--c-gold);
+  font-size: 24rpx;
+  letter-spacing: 6rpx;
+  margin-top: 8rpx;
+}
+
+/* 分类 */
+.shop-cat {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16rpx;
+  margin: 30rpx 40rpx 20rpx;
+}
+.cat-item {
+  background: #fff;
+  border-radius: var(--r-md);
+  padding: 20rpx 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8rpx;
+  border: 1rpx solid rgba(213, 179, 112, 0.25);
+}
+.cat-icon {
+  font-size: 36rpx;
+  color: var(--c-primary);
+}
+.cat-text {
+  font-size: 22rpx;
+  color: var(--c-text);
+  letter-spacing: 1rpx;
+}
+.cat-item-on {
+  background: var(--c-primary);
+  border-color: var(--c-gold);
+}
+.cat-item-on .cat-icon,
+.cat-item-on .cat-text {
+  color: var(--c-cream);
+}
+
+/* 精选头条卡 */
+.shop-headline {
+  margin: 20rpx 40rpx;
+  padding: 36rpx;
+  background:
+    radial-gradient(circle at right, rgba(213,179,112,0.25), transparent 60%),
+    linear-gradient(135deg, #B22122 0%, #6a1010 100%);
+  color: var(--c-cream);
+  border-radius: var(--r-lg);
+  position: relative;
+  border: 1rpx solid rgba(213, 179, 112, 0.5);
+  overflow: hidden;
+}
+.hl-tag {
+  display: inline-block;
+  padding: 4rpx 14rpx;
+  background: var(--c-gold);
+  color: var(--c-primary);
+  font-family: "Times New Roman", serif;
+  font-weight: bold;
+  font-size: 20rpx;
+  letter-spacing: 2rpx;
+  border-radius: 6rpx;
+  margin-bottom: 12rpx;
+}
+.hl-title {
+  font-family: var(--font-title);
+  font-size: 40rpx;
+  letter-spacing: 4rpx;
+  font-weight: 500;
+  margin-bottom: 10rpx;
+}
+.hl-desc {
+  font-size: 22rpx;
+  color: rgba(244, 239, 223, 0.8);
+  line-height: 1.5;
+  margin-bottom: 18rpx;
+}
+.hl-price {
+  font-family: var(--font-title);
+  font-size: 44rpx;
+  color: var(--c-gold);
+  font-weight: 600;
+}
+.hl-price-old {
+  font-size: 22rpx;
+  color: rgba(244, 239, 223, 0.5);
+  text-decoration: line-through;
+  margin-left: 10rpx;
+  font-weight: normal;
+}
+.hl-badge {
+  position: absolute;
+  right: 30rpx;
+  bottom: 36rpx;
+  padding: 10rpx 22rpx;
+  background: var(--c-gold);
+  color: var(--c-primary);
+  font-size: 24rpx;
+  border-radius: 30rpx;
+  font-family: var(--font-title);
+  letter-spacing: 2rpx;
+}
+
+/* 分节头 */
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin: 40rpx 40rpx 20rpx;
+  padding-left: 16rpx;
+  border-left: 4rpx solid var(--c-gold);
+}
+.section-title {
+  font-family: var(--font-title);
+  font-size: 32rpx;
+  color: var(--c-primary);
+  letter-spacing: 4rpx;
+}
+.section-sub {
+  color: var(--c-text-sub);
+  font-size: 22rpx;
+}
+
+/* 商品网格 */
+.prod-grid {
+  padding: 0 40rpx;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24rpx;
+}
+.prod-card {
+  background: #fff;
+  border-radius: var(--r-md);
+  overflow: hidden;
+  box-shadow: 0 6rpx 24rpx rgba(17,43,77,0.08);
+  border: 1rpx solid rgba(213, 179, 112, 0.2);
+  display: flex;
+  flex-direction: column;
+}
+.prod-cover {
+  width: 100%;
+  height: 280rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+.prod-cover::after {
+  content: '';
+  position: absolute;
+  inset: 16rpx;
+  border: 1rpx solid rgba(255,255,255,0.3);
+  border-radius: 8rpx;
+}
+.prod-cover-0 { background: linear-gradient(135deg, #264B6F, #112B4D); }
+.prod-cover-1 { background: linear-gradient(135deg, #B22122, #6a1010); }
+.prod-cover-2 { background: linear-gradient(135deg, #D5B370, #8a7030); }
+.prod-cover-3 { background: linear-gradient(135deg, #33674C, #1a3a2a); }
+.prod-emoji {
+  font-size: 100rpx;
+  filter: brightness(1.15);
+}
+.prod-promo {
+  position: absolute;
+  top: 14rpx;
+  left: 14rpx;
+  padding: 4rpx 12rpx;
+  background: rgba(178, 33, 34, 0.95);
+  color: var(--c-cream);
+  font-size: 20rpx;
+  border-radius: 12rpx;
+  letter-spacing: 1rpx;
+  z-index: 2;
+}
+.prod-body {
+  padding: 18rpx 22rpx 22rpx;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10rpx;
+}
+.prod-name {
+  font-family: var(--font-title);
+  font-size: 26rpx;
+  color: var(--c-primary);
+  letter-spacing: 2rpx;
+  line-height: 1.4;
+  font-weight: 500;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.prod-desc {
+  color: var(--c-text-sub);
+  font-size: 20rpx;
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  flex: 1;
+}
+.prod-price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 10rpx;
+  margin-top: auto;
+}
+.price-now {
+  color: var(--c-sha);
+  font-size: 32rpx;
+  font-family: var(--font-title);
+  font-weight: 600;
+}
+.price-old {
+  color: var(--c-text-sub);
+  font-size: 22rpx;
+  text-decoration: line-through;
+}
+
+.foot-text {
+  text-align: center;
+  color: var(--c-text-sub);
+  font-size: 22rpx;
+  margin-top: 40rpx;
+  letter-spacing: 4rpx;
+}
+.foot-gap { height: 40rpx; }

@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <circle cx="100" cy="100" r="98" fill="#1B2A4A"/>
+
+  <g transform="translate(100,100)">
+    <!-- All coords relative to center (0,0) -->
+
+    <!-- === Head === -->
+    <circle cx="0" cy="-56" r="8" fill="#c8d0dc"/>
+    <circle cx="0" cy="-57.5" r="3.2" fill="#1B2A4A"/>
+
+    <!-- === Arms - sweeping arcs from shoulders outward-upward === -->
+    <path d="M-5,-46 C-18,-56 -34,-52 -40,-46" fill="none" stroke="#c8d0dc" stroke-width="3.8" stroke-linecap="round"/>
+    <path d="M5,-46 C18,-56 34,-52 40,-46" fill="none" stroke="#c8d0dc" stroke-width="3.8" stroke-linecap="round"/>
+
+    <!-- === LEFT UPPER WING - 3 leaf petals === -->
+    <!-- Outer petal (largest) -->
+    <path d="M-8,-30 C-14,-38 -28,-44 -40,-40 C-50,-36 -52,-24 -46,-18 C-40,-12 -28,-14 -18,-22 C-12,-26 -8,-28 -8,-30Z"
+          fill="#c8d0dc"/>
+    <!-- Outer petal center vein -->
+    <path d="M-12,-30 C-20,-36 -34,-36 -44,-28" fill="none" stroke="#1B2A4A" stroke-width="1.6" stroke-linecap="round"/>
+
+    <!-- Middle petal -->
+    <path d="M-6,-26 C-10,-32 -20,-36 -30,-32 C-36,-28 -36,-20 -30,-16 C-24,-12 -14,-14 -8,-22 C-6,-24 -6,-26 -6,-26Z"
+          fill="#c8d0dc"/>
+    <!-- Middle petal vein -->
+    <path d="M-8,-27 C-14,-32 -24,-30 -32,-24" fill="none" stroke="#1B2A4A" stroke-width="1.3" stroke-linecap="round"/>
+
+    <!-- Inner petal (smallest) -->
+    <path d="M-4,-22 C-6,-28 -14,-30 -20,-26 C-24,-22 -22,-16 -16,-14 C-10,-12 -6,-16 -4,-22Z"
+          fill="#c8d0dc"/>
+    <!-- Inner petal vein -->
+    <path d="M-6,-23 C-10,-26 -16,-24 -20,-20" fill="none" stroke="#1B2A4A" stroke-width="1.1" stroke-linecap="round"/>
+
+    <!-- === RIGHT UPPER WING - 3 leaf petals (mirror) === -->
+    <!-- Outer petal -->
+    <path d="M8,-30 C14,-38 28,-44 40,-40 C50,-36 52,-24 46,-18 C40,-12 28,-14 18,-22 C12,-26 8,-28 8,-30Z"
+          fill="#c8d0dc"/>
+    <path d="M12,-30 C20,-36 34,-36 44,-28" fill="none" stroke="#1B2A4A" stroke-width="1.6" stroke-linecap="round"/>
+
+    <!-- Middle petal -->
+    <path d="M6,-26 C10,-32 20,-36 30,-32 C36,-28 36,-20 30,-16 C24,-12 14,-14 8,-22 C6,-24 6,-26 6,-26Z"
+          fill="#c8d0dc"/>
+    <path d="M8,-27 C14,-32 24,-30 32,-24" fill="none" stroke="#1B2A4A" stroke-width="1.3" stroke-linecap="round"/>
+
+    <!-- Inner petal -->
+    <path d="M4,-22 C6,-28 14,-30 20,-26 C24,-22 22,-16 16,-14 C10,-12 6,-16 4,-22Z"
+          fill="#c8d0dc"/>
+    <path d="M6,-23 C10,-26 16,-24 20,-20" fill="none" stroke="#1B2A4A" stroke-width="1.1" stroke-linecap="round"/>
+
+    <!-- === LEFT LOWER WING === -->
+    <path d="M-5,-14 C-12,-6 -26,8 -34,22 C-40,34 -36,44 -28,46 C-20,46 -14,38 -10,26 C-6,14 -4,0 -4,-10Z"
+          fill="#c8d0dc"/>
+    <!-- Lower wing veins -->
+    <path d="M-6,-10 C-14,2 -24,18 -30,32 C-34,40 -32,44 -28,44" fill="none" stroke="#1B2A4A" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="M-6,-4 C-12,8 -20,22 -24,32" fill="none" stroke="#1B2A4A" stroke-width="1" stroke-linecap="round"/>
+    <!-- Wing tip leaf -->
+    <path d="M-28,46 C-32,50 -38,50 -40,46" fill="none" stroke="#c8d0dc" stroke-width="2.8" stroke-linecap="round"/>
+
+    <!-- === RIGHT LOWER WING === -->
+    <path d="M5,-14 C12,-6 26,8 34,22 C40,34 36,44 28,46 C20,46 14,38 10,26 C6,14 4,0 4,-10Z"
+          fill="#c8d0dc"/>
+    <path d="M6,-10 C14,2 24,18 30,32 C34,40 32,44 28,44" fill="none" stroke="#1B2A4A" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="M6,-4 C12,8 20,22 24,32" fill="none" stroke="#1B2A4A" stroke-width="1" stroke-linecap="round"/>
+    <!-- Wing tip leaf -->
+    <path d="M28,46 C32,50 38,50 40,46" fill="none" stroke="#c8d0dc" stroke-width="2.8" stroke-linecap="round"/>
+
+    <!-- === Body center line === -->
+    <line x1="0" y1="-26" x2="0" y2="38" stroke="#c8d0dc" stroke-width="3" stroke-linecap="round"/>
+
+    <!-- === Bottom antennae === -->
+    <path d="M-2,36 C-6,44 -14,50 -20,52" fill="none" stroke="#c8d0dc" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M2,36 C6,44 14,50 20,52" fill="none" stroke="#c8d0dc" stroke-width="2.2" stroke-linecap="round"/>
+  </g>
+</svg>

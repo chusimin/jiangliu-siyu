@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "纹样库 · Patterns",
+  "navigationBarBackgroundColor": "#112B4D",
+  "navigationBarTextStyle": "white",
+  "backgroundColor": "#F4EFDF",
+  "usingComponents": {
+    "miao-header": "/components/miao-header/miao-header"
+  }
+}

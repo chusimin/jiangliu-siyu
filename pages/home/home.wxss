@@ -1,0 +1,291 @@
+.home {
+  min-height: 100vh;
+  background: #EDE8DC;
+  padding-bottom: 40rpx;
+}
+
+/* ===== 顶部搜索栏 ===== */
+.top-area {
+  padding: 20rpx 32rpx 16rpx;
+  background: #EDE8DC;
+}
+.search-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16rpx 20rpx 16rpx 32rpx;
+  background: #fff;
+  border-radius: 40rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.06);
+}
+.search-ph {
+  color: #b0b0b0;
+  font-size: 28rpx;
+  letter-spacing: 1rpx;
+}
+.search-icon-wrap {
+  width: 56rpx;
+  height: 56rpx;
+  background: #112B4D;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.search-icon-q {
+  color: #fff;
+  font-size: 28rpx;
+  font-weight: 600;
+  font-family: serif;
+}
+
+/* ===== Banner ===== */
+.banner {
+  margin: 0 32rpx 0;
+  height: 360rpx;
+  border-radius: 24rpx;
+  overflow: hidden;
+}
+.banner-card {
+  width: 100%;
+  height: 100%;
+  border-radius: 24rpx;
+  overflow: hidden;
+}
+.banner-img {
+  width: 100%;
+  height: 100%;
+}
+
+/* ===== 今日纹语 ===== */
+.daily-quote {
+  padding: 16rpx 40rpx 20rpx;
+  display: flex;
+  align-items: center;
+  gap: 6rpx;
+}
+.quote-label {
+  font-size: 26rpx;
+  color: #444;
+  font-weight: 500;
+}
+.quote-text {
+  font-size: 26rpx;
+  color: #666;
+  font-style: italic;
+}
+
+/* ===== 6宫格 ===== */
+.grid-card {
+  margin: 8rpx 32rpx 24rpx;
+  background: #fff;
+  border-radius: 24rpx;
+  padding: 32rpx 20rpx 24rpx;
+  box-shadow: 0 2rpx 16rpx rgba(0,0,0,0.05);
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28rpx 0;
+}
+.grid-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12rpx;
+}
+.grid-icon-wrap {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 28rpx;
+  background: #f5f3ee;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.grid-icon-img {
+  width: 64rpx;
+  height: 64rpx;
+}
+.grid-text {
+  font-size: 24rpx;
+  color: #333;
+  letter-spacing: 2rpx;
+}
+
+/* ===== 每日精选 ===== */
+.section-header {
+  padding: 16rpx 40rpx 12rpx;
+}
+.section-title {
+  font-family: var(--font-title);
+  font-size: 32rpx;
+  color: var(--c-primary);
+  letter-spacing: 4rpx;
+  font-weight: 600;
+}
+
+.featured-swiper {
+  height: 340rpx;
+  margin: 0 32rpx;
+}
+.featured-card {
+  width: 100%;
+  height: 300rpx;
+  border-radius: 20rpx;
+  overflow: hidden;
+  position: relative;
+}
+.featured-img {
+  width: 100%;
+  height: 100%;
+}
+.featured-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 20rpx 24rpx;
+  background: linear-gradient(transparent, rgba(0,0,0,0.5));
+}
+.featured-title {
+  color: #fff;
+  font-size: 30rpx;
+  font-weight: 600;
+  letter-spacing: 2rpx;
+  font-family: var(--font-title);
+}
+.featured-sub {
+  color: rgba(255,255,255,0.85);
+  font-size: 22rpx;
+  margin-top: 4rpx;
+}
+.featured-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 48rpx;
+  height: 48rpx;
+  background: rgba(255,255,255,0.7);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32rpx;
+  color: #333;
+  line-height: 1;
+}
+.featured-arrow-l { left: 16rpx; }
+.featured-arrow-r { right: 16rpx; }
+
+/* ===== AI 智能助手入口 ===== */
+.ai-entry {
+  margin: 12rpx 32rpx 24rpx;
+  padding: 24rpx;
+  display: flex;
+  align-items: flex-end;
+}
+.ai-left {
+  display: flex;
+  align-items: flex-end;
+  gap: 0;
+  position: relative;
+  width: 100%;
+}
+.ai-avatar {
+  width: 160rpx;
+  height: 200rpx;
+  border-radius: 16rpx;
+  flex-shrink: 0;
+}
+.ai-bubble {
+  position: relative;
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 16rpx 20rpx;
+  margin-left: -10rpx;
+  margin-bottom: 80rpx;
+  box-shadow: 0 2rpx 10rpx rgba(0,0,0,0.08);
+}
+.ai-bubble::before {
+  content: '';
+  position: absolute;
+  left: -12rpx;
+  bottom: 20rpx;
+  width: 0;
+  height: 0;
+  border: 8rpx solid transparent;
+  border-right-color: #fff;
+}
+.ai-bubble-text {
+  font-size: 22rpx;
+  color: #333;
+  line-height: 1.5;
+}
+.ai-badge-wrap {
+  position: absolute;
+  left: 40rpx;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+}
+.ai-badge {
+  background: linear-gradient(135deg, #4A7BD5, #6C5CE7);
+  color: #fff;
+  font-size: 20rpx;
+  padding: 8rpx 16rpx;
+  border-radius: 8rpx;
+  letter-spacing: 1rpx;
+}
+.ai-badge-sub {
+  font-size: 18rpx;
+  color: #6C5CE7;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+/* ===== 创作区 ===== */
+.create-section {
+  margin: 0 32rpx 24rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 60rpx;
+  padding: 24rpx 0;
+}
+.create-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12rpx;
+}
+.create-icon {
+  width: 120rpx;
+  height: 120rpx;
+}
+.create-label {
+  font-size: 28rpx;
+  color: #333;
+  letter-spacing: 4rpx;
+  font-family: var(--font-title);
+}
+.create-right {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  padding: 16rpx 28rpx;
+  background: #D4544A;
+  border-radius: 36rpx;
+  color: #fff;
+}
+.create-hand {
+  font-size: 32rpx;
+}
+.create-btn-text {
+  font-size: 24rpx;
+  letter-spacing: 2rpx;
+}
+
+.foot-gap { height: 40rpx; }

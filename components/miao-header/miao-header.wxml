@@ -1,0 +1,13 @@
+<view class="mh-wrap">
+  <view class="mh-band">
+    <text class="mh-arrow">››››››</text>
+    <text class="mh-en">{{enTitle}}</text>
+    <text class="mh-arrow">‹‹‹‹‹‹</text>
+  </view>
+  <view class="mh-title-row">
+    <text class="mh-corner">❖</text>
+    <text class="mh-title">{{title}}</text>
+    <text class="mh-corner">❖</text>
+  </view>
+  <view class="mh-sub" wx:if="{{subtitle}}">{{subtitle}}</view>
+</view>

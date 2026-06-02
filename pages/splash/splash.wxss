@@ -1,0 +1,253 @@
+/* ===== 启始页 · 浅蓝灰渐变 + 苗绣纹样 ===== */
+
+.splash {
+  width: 100vw;
+  height: 100vh;
+  background: linear-gradient(
+    168deg,
+    #C8D0DC 0%,
+    #B8C4D4 20%,
+    #C2C8D8 40%,
+    #C8B8C0 60%,
+    #B0A8B8 80%,
+    #A8A0B0 100%
+  );
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---- 背景纹样装饰层 ---- */
+.bg-pattern-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.pattern-group {
+  position: absolute;
+}
+
+.pattern-tl { top: 40rpx; left: -20rpx; }
+.pattern-tr { top: 20rpx; right: -20rpx; }
+.pattern-bl { bottom: 80rpx; left: -10rpx; }
+.pattern-br { bottom: 40rpx; right: -20rpx; }
+.pattern-center-l { top: 50%; left: -40rpx; transform: translateY(-50%); }
+.pattern-center-r { top: 45%; right: -40rpx; transform: translateY(-50%); }
+
+/* 卷云纹 — 圆弧螺旋 */
+.swirl {
+  border-radius: 50%;
+  border: 4rpx solid rgba(255, 255, 255, 0.18);
+  position: absolute;
+}
+
+.swirl-1 {
+  width: 200rpx; height: 200rpx;
+  top: 80rpx; left: 40rpx;
+  border-color: rgba(180, 140, 160, 0.2);
+  border-right-color: transparent;
+  transform: rotate(-30deg);
+}
+.swirl-2 {
+  width: 140rpx; height: 140rpx;
+  top: 160rpx; left: 100rpx;
+  border-color: rgba(255, 255, 255, 0.15);
+  border-bottom-color: transparent;
+  transform: rotate(45deg);
+}
+.swirl-3 {
+  width: 260rpx; height: 260rpx;
+  top: 60rpx; right: 20rpx;
+  border-color: rgba(180, 140, 160, 0.18);
+  border-left-color: transparent;
+  transform: rotate(20deg);
+}
+.swirl-4 {
+  width: 220rpx; height: 220rpx;
+  bottom: 120rpx; left: 20rpx;
+  border-color: rgba(180, 140, 160, 0.22);
+  border-top-color: transparent;
+  transform: rotate(-15deg);
+}
+.swirl-5 {
+  width: 160rpx; height: 160rpx;
+  bottom: 40rpx; left: 80rpx;
+  border-color: rgba(255, 255, 255, 0.16);
+  border-right-color: transparent;
+  transform: rotate(60deg);
+}
+.swirl-6 {
+  width: 240rpx; height: 240rpx;
+  bottom: 60rpx; right: 10rpx;
+  border-color: rgba(180, 140, 160, 0.2);
+  border-bottom-color: transparent;
+  transform: rotate(-40deg);
+}
+.swirl-7 {
+  width: 180rpx; height: 180rpx;
+  top: 0; left: 40rpx;
+  border-color: rgba(255, 255, 255, 0.15);
+  border-left-color: transparent;
+  transform: rotate(30deg);
+}
+.swirl-8 {
+  width: 120rpx; height: 120rpx;
+  top: 60rpx; left: 80rpx;
+  border-color: rgba(180, 140, 160, 0.18);
+  border-top-color: transparent;
+  transform: rotate(-50deg);
+}
+.swirl-9 {
+  width: 200rpx; height: 200rpx;
+  top: 0; right: 20rpx;
+  border-color: rgba(255, 255, 255, 0.14);
+  border-right-color: transparent;
+  transform: rotate(15deg);
+}
+.swirl-10 {
+  width: 150rpx; height: 150rpx;
+  top: 80rpx; right: 60rpx;
+  border-color: rgba(180, 140, 160, 0.2);
+  border-bottom-color: transparent;
+  transform: rotate(-25deg);
+}
+
+/* 锯齿纹 — 折线装饰 */
+.zigzag {
+  position: absolute;
+  height: 6rpx;
+  width: 200rpx;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0,
+    transparent 10rpx,
+    rgba(255, 255, 255, 0.15) 10rpx,
+    rgba(255, 255, 255, 0.15) 20rpx
+  );
+}
+
+.zigzag-1 {
+  top: 320rpx; left: 60rpx;
+  width: 240rpx;
+  transform: rotate(35deg);
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0, transparent 8rpx,
+    rgba(180, 140, 160, 0.2) 8rpx, rgba(180, 140, 160, 0.2) 16rpx
+  );
+}
+.zigzag-2 {
+  top: 280rpx; right: 40rpx;
+  width: 200rpx;
+  transform: rotate(-25deg);
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0, transparent 10rpx,
+    rgba(255, 255, 255, 0.18) 10rpx, rgba(255, 255, 255, 0.18) 20rpx
+  );
+}
+.zigzag-3 {
+  bottom: 280rpx; left: 40rpx;
+  width: 180rpx;
+  transform: rotate(-30deg);
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0, transparent 8rpx,
+    rgba(255, 255, 255, 0.16) 8rpx, rgba(255, 255, 255, 0.16) 16rpx
+  );
+}
+.zigzag-4 {
+  bottom: 200rpx; right: 30rpx;
+  width: 220rpx;
+  transform: rotate(20deg);
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0, transparent 10rpx,
+    rgba(180, 140, 160, 0.18) 10rpx, rgba(180, 140, 160, 0.18) 20rpx
+  );
+}
+
+/* 菱形装饰 */
+.diamond {
+  position: absolute;
+  width: 80rpx;
+  height: 80rpx;
+  border: 3rpx solid rgba(255, 255, 255, 0.15);
+  transform: rotate(45deg);
+}
+.diamond-1 {
+  top: 360rpx; right: 60rpx;
+  border-color: rgba(180, 140, 160, 0.18);
+}
+.diamond-2 {
+  bottom: 300rpx; right: 80rpx;
+  border-color: rgba(255, 255, 255, 0.14);
+  width: 60rpx; height: 60rpx;
+}
+
+/* ---- 中心内容 ---- */
+.center-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 60rpx;
+  opacity: 0;
+  transform: translateY(30rpx);
+  transition: opacity 1s ease, transform 1s ease;
+  margin-top: -80rpx;
+}
+
+.center-content.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ---- Logo 图片 ---- */
+.logo-img {
+  width: 200rpx;
+  height: 200rpx;
+  border-radius: 50%;
+}
+
+
+/* ---- 竖排标题 ---- */
+.title-vertical {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.title-char {
+  font-family: "Songti SC", "STSong", "SimSun", serif;
+  font-size: 56rpx;
+  color: #2A3A50;
+  letter-spacing: 4rpx;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.title-dot {
+  font-size: 28rpx;
+  color: #4A5A6A;
+  line-height: 1;
+}
+
+/* ---- 全屏触摸进入 ---- */
+.touch-area {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 10;
+}

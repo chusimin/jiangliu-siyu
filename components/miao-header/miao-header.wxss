@@ -1,0 +1,64 @@
+.mh-wrap {
+  background: linear-gradient(180deg, #112B4D 0%, #031447 100%);
+  padding: 30rpx 40rpx 40rpx;
+  text-align: center;
+  border-radius: 0 0 40rpx 40rpx;
+  position: relative;
+  overflow: hidden;
+}
+.mh-wrap::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    135deg,
+    transparent 0 30rpx,
+    rgba(213, 179, 112, 0.05) 30rpx 31rpx
+  );
+  pointer-events: none;
+}
+.mh-band {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14rpx;
+  color: var(--c-gold, #D5B370);
+  font-size: 20rpx;
+  letter-spacing: 2rpx;
+  opacity: 0.9;
+  margin-bottom: 16rpx;
+}
+.mh-arrow {
+  letter-spacing: -2rpx;
+}
+.mh-en {
+  color: var(--c-cream, #F4EFDF);
+  font-family: "Times New Roman", serif;
+  font-style: italic;
+  font-size: 22rpx;
+}
+.mh-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20rpx;
+  margin: 8rpx 0;
+}
+.mh-corner {
+  color: var(--c-gold, #D5B370);
+  font-size: 28rpx;
+}
+.mh-title {
+  color: var(--c-cream, #F4EFDF);
+  font-family: "Songti SC", "STSong", serif;
+  font-size: 52rpx;
+  letter-spacing: 10rpx;
+  font-weight: 500;
+}
+.mh-sub {
+  color: var(--c-gold, #D5B370);
+  font-size: 24rpx;
+  letter-spacing: 8rpx;
+  margin-top: 8rpx;
+  opacity: 0.92;
+}

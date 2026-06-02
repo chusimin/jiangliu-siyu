@@ -1,0 +1,53 @@
+<view class="pr-page">
+  <view class="pr-congrats">
+    <view class="pr-congrats-icon">✦</view>
+    <view class="pr-congrats-title">你的明信片已生成</view>
+    <view class="pr-congrats-sub">独一无二的苗绣纹样明信片</view>
+  </view>
+
+  <!-- 成品卡 -->
+  <view class="result-card" style="background: {{base.color}};">
+    <view class="rc-corner rc-tl">❖</view>
+    <view class="rc-corner rc-tr">❖</view>
+    <view class="rc-corner rc-bl">❖</view>
+    <view class="rc-corner rc-br">❖</view>
+
+    <view class="rc-band">
+      <text class="rc-band-arrow">&gt;&gt;&gt;</text>
+      <text class="rc-brand">江流丝语 · JiangLiuSiYu</text>
+      <text class="rc-band-arrow">&lt;&lt;&lt;</text>
+    </view>
+
+    <view class="rc-pattern rc-pattern-{{pattern.category}}">
+      <text class="rc-pattern-emoji">{{catEmoji[pattern.category]}}</text>
+    </view>
+
+    <view class="rc-name">{{pattern.name}}</view>
+    <view class="rc-message" wx:if="{{message}}">{{message}}</view>
+    <view class="rc-message" wx:if="{{!message}}">愿这片苗绣纹样，温暖你的旅途。</view>
+
+    <view class="rc-foot">
+      <view class="rc-from">来自 · 苗绣访客</view>
+      <view class="rc-date">{{today}}</view>
+    </view>
+
+    <view class="rc-band">
+      <text class="rc-band-arrow">&gt;&gt;&gt;</text>
+      <text class="rc-brand">苗绣数字人文交互平台</text>
+      <text class="rc-band-arrow">&lt;&lt;&lt;</text>
+    </view>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="pr-actions">
+    <view class="pr-btn pr-btn-gold" bindtap="onShare">
+      分享给好友
+    </view>
+    <view class="pr-btn pr-btn-sha" bindtap="onOrder">
+      下单实体明信片 · ¥58
+    </view>
+    <view class="pr-btn pr-btn-ghost" bindtap="onAgain">
+      再做一张
+    </view>
+  </view>
+</view>
