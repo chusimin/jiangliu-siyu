@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>江流丝语 · 智能助手丝丝 设计预览</title>
+<style>
+:root{
+  --c-brown:#6B4A2F; --c-brown-deep:#3C2715; --c-ochre:#B5763A;
+  --c-gold:#C8A86B; --c-gold-deep:#A07E3C; --c-cream:#F3EBDD;
+  --c-card:#FBF6EC; --c-sha:#B22122; --c-jade:#33674C;
+  --c-text:#3A2A1C; --c-sub:#8A7355; --c-line:rgba(107,74,47,.12);
+  --serif:"Songti SC","STSong","SimSun",serif;
+  --sans:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+  --sh-card:0 8px 22px rgba(107,74,47,.10);
+  --sh-float:0 7px 15px rgba(60,39,21,.30);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-font-smoothing:antialiased;}
+body{
+  font-family:var(--sans);
+  background:#1e160f radial-gradient(ellipse at 25% 15%, #2e2016, #0f0b07);
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  padding:52px 20px 60px;
+  gap:20px;
+}
+.cap{
+  color:#c9b48f;
+  font-family:var(--serif);
+  letter-spacing:3px;
+  font-size:15px;
+  text-align:center;
+}
+.cap small{
+  display:block;
+  color:#7d6b52;
+  font-size:11px;
+  letter-spacing:1px;
+  margin-top:4px;
+  font-family:var(--sans);
+}
+
+/* ===== 手机外壳 ===== */
+.phone{
+  width:393px;
+  background:var(--c-cream);
+  border-radius:46px;
+  box-shadow:0 30px 80px rgba(0,0,0,.55), 0 0 0 11px #14100c, 0 0 0 13px #2c2118;
+  overflow:hidden;
+  position:relative;
+}
+
+/* 状态栏 */
+.statusbar{
+  height:50px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 30px 0 34px;
+  font-size:15px;
+  font-weight:600;
+  color:var(--c-text);
+  position:relative;
+  z-index:5;
+  background:var(--c-cream);
+}
+.statusbar .r{display:flex;align-items:center;gap:7px;}
+.island{
+  position:absolute;
+  top:11px;
+  left:50%;
+  transform:translateX(-50%);
+  width:108px;height:30px;
+  background:#000;
+  border-radius:18px;
+}
+.sig{display:flex;gap:2px;align-items:flex-end;height:11px;}
+.sig i{width:3px;background:var(--c-text);border-radius:1px;}
+.sig i:nth-child(1){height:4px}.sig i:nth-child(2){height:6px}.sig i:nth-child(3){height:8px}.sig i:nth-child(4){height:11px}
+.bat{width:25px;height:12px;border:1.5px solid var(--c-text);border-radius:3px;position:relative;padding:1.5px;}
+.bat::after{content:"";position:absolute;right:-3px;top:3px;width:2px;height:5px;background:var(--c-text);border-radius:0 1px 1px 0;}
+.bat i{display:block;height:100%;width:75%;background:var(--c-text);border-radius:1px;}
+
+/* ===== 导航栏 ===== */
+.nav-bar{
+  height:44px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 16px;
+  background:var(--c-cream);
+  border-bottom:1px solid var(--c-line);
+  position:relative;
+}
+.nav-back{
+  width:36px;height:36px;
+  border-radius:50%;
+  background:rgba(107,74,47,.08);
+  display:flex;align-items:center;justify-content:center;
+}
+.nav-back svg{width:18px;height:18px;color:var(--c-brown);}
+.nav-title{
+  font-family:var(--serif);
+  font-size:20px;
+  color:var(--c-brown);
+  letter-spacing:4px;
+  font-weight:600;
+  position:absolute;
+  left:50%;
+  transform:translateX(-50%);
+}
+.nav-r{width:36px;}
+
+/* ===== 内容滚动区 ===== */
+.screen{
+  background:var(--c-cream);
+  overflow-y:auto;
+  max-height:640px;
+}
+.screen::-webkit-scrollbar{display:none;}
+
+/* ===== Hero 卡 ===== */
+.hero{
+  margin:14px 16px 0;
+  border-radius:20px;
+  padding:20px 16px 0;
+  position:relative;
+  overflow:hidden;
+  min-height:160px;
+  background:linear-gradient(130deg, #5a3c25 0%, #7a5232 45%, #C0854A 100%);
+  box-shadow:var(--sh-float);
+}
+.hero-pat{
+  position:absolute;
+  right:70px;top:-10px;
+  width:140px;height:140px;
+  opacity:.1;pointer-events:none;
+}
+.hero-sun{
+  position:absolute;
+  left:-25px;bottom:-20px;
+  width:150px;height:150px;
+  opacity:.08;pointer-events:none;
+}
+.hero-left{
+  position:relative;
+  z-index:2;
+  max-width:58%;
+  padding-bottom:22px;
+}
+.hero-hello{
+  font-size:13px;
+  color:rgba(243,235,221,.80);
+  margin-bottom:6px;
+  letter-spacing:.5px;
+}
+.hero-nm{color:var(--c-gold);font-weight:600;}
+.hero-title{
+  font-family:var(--serif);
+  font-size:23px;
+  color:var(--c-cream);
+  letter-spacing:1.5px;
+  font-weight:600;
+  line-height:1.35;
+  margin-bottom:14px;
+  text-shadow:0 2px 8px rgba(0,0,0,.28);
+}
+.hero-badge{
+  display:inline-block;
+  background:var(--c-sha);
+  color:#fff;
+  font-size:12px;
+  padding:7px 14px;
+  border-radius:14px;
+  letter-spacing:1px;
+  line-height:1.4;
+  box-shadow:0 4px 10px rgba(178,33,34,.35);
+}
+.hero-ip{
+  position:absolute;
+  right:-4px;bottom:-6px;
+  width:140px;height:170px;
+  z-index:3;
+  filter:drop-shadow(0 4px 8px rgba(0,0,0,.38));
+  object-fit:contain;
+}
+
+/* ===== Info 卡 ===== */
+.info-card{
+  margin:10px 16px 0;
+  background:var(--c-card);
+  border-radius:14px;
+  border:1px solid var(--c-line);
+  box-shadow:var(--sh-card);
+  padding:14px 16px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.info-dots{display:flex;flex-direction:column;gap:4px;flex-shrink:0;}
+.dot{
+  display:block;
+  width:5px;height:5px;
+  border-radius:50%;
+  background:var(--c-line);
+}
+.dot.on{
+  width:5px;height:14px;
+  border-radius:3px;
+  background:var(--c-ochre);
+}
+.info-body{flex:1;}
+.info-t1{
+  font-family:var(--serif);
+  font-size:15px;
+  color:var(--c-brown);
+  font-weight:600;
+  letter-spacing:1px;
+  margin-bottom:4px;
+}
+.info-t2{font-size:12px;color:var(--c-sub);letter-spacing:.5px;}
+.info-arrow{
+  width:24px;height:24px;
+  border-radius:50%;
+  background:linear-gradient(135deg,var(--c-ochre),var(--c-gold));
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+}
+.info-arrow svg{width:12px;height:12px;color:#fff;}
+
+/* ===== chips 横排 ===== */
+.chips-row{
+  padding:12px 16px 0;
+  display:flex;
+  gap:8px;
+  overflow-x:auto;
+}
+.chips-row::-webkit-scrollbar{display:none;}
+.chip{
+  flex-shrink:0;
+  display:inline-flex;
+  align-items:center;
+  padding:8px 14px;
+  background:var(--c-card);
+  border:1px solid var(--c-gold);
+  border-radius:20px;
+  font-size:13px;
+  color:var(--c-brown);
+  white-space:nowrap;
+  box-shadow:0 2px 6px rgba(107,74,47,.08);
+}
+
+/* ===== 分割线 ===== */
+.divider{
+  margin:16px 16px 0;
+  height:1px;
+  background:var(--c-line);
+}
+.divider-label{
+  text-align:center;
+  font-size:11px;
+  color:var(--c-sub);
+  margin:4px 0 10px;
+  letter-spacing:1px;
+}
+
+/* ===== 消息流 ===== */
+.msg-list{padding:0 16px;}
+.msg-item{
+  display:flex;
+  align-items:flex-end;
+  gap:7px;
+  margin-bottom:16px;
+}
+.msg-ai{justify-content:flex-start;}
+.msg-user{justify-content:flex-end;}
+
+.msg-avatar-wrap{
+  width:36px;height:36px;
+  border-radius:50%;
+  overflow:hidden;
+  flex-shrink:0;
+  box-shadow:0 2px 6px rgba(107,74,47,.20);
+  border:1px solid var(--c-gold);
+}
+.msg-avatar-wrap img{width:100%;height:100%;object-fit:cover;}
+
+.msg-bubble{
+  max-width:68%;
+  padding:12px 14px;
+  font-size:14px;
+  line-height:1.75;
+  letter-spacing:.5px;
+}
+.msg-bubble-ai{
+  background:var(--c-card);
+  color:var(--c-text);
+  border-radius:3px 14px 14px 14px;
+  box-shadow:0 3px 10px rgba(107,74,47,.10);
+  border:1px solid var(--c-line);
+}
+.msg-bubble-user{
+  background:linear-gradient(135deg,#8a5a30,#6B4A2F);
+  color:var(--c-cream);
+  border-radius:14px 3px 14px 14px;
+  box-shadow:0 3px 10px rgba(107,74,47,.30);
+}
+
+/* ===== 浮动 chips (对话态) ===== */
+.chips-float{
+  padding:8px 16px;
+  display:flex;
+  gap:8px;
+  overflow-x:auto;
+  background:var(--c-cream);
+  border-top:1px solid var(--c-line);
+}
+.chips-float::-webkit-scrollbar{display:none;}
+
+/* ===== 输入栏 ===== */
+.input-bar{
+  background:#fff;
+  border-top:1px solid var(--c-line);
+  padding:9px 12px;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  box-shadow:0 -4px 12px rgba(107,74,47,.06);
+}
+.input-plus{
+  width:36px;height:36px;
+  border-radius:50%;
+  background:var(--c-card);
+  border:1px solid var(--c-line);
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+}
+.input-plus svg{width:18px;height:18px;color:var(--c-brown);}
+.input-wrap{
+  flex:1;
+  background:var(--c-cream);
+  border-radius:22px;
+  border:1px solid var(--c-line);
+  padding:0 14px;
+  height:36px;
+  display:flex;align-items:center;
+}
+.input-ph{
+  font-size:13px;
+  color:var(--c-sub);
+  letter-spacing:.5px;
+}
+.input-send{
+  width:36px;height:36px;
+  border-radius:50%;
+  background:linear-gradient(135deg,var(--c-gold),var(--c-ochre));
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+  box-shadow:0 3px 8px rgba(181,118,58,.35);
+}
+.input-send svg{width:18px;height:18px;color:#fff;}
+
+/* 底部 home indicator */
+.home-ind{
+  height:22px;
+  display:flex;align-items:center;justify-content:center;
+  background:var(--c-cream);
+}
+.home-ind i{
+  width:130px;height:5px;
+  background:rgba(60,39,21,.2);
+  border-radius:3px;
+}
+</style>
+</head>
+<body>
+
+<p class="cap">江流丝语 · 智能助手丝丝<br><small>AI Chat Page · 暖棕国风 VI · 393px preview</small></p>
+
+<!-- ===== 手机壳 · 欢迎态 ===== -->
+<div class="phone">
+  <!-- 状态栏 -->
+  <div class="statusbar">
+    <span>9:41</span>
+    <div class="island"></div>
+    <div class="r">
+      <div class="sig"><i></i><i></i><i></i><i></i></div>
+      <svg width="16" height="12" viewBox="0 0 16 12" fill="none"><path d="M8 2.5C9.9 2.5 11.6 3.3 12.8 4.6L14.2 3.2C12.6 1.5 10.4.5 8 .5S3.4 1.5 1.8 3.2L3.2 4.6C4.4 3.3 6.1 2.5 8 2.5Z" fill="#3A2A1C"/><path d="M8 5.5C9.1 5.5 10 5.9 10.7 6.6L12.1 5.2C11 4.1 9.6 3.5 8 3.5S5 4.1 3.9 5.2L5.3 6.6C6 5.9 6.9 5.5 8 5.5Z" fill="#3A2A1C"/><circle cx="8" cy="9.5" r="1.5" fill="#3A2A1C"/></svg>
+      <div class="bat"><i></i></div>
+    </div>
+  </div>
+
+  <!-- 导航栏 -->
+  <div class="nav-bar">
+    <div class="nav-back">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>
+    </div>
+    <div class="nav-title">丝丝</div>
+    <div class="nav-r"></div>
+  </div>
+
+  <!-- 内容区（欢迎态）-->
+  <div class="screen">
+
+    <!-- Hero 卡 -->
+    <div class="hero">
+      <!-- 纹样水印（SVG inline）-->
+      <svg class="hero-pat" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" style="position:absolute;right:70px;top:-10px;width:140px;height:140px;opacity:.12;pointer-events:none;">
+        <circle cx="100" cy="100" r="80" stroke="#C8A86B" stroke-width="3"/>
+        <circle cx="100" cy="100" r="55" stroke="#C8A86B" stroke-width="2"/>
+        <path d="M100 20 L100 180 M20 100 L180 100 M44 44 L156 156 M156 44 L44 156" stroke="#C8A86B" stroke-width="1.5" opacity=".6"/>
+        <circle cx="100" cy="100" r="20" fill="none" stroke="#C8A86B" stroke-width="2.5"/>
+      </svg>
+      <div class="hero-left">
+        <div class="hero-hello">您好，我是智能助手<span class="hero-nm">丝丝</span></div>
+        <div class="hero-title">请问有什么<br>可以帮您？</div>
+        <div class="hero-badge">试试对我说，苗绣的有趣历史？</div>
+      </div>
+      <img class="hero-ip" src="../images/ip/ip-girl-full.png" alt="丝丝立绘">
+    </div>
+
+    <!-- Info 卡 -->
+    <div class="info-card">
+      <div class="info-dots">
+        <span class="dot on"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+      </div>
+      <div class="info-body">
+        <div class="info-t1">能介绍文化相关知识</div>
+        <div class="info-t2">起源介绍：蝴蝶妈妈的故事</div>
+      </div>
+      <div class="info-arrow">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M9 18l6-6-6-6"/></svg>
+      </div>
+    </div>
+
+    <!-- 推荐问 chips -->
+    <div class="chips-row">
+      <div class="chip">"蝴蝶妈妈"对于苗绣的意义？</div>
+      <div class="chip">苗绣是什么？</div>
+    </div>
+
+    <!-- 分割示例对话区 -->
+    <div class="divider"></div>
+    <div class="divider-label">以下为示例对话气泡样式展示</div>
+
+    <!-- 消息流：示例2轮对话 -->
+    <div class="msg-list">
+
+      <!-- 轮1：用户问 -->
+      <div class="msg-item msg-user">
+        <div class="msg-bubble msg-bubble-user">蝶纹有什么含义？</div>
+      </div>
+      <!-- 轮1：丝丝答 -->
+      <div class="msg-item msg-ai">
+        <div class="msg-avatar-wrap">
+          <img src="../images/ip/ip-girl.png" alt="丝丝头像">
+        </div>
+        <div class="msg-bubble msg-bubble-ai">蝶在苗绣里不是小虫，是我——是祖母、是生命起源。胸前、袖口的蝶纹，都是在说：愿你记得自己从哪里来。</div>
+      </div>
+
+      <!-- 轮2：用户问 -->
+      <div class="msg-item msg-user">
+        <div class="msg-bubble msg-bubble-user">苗族从哪里来？</div>
+      </div>
+      <!-- 轮2：丝丝答 -->
+      <div class="msg-item msg-ai">
+        <div class="msg-avatar-wrap">
+          <img src="../images/ip/ip-girl.png" alt="丝丝头像">
+        </div>
+        <div class="msg-bubble msg-bubble-ai">苗人从黄河出发，渡江过山，五次大迁徙才到西南。衣上的山纹、水纹、田纹，每一道都是路。所以苗人说——我们的史书穿在身上。</div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- 对话态浮动 chips -->
+  <div class="chips-float">
+    <div class="chip">"蝴蝶妈妈"对于苗绣的意义？</div>
+    <div class="chip">苗绣是什么？</div>
+  </div>
+
+  <!-- 输入栏 -->
+  <div class="input-bar">
+    <div class="input-plus">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+    </div>
+    <div class="input-wrap">
+      <span class="input-ph">和丝丝聊聊…</span>
+    </div>
+    <div class="input-send">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13M22 2L15 22 11 13 2 9l20-7z"/></svg>
+    </div>
+  </div>
+
+  <!-- Home indicator -->
+  <div class="home-ind"><i></i></div>
+</div>
+
+<p class="cap" style="margin-top:12px;font-size:12px;color:#6b5438;">
+  暖棕国风 · Hero 渐变卡 / IP 立绘 ip-girl-full.png / 描金发送圆钮 / 朱砂 badge<br>
+  <span style="color:#554030;">用户气泡：线性暖棕渐变靠右 · 丝丝气泡：米卡靠左 · 消息流滚动</span>
+</p>
+
+</body>
+</html>

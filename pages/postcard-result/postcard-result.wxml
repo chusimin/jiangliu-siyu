@@ -1,53 +1,144 @@
+<!-- 绣寄情 · 明信片成品（暖棕国风）-->
 <view class="pr-page">
-  <view class="pr-congrats">
-    <view class="pr-congrats-icon">✦</view>
-    <view class="pr-congrats-title">你的明信片已生成</view>
-    <view class="pr-congrats-sub">独一无二的苗绣纹样明信片</view>
+
+  <!-- 顶部安全占位 + 自定义导航 -->
+  <view style="height: {{navTop}}px;" class="nav-safe"></view>
+  <view class="nav-bar fade-up">
+    <view class="nav-back tap" bindtap="onNavBack">
+      <image src="/images/svg/back.svg" mode="aspectFit"></image>
+    </view>
+    <view class="nav-title">
+      <text class="nav-t">我的明信片</text>
+      <text class="nav-en">My Postcard</text>
+    </view>
+    <view class="nav-placeholder"></view>
   </view>
 
-  <!-- 成品卡 -->
-  <view class="result-card" style="background: {{base.color}};">
-    <view class="rc-corner rc-tl">❖</view>
-    <view class="rc-corner rc-tr">❖</view>
-    <view class="rc-corner rc-bl">❖</view>
-    <view class="rc-corner rc-br">❖</view>
-
-    <view class="rc-band">
-      <text class="rc-band-arrow">&gt;&gt;&gt;</text>
-      <text class="rc-brand">江流丝语 · JiangLiuSiYu</text>
-      <text class="rc-band-arrow">&lt;&lt;&lt;</text>
+  <!-- 庆祝标题 -->
+  <view class="pr-congrats fade-up-1">
+    <view class="congrats-ornament">
+      <view class="orn-line"></view>
+      <text class="orn-symbol">❖</text>
+      <view class="orn-line"></view>
     </view>
+    <text class="congrats-title">心意已成 ❖</text>
+    <text class="congrats-sub">你的苗绣明信片已制作完成</text>
+  </view>
 
-    <view class="rc-pattern rc-pattern-{{pattern.category}}">
-      <text class="rc-pattern-emoji">{{catEmoji[pattern.category]}}</text>
+  <!-- 成品明信片卡 -->
+  <view class="result-wrap fade-up-2">
+    <!-- 外层装饰 -->
+    <view class="result-shadow-wrap">
+      <view class="result-card" style="background: {{base.color}};">
+
+        <!-- 描金四角 -->
+        <view class="rc-corner rc-tl"></view>
+        <view class="rc-corner rc-tr"></view>
+        <view class="rc-corner rc-bl"></view>
+        <view class="rc-corner rc-br"></view>
+
+        <!-- 顶部品牌 band -->
+        <view class="rc-band rc-band-top">
+          <view class="rcb-line"></view>
+          <view class="rcb-inner">
+            <text class="rcb-text">江流丝语 · JiangLiuSiYu</text>
+          </view>
+          <view class="rcb-line"></view>
+        </view>
+
+        <!-- 纹样主图 -->
+        <view class="rc-art-block">
+          <view class="rc-art" style="background: {{patternBgMap[pattern.category]}};">
+            <image
+              src="{{patternSvgMap[pattern.category]}}"
+              mode="aspectFit"
+              class="rc-art-img"
+            ></image>
+          </view>
+          <!-- 印章环 -->
+          <view class="rc-seal-ring"></view>
+        </view>
+
+        <!-- 纹样名 -->
+        <view class="rc-name-row">
+          <view class="rc-name-line"></view>
+          <text class="rc-name">{{pattern.name}}</text>
+          <view class="rc-name-line"></view>
+        </view>
+
+        <!-- 寄语 -->
+        <view class="rc-msg-block">
+          <text class="rc-msg" wx:if="{{message}}">{{message}}</text>
+          <text class="rc-msg" wx:else>愿这片苗绣纹样，温暖你的旅途。</text>
+        </view>
+
+        <!-- 分割线 -->
+        <view class="rc-divider"></view>
+
+        <!-- 落款 + 日期 -->
+        <view class="rc-foot">
+          <view class="rc-from-col">
+            <text class="rc-from-label">寄自</text>
+            <text class="rc-from-val">苗绣访客</text>
+          </view>
+          <view class="rc-seal">
+            <image src="/images/svg/tuan.svg" mode="aspectFit" class="rc-seal-img"></image>
+          </view>
+          <view class="rc-date-col">
+            <text class="rc-date-label">日期</text>
+            <text class="rc-date-val">{{today}}</text>
+          </view>
+        </view>
+
+        <!-- 底部 band -->
+        <view class="rc-band rc-band-bot">
+          <view class="rcb-line"></view>
+          <view class="rcb-inner">
+            <text class="rcb-text">苗绣数字人文交互平台 · 非遗传承</text>
+          </view>
+          <view class="rcb-line"></view>
+        </view>
+
+      </view>
     </view>
+  </view>
 
-    <view class="rc-name">{{pattern.name}}</view>
-    <view class="rc-message" wx:if="{{message}}">{{message}}</view>
-    <view class="rc-message" wx:if="{{!message}}">愿这片苗绣纹样，温暖你的旅途。</view>
-
-    <view class="rc-foot">
-      <view class="rc-from">来自 · 苗绣访客</view>
-      <view class="rc-date">{{today}}</view>
+  <!-- 底板名 + 纹样说明 -->
+  <view class="pr-meta fade-up-3">
+    <view class="meta-chip">
+      <view class="chip-dot"></view>
+      <text class="chip-t">底板：{{base.name}}</text>
     </view>
-
-    <view class="rc-band">
-      <text class="rc-band-arrow">&gt;&gt;&gt;</text>
-      <text class="rc-brand">苗绣数字人文交互平台</text>
-      <text class="rc-band-arrow">&lt;&lt;&lt;</text>
+    <view class="meta-chip">
+      <view class="chip-dot"></view>
+      <text class="chip-t">纹样：{{pattern.name}}</text>
     </view>
   </view>
 
   <!-- 操作按钮 -->
-  <view class="pr-actions">
-    <view class="pr-btn pr-btn-gold" bindtap="onShare">
-      分享给好友
+  <view class="pr-actions fade-up-4">
+    <view class="action-btn btn-share tap" bindtap="onShare">
+      <image src="/images/svg/send.svg" mode="aspectFit" class="action-ic"></image>
+      <view class="action-text">
+        <text class="action-t">分享给好友</text>
+        <text class="action-s">生成苗绣纹样分享卡</text>
+      </view>
     </view>
-    <view class="pr-btn pr-btn-sha" bindtap="onOrder">
-      下单实体明信片 · ¥58
+    <view class="action-btn btn-order tap" bindtap="onOrder">
+      <image src="/images/svg/heart.svg" mode="aspectFit" class="action-ic"></image>
+      <view class="action-text">
+        <text class="action-t">下单实体寄送</text>
+        <text class="action-s">¥58 · 6 张装 · 3-5 日到</text>
+      </view>
     </view>
-    <view class="pr-btn pr-btn-ghost" bindtap="onAgain">
-      再做一张
+    <view class="action-btn btn-again tap" bindtap="onAgain">
+      <image src="/images/svg/refresh.svg" mode="aspectFit" class="action-ic"></image>
+      <view class="action-text">
+        <text class="action-t">再做一张</text>
+        <text class="action-s">重新选择纹样与底板</text>
+      </view>
     </view>
   </view>
+
+  <view class="foot-gap"></view>
 </view>

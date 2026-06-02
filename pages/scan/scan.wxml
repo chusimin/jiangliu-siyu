@@ -1,49 +1,86 @@
+<!-- 扫一扫 · 暖棕国风 AR 苗绣识别 -->
 <view class="scan-page">
 
-  <!-- 模拟取景器 -->
-  <view class="scan-viewport">
-    <view class="vp-bg"></view>
+  <!-- 自定义导航头 -->
+  <view class="nav-bar" style="padding-top: {{navTop}}px;">
+    <view class="nav-back tap" bindtap="onBack">
+      <image src="/images/svg/back.svg" mode="aspectFit"></image>
+    </view>
+    <view class="nav-title">AR 苗绣识别</view>
+  </view>
 
-    <!-- 中央扫描框 -->
-    <view class="scan-box">
-      <view class="corner corner-tl"></view>
-      <view class="corner corner-tr"></view>
-      <view class="corner corner-bl"></view>
-      <view class="corner corner-br"></view>
-      <view class="scan-line {{scanning ? 'scan-line-on' : ''}}"></view>
+  <!-- 相机取景区（深色纹样背景模拟） -->
+  <view class="camera-zone">
+    <!-- 暗色渐变 + 纹样背景 -->
+    <view class="cam-bg"></view>
 
-      <!-- 纹样图预览（模拟已识别的图像） -->
-      <view class="vp-pattern-preview" wx:if="{{!scanning && !recognized}}">
-        <text class="vp-ph-icon">❖</text>
-      </view>
-      <view class="vp-pattern-result" wx:if="{{recognized}}">
-        <text class="vp-res-emoji">🦋</text>
-      </view>
+    <!-- 纹样水印装饰 -->
+    <image class="cam-deco cam-deco-tl" src="/images/svg/tuan.svg" mode="aspectFit"></image>
+    <image class="cam-deco cam-deco-br" src="/images/svg/fly.svg" mode="aspectFit"></image>
+
+    <!-- 扫描框 -->
+    <view class="scan-frame {{scanning ? 'frame-scanning' : ''}} {{recognized ? 'frame-done' : ''}}">
+      <!-- 四角（scanframe 风格白色四角） -->
+      <image class="sf-img" src="/images/svg/scanframe.svg" mode="aspectFit"></image>
+
+      <!-- 描金扫描线 -->
+      <view class="scan-beam {{scanning ? 'beam-on' : ''}} {{recognized ? 'beam-hidden' : ''}}"></view>
+
+      <!-- 识别成功遮罩 -->
+      <view class="scan-success-ring" wx:if="{{recognized}}"></view>
     </view>
 
-    <view class="scan-hint">
-      <text wx:if="{{!scanning && !recognized}}">将纹样或产品二维码对准取景框</text>
-      <text wx:if="{{scanning}}">正在识别中…</text>
-      <text wx:if="{{recognized}}">✓ 识别成功：{{resultName}}</text>
+    <!-- 扫描框下方标签 -->
+    <view class="scan-label tap" bindtap="onLabelTap">
+      <text class="sl-text">中国非物质文化遗产苗绣</text>
+      <text class="sl-arrow"> ›</text>
+    </view>
+
+    <!-- 扫描中提示 -->
+    <view class="scan-status" wx:if="{{scanning}}">
+      <view class="status-dot"></view>
+      <text class="status-txt">正在识别苗绣纹样…</text>
     </view>
   </view>
 
-  <!-- 底部操作 -->
-  <view class="scan-bottom">
-    <view class="scan-tips-title">扫码识纹功能</view>
-    <view class="scan-tips-text">
-      在文创产品上扫描苗绣二维码，即可了解纹样名字、出处、文化含义。演示版点击下方按钮模拟识别。
-    </view>
+  <!-- 识别结果卡（从底部滑入） -->
+  <view class="result-card {{recognized ? 'card-show' : ''}}">
+    <!-- 江江讲解区 -->
+    <view class="rc-inner">
+      <!-- 左侧 IP 男孩立绘 -->
+      <image class="rc-ip" src="/images/ip/ip-boy-full.png" mode="aspectFit"></image>
 
-    <view class="scan-actions">
-      <button class="scan-btn scan-btn-ghost" bindtap="onBack" wx:if="{{!recognized}}">取消</button>
-      <button class="scan-btn scan-btn-primary" bindtap="onSimulate" wx:if="{{!scanning && !recognized}}">
-        ⊟ 模拟扫码识别
-      </button>
-      <button class="scan-btn scan-btn-primary" bindtap="onGoResult" wx:if="{{recognized}}">
-        查看纹样详情 ›
-      </button>
-      <button class="scan-btn scan-btn-ghost" bindtap="onRescan" wx:if="{{recognized}}">再扫一次</button>
+      <!-- 右侧说明气泡 -->
+      <view class="rc-bubble">
+        <view class="rc-title">
+          <text class="rc-name">江江：</text>
+        </view>
+        <text class="rc-story">{{story}}</text>
+
+        <!-- 查看完整纹样按钮 -->
+        <view class="rc-cta tap" bindtap="onGoDetail">
+          <text class="rc-cta-txt">查看完整纹样</text>
+          <text class="rc-cta-arr"> ›</text>
+        </view>
+      </view>
     </view>
   </view>
+
+  <!-- 底部两个圆按钮（相册 + 重新扫描） -->
+  <view class="bottom-btns">
+    <view class="bb-btn tap" bindtap="onAlbum">
+      <image src="/images/svg/lib.svg" mode="aspectFit"></image>
+      <text>相册</text>
+    </view>
+    <view class="bb-scan-wrap {{!recognized ? 'pulse-ring' : ''}}" bindtap="onStartScan">
+      <view class="bb-center-btn tap">
+        <image src="/images/svg/scanframe.svg" mode="aspectFit"></image>
+      </view>
+    </view>
+    <view class="bb-btn tap" bindtap="onRescan">
+      <image src="/images/svg/refresh.svg" mode="aspectFit"></image>
+      <text>重新扫描</text>
+    </view>
+  </view>
+
 </view>

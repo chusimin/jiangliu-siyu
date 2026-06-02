@@ -1,140 +1,390 @@
+/* ===== 扫一扫 · 暖棕国风 AR 苗绣识别 ===== */
+
+/* ---- 页面容器 ---- */
 .scan-page {
   min-height: 100vh;
-  background: #000;
-  color: #fff;
+  background: #1a0e06;
   display: flex;
   flex-direction: column;
-}
-
-.scan-viewport {
-  flex: 1;
   position: relative;
   overflow: hidden;
+}
+
+/* ---- 自定义导航头 ---- */
+.nav-bar {
+  position: relative;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  padding-left: 32rpx;
+  padding-right: 32rpx;
+  padding-bottom: 16rpx;
+  background: transparent;
+}
+.nav-back {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 50%;
+  background: rgba(251, 246, 236, 0.14);
   display: flex;
   align-items: center;
   justify-content: center;
-  flex-direction: column;
-  padding: 40rpx;
-  min-height: 70vh;
+  flex-shrink: 0;
+  border: 1rpx solid rgba(200, 168, 107, 0.3);
 }
-.vp-bg {
+.nav-back image {
+  width: 36rpx;
+  height: 36rpx;
+  filter: brightness(4);
+}
+.nav-title {
+  font-family: var(--font-title);
+  font-size: 34rpx;
+  color: var(--c-cream);
+  letter-spacing: 4rpx;
+  font-weight: 600;
+}
+
+/* ---- 相机取景区 ---- */
+.camera-zone {
+  flex: 1;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 580rpx;
+  padding: 0 40rpx;
+}
+
+/* 深色纹样背景（模拟相机取景） */
+.cam-bg {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(circle at center, rgba(17,43,77,0.3) 0%, #000 70%),
-    repeating-linear-gradient(45deg, #0a0a0a 0 40rpx, #111 40rpx 80rpx);
+    radial-gradient(ellipse at 50% 40%, rgba(107, 74, 47, 0.25) 0%, #1a0e06 65%),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(181, 118, 58, 0.04) 0 8rpx,
+      transparent 8rpx 24rpx
+    ),
+    repeating-linear-gradient(
+      45deg,
+      rgba(107, 74, 47, 0.06) 0 6rpx,
+      transparent 6rpx 20rpx
+    );
+  z-index: 0;
 }
 
-.scan-box {
-  width: 520rpx;
-  height: 520rpx;
+/* 纹样水印角饰 */
+.cam-deco {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.12;
+}
+.cam-deco-tl {
+  width: 240rpx;
+  height: 240rpx;
+  top: -30rpx;
+  left: -30rpx;
+}
+.cam-deco-br {
+  width: 180rpx;
+  height: 180rpx;
+  bottom: 40rpx;
+  right: -20rpx;
+}
+
+/* ---- 扫描框 ---- */
+.scan-frame {
   position: relative;
-  z-index: 2;
-  background: rgba(0, 0, 0, 0.4);
-  border-radius: 20rpx;
+  z-index: 5;
+  width: 480rpx;
+  height: 480rpx;
   display: flex;
   align-items: center;
   justify-content: center;
+  transition: border-color 0.3s ease;
 }
 
-/* 四角 */
-.corner {
+/* scanframe.svg 四角图 */
+.sf-img {
   position: absolute;
-  width: 60rpx;
-  height: 60rpx;
-  border: 6rpx solid var(--c-gold);
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  /* 将 SVG 四角颜色滤镜白色 → 金色 */
+  filter: brightness(1.8) sepia(0.4) saturate(2);
 }
-.corner-tl { top: 0; left: 0; border-right: none; border-bottom: none; border-top-left-radius: 8rpx; }
-.corner-tr { top: 0; right: 0; border-left: none; border-bottom: none; border-top-right-radius: 8rpx; }
-.corner-bl { bottom: 0; left: 0; border-right: none; border-top: none; border-bottom-left-radius: 8rpx; }
-.corner-br { bottom: 0; right: 0; border-left: none; border-top: none; border-bottom-right-radius: 8rpx; }
+.frame-done .sf-img {
+  filter: brightness(2) sepia(0.6) saturate(2.5) hue-rotate(-10deg);
+}
 
-/* 扫描线 */
-.scan-line {
+/* ---- 描金扫描线 ---- */
+.scan-beam {
   position: absolute;
   left: 20rpx;
   right: 20rpx;
   height: 3rpx;
-  background: linear-gradient(90deg, transparent, var(--c-gold), transparent);
-  box-shadow: 0 0 20rpx var(--c-gold);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(200, 168, 107, 0.2) 15%,
+    #C8A86B 50%,
+    rgba(200, 168, 107, 0.2) 85%,
+    transparent 100%
+  );
+  box-shadow: 0 0 14rpx 2rpx rgba(200, 168, 107, 0.6);
   top: 20rpx;
   opacity: 0;
+  border-radius: 2rpx;
 }
-.scan-line-on {
-  animation: scanMove 1.8s linear infinite;
+.beam-on {
   opacity: 1;
+  animation: beamSweep 1.6s cubic-bezier(0.45, 0, 0.55, 1) infinite;
 }
-@keyframes scanMove {
-  0% { top: 20rpx; }
-  50% { top: calc(100% - 20rpx); }
-  100% { top: 20rpx; }
-}
-
-/* 模拟预览 / 结果 */
-.vp-pattern-preview {
-  font-size: 200rpx;
-  color: rgba(213, 179, 112, 0.4);
-}
-.vp-pattern-result {
-  font-size: 260rpx;
-  animation: resultPop 0.6s ease both;
-}
-@keyframes resultPop {
-  0% { transform: scale(0.3); opacity: 0; }
-  100% { transform: scale(1); opacity: 1; }
+.beam-hidden {
+  opacity: 0 !important;
+  animation: none !important;
 }
 
-.scan-hint {
-  margin-top: 60rpx;
-  text-align: center;
-  color: var(--c-cream);
-  font-size: 28rpx;
-  letter-spacing: 3rpx;
+@keyframes beamSweep {
+  0%   { top: 24rpx;  }
+  50%  { top: calc(100% - 24rpx); }
+  100% { top: 24rpx;  }
+}
+
+/* 识别成功光圈 */
+.scan-success-ring {
+  position: absolute;
+  inset: 40rpx;
+  border-radius: 12rpx;
+  border: 2rpx solid rgba(200, 168, 107, 0.5);
+  animation: ringFade 0.5s ease both;
+}
+@keyframes ringFade {
+  from { opacity: 0; transform: scale(1.1); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+/* ---- 扫描框下标签 ---- */
+.scan-label {
   position: relative;
-  z-index: 2;
+  z-index: 5;
+  margin-top: 40rpx;
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  background: rgba(60, 39, 21, 0.72);
+  border: 1rpx solid rgba(200, 168, 107, 0.35);
+  border-radius: 44rpx;
+  padding: 16rpx 36rpx;
+  backdrop-filter: blur(8px);
+}
+.sl-text {
+  font-family: var(--font-title);
+  font-size: 26rpx;
+  color: var(--c-cream);
+  letter-spacing: 3rpx;
+}
+.sl-arrow {
+  font-size: 28rpx;
+  color: var(--c-gold);
+  font-weight: 600;
 }
 
-/* 底部操作 */
-.scan-bottom {
-  background: rgba(17, 43, 77, 0.95);
-  padding: 40rpx 40rpx calc(40rpx + env(safe-area-inset-bottom));
-  border-top: 1rpx solid rgba(213, 179, 112, 0.4);
-}
-.scan-tips-title {
-  color: var(--c-gold);
-  font-family: var(--font-title);
-  font-size: 28rpx;
-  letter-spacing: 4rpx;
-  margin-bottom: 10rpx;
-}
-.scan-tips-text {
-  color: rgba(244, 239, 223, 0.7);
-  font-size: 24rpx;
-  line-height: 1.6;
-  margin-bottom: 30rpx;
-}
-.scan-actions {
+/* 扫描中状态提示 */
+.scan-status {
+  position: relative;
+  z-index: 5;
+  margin-top: 24rpx;
   display: flex;
-  gap: 16rpx;
+  align-items: center;
+  gap: 14rpx;
 }
-.scan-btn {
-  flex: 1;
-  border-radius: 40rpx;
-  font-size: 28rpx;
-  letter-spacing: 3rpx;
-  padding: 20rpx 0;
-  height: auto;
-  line-height: 1.5;
-}
-.scan-btn::after { border: none; }
-.scan-btn-primary {
+.status-dot {
+  width: 14rpx;
+  height: 14rpx;
+  border-radius: 50%;
   background: var(--c-gold);
-  color: var(--c-primary);
-  font-family: var(--font-title);
-  font-weight: 500;
+  animation: dotPulse 1s ease infinite;
 }
-.scan-btn-ghost {
+@keyframes dotPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.4; transform: scale(0.7); }
+}
+.status-txt {
+  font-size: 24rpx;
+  color: rgba(243, 235, 221, 0.8);
+  letter-spacing: 2rpx;
+}
+
+/* ---- 识别结果卡 ---- */
+.result-card {
+  position: relative;
+  z-index: 10;
+  margin: 0 28rpx;
+  border-radius: 36rpx 36rpx 32rpx 32rpx;
+  background: rgba(251, 246, 236, 0.92);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 -4rpx 32rpx rgba(60, 39, 21, 0.3), 0 12rpx 40rpx rgba(107, 74, 47, 0.18);
+  border: 1rpx solid rgba(200, 168, 107, 0.4);
+  overflow: hidden;
+
+  /* 默认隐藏，从底部滑入 */
+  opacity: 0;
+  transform: translateY(60rpx);
+  pointer-events: none;
+  transition: none;
+}
+.result-card.card-show {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+  animation: cardSlideIn 0.45s cubic-bezier(0.25, 0.8, 0.25, 1) both;
+}
+@keyframes cardSlideIn {
+  from { opacity: 0; transform: translateY(60rpx); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* 卡内部布局 */
+.rc-inner {
+  display: flex;
+  align-items: flex-end;
+  gap: 0;
+  padding: 24rpx 28rpx 28rpx 0;
+}
+
+/* IP 男孩立绘 */
+.rc-ip {
+  width: 200rpx;
+  height: 240rpx;
+  flex-shrink: 0;
+  object-fit: contain;
+  filter: drop-shadow(0 6rpx 12rpx rgba(0, 0, 0, 0.35));
+  margin-left: -10rpx;
+  align-self: flex-end;
+}
+
+/* 右侧气泡 */
+.rc-bubble {
+  flex: 1;
   background: transparent;
+  padding: 20rpx 0 8rpx 8rpx;
+}
+.rc-title {
+  margin-bottom: 12rpx;
+}
+.rc-name {
+  font-family: var(--font-title);
+  font-size: 34rpx;
+  color: var(--c-brown);
+  font-weight: 700;
+  letter-spacing: 3rpx;
+}
+.rc-story {
+  font-family: var(--font-body);
+  font-size: 25rpx;
+  color: var(--c-text);
+  line-height: 1.7;
+  letter-spacing: 1rpx;
+  display: block;
+}
+
+/* 查看完整纹样按钮 */
+.rc-cta {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 20rpx;
+  background: linear-gradient(135deg, #8a5a30, var(--c-brown));
+  border-radius: 32rpx;
+  padding: 16rpx 32rpx;
+  box-shadow: 0 8rpx 20rpx rgba(107, 74, 47, 0.3);
+}
+.rc-cta-txt {
+  font-family: var(--font-title);
+  font-size: 26rpx;
   color: var(--c-cream);
-  border: 1rpx solid rgba(244, 239, 223, 0.5);
+  letter-spacing: 3rpx;
+  font-weight: 600;
+}
+.rc-cta-arr {
+  font-size: 28rpx;
+  color: var(--c-gold);
+  margin-left: 6rpx;
+  font-weight: 700;
+}
+
+/* ---- 底部两个圆按钮 ---- */
+.bottom-btns {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 28rpx 60rpx calc(28rpx + env(safe-area-inset-bottom));
+}
+
+.bb-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12rpx;
+}
+.bb-btn image {
+  width: 80rpx;
+  height: 80rpx;
+  padding: 18rpx;
+  background: rgba(251, 246, 236, 0.12);
+  border-radius: 50%;
+  border: 1rpx solid rgba(200, 168, 107, 0.3);
+  box-sizing: content-box;
+  filter: brightness(3);
+}
+.bb-btn text {
+  font-size: 22rpx;
+  color: rgba(243, 235, 221, 0.7);
+  letter-spacing: 2rpx;
+}
+
+/* 中央大扫描按钮（带脉冲环） */
+.bb-scan-wrap {
+  position: relative;
+  width: 120rpx;
+  height: 120rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.bb-scan-wrap.pulse-ring::before {
+  content: "";
+  position: absolute;
+  inset: -16rpx;
+  border-radius: 50%;
+  border: 2rpx solid rgba(200, 168, 107, 0.5);
+  animation: pulseRing 1.8s ease-out infinite;
+}
+@keyframes pulseRing {
+  0%   { transform: scale(0.88); opacity: 0.8; }
+  80%  { transform: scale(1.18); opacity: 0; }
+  100% { transform: scale(1.18); opacity: 0; }
+}
+
+.bb-center-btn {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #C8A86B, #8a5a30);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 12rpx 32rpx rgba(200, 168, 107, 0.4);
+}
+.bb-center-btn image {
+  width: 56rpx;
+  height: 56rpx;
+  filter: brightness(4);
 }

@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>江流丝语 · 纹样库预览</title>
+<style>
+:root{
+  --c-brown:#6B4A2F; --c-brown-deep:#3C2715; --c-ochre:#B5763A;
+  --c-gold:#C8A86B; --c-gold-deep:#A07E3C; --c-cream:#F3EBDD;
+  --c-card:#FBF6EC; --c-sha:#B22122; --c-jade:#33674C;
+  --c-text:#3A2A1C; --c-sub:#8A7355; --c-line:rgba(107,74,47,.12);
+  --serif:"Songti SC","STSong","SimSun",serif;
+  --sans:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+  --en:"Times New Roman","Georgia",serif;
+  --r-sm:6px; --r-md:14px; --r-lg:20px; --r-xl:22px;
+  --sh-card:0 8px 22px rgba(107,74,47,.10);
+  --sh-float:0 7px 15px rgba(60,39,21,.30);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-font-smoothing:antialiased;}
+body{
+  font-family:var(--sans);
+  background:#2a211a radial-gradient(circle at 30% 20%,#3a2c20,#1a140f);
+  min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:48px 20px;gap:18px;
+}
+.cap{color:#c9b48f;font-family:var(--serif);letter-spacing:3px;font-size:15px;text-align:center;}
+.cap small{display:block;color:#7d6b52;font-size:11px;letter-spacing:1px;margin-top:4px;font-family:var(--sans);}
+
+/* 手机外壳 */
+.phone{width:393px;background:var(--c-cream);border-radius:46px;
+  box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 11px #14100c,0 0 0 13px #2c2118;overflow:hidden;position:relative;}
+.statusbar{height:50px;display:flex;align-items:center;justify-content:space-between;
+  padding:0 30px 0 34px;font-size:15px;font-weight:600;color:var(--c-text);position:relative;z-index:5;}
+.statusbar .r{display:flex;align-items:center;gap:7px;}
+.island{position:absolute;top:11px;left:50%;transform:translateX(-50%);width:108px;height:30px;background:#000;border-radius:18px;}
+.sig{display:flex;gap:2px;align-items:flex-end;height:11px;}
+.sig i{width:3px;background:var(--c-text);border-radius:1px;}
+.sig i:nth-child(1){height:4px}.sig i:nth-child(2){height:6px}.sig i:nth-child(3){height:8px}.sig i:nth-child(4){height:11px}
+.bat{width:25px;height:12px;border:1.5px solid var(--c-text);border-radius:3px;position:relative;padding:1.5px;}
+.bat::after{content:"";position:absolute;right:-3px;top:3px;width:2px;height:5px;background:var(--c-text);border-radius:0 1px 1px 0;}
+.bat i{display:block;height:100%;width:75%;background:var(--c-text);border-radius:1px;}
+
+/* 滚动区 */
+.screen{min-height:770px;position:relative;background:var(--c-cream);overflow-y:auto;}
+.screen::-webkit-scrollbar{display:none;}
+/* 背景祥云角饰 */
+.screen::before{
+  content:"";position:absolute;top:0;right:0;width:220px;height:120px;z-index:0;opacity:.45;pointer-events:none;
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='120'><g fill='none' stroke='%23B5763A' stroke-width='2' opacity='.5'><path d='M10 60 q20 -26 44 -10 q10 -22 36 -8 q26 -14 40 10 q24 -6 30 18'/><path d='M30 80 q16 -16 34 -6'/></g></svg>") no-repeat right 0 top 8px;
+}
+.wrap{position:relative;z-index:1;padding-bottom:26px;}
+
+/* ===== 自定义导航头 ===== */
+.pat-nav{padding:6px 18px 10px;}
+.pat-nav-inner{display:flex;align-items:center;justify-content:space-between;}
+.nav-left{display:flex;align-items:center;gap:9px;}
+.nav-bar{width:5px;height:22px;border-radius:3px;background:linear-gradient(var(--c-ochre),var(--c-gold));flex-shrink:0;}
+.nav-title{font-family:var(--serif);font-size:22px;font-weight:600;color:var(--c-brown);letter-spacing:3px;}
+.nav-title-en{font-family:var(--en);font-style:italic;font-size:11px;color:var(--c-sub);align-self:flex-end;margin-bottom:3px;}
+.nav-search{width:38px;height:38px;border-radius:50%;background:var(--c-card);
+  box-shadow:inset 0 0 0 1px var(--c-line),0 3px 9px rgba(107,74,47,.1);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.nav-search svg{width:19px;height:19px;color:var(--c-brown);}
+
+/* ===== 分类横排 ===== */
+.cat-scroll{display:flex;gap:9px;padding:2px 18px 14px;overflow-x:auto;scrollbar-width:none;}
+.cat-scroll::-webkit-scrollbar{display:none;}
+.cat-tab{
+  display:inline-flex;align-items:center;white-space:nowrap;
+  padding:7px 16px;background:var(--c-card);color:var(--c-sub);
+  font-size:13px;letter-spacing:1px;border-radius:16px;
+  border:1px solid var(--c-line);box-shadow:0 2px 6px rgba(107,74,47,.06);
+  flex-shrink:0;
+}
+.cat-tab.on{
+  background:var(--c-brown);color:var(--c-cream);border-color:var(--c-gold);
+  box-shadow:0 3px 10px rgba(107,74,47,.22);position:relative;
+}
+.cat-tab.on::after{
+  content:"";display:block;position:absolute;left:50%;bottom:-1px;
+  transform:translateX(-50%);width:40%;height:2px;border-radius:1px;background:var(--c-gold);
+}
+
+/* ===== 纹样网格 2列 ===== */
+.pat-grid{padding:2px 16px 0;display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.pat-card{background:var(--c-card);border-radius:var(--r-lg);overflow:hidden;
+  box-shadow:var(--sh-card);border:1px solid var(--c-line);}
+
+/* 纹样 art 色块 */
+.pat-art{
+  width:100%;height:140px;display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;
+}
+.pat-art::after{
+  content:"";position:absolute;inset:6px;border:1px solid rgba(200,168,107,.3);
+  border-radius:8px;pointer-events:none;
+}
+.pat-art.butterfly{background:linear-gradient(140deg,#8a4a2f,#4a1808);}
+.pat-art.dragon   {background:linear-gradient(140deg,#7a5232,#3c2415);}
+.pat-art.flower   {background:linear-gradient(140deg,#9a6b3e,#5a3810);}
+.pat-art.geometric{background:linear-gradient(140deg,#6B4A2F,#2c1a0a);}
+.pat-art.totem    {background:linear-gradient(140deg,#b5763a,#6a3c10);}
+.pat-art img{
+  width:70px;height:70px;
+  filter:brightness(2) saturate(0.2) sepia(0.5) drop-shadow(0 3px 8px rgba(0,0,0,.5));
+}
+.pat-price{
+  position:absolute;top:8px;right:8px;background:var(--c-sha);color:#fff;
+  font-size:11px;font-family:var(--serif);padding:2px 8px;border-radius:12px;
+  box-shadow:0 2px 6px rgba(178,33,34,.4);
+}
+
+/* 卡片信息 */
+.pat-info{padding:11px 11px 9px;}
+.pat-name{font-family:var(--serif);font-size:16px;color:var(--c-brown);font-weight:600;
+  letter-spacing:2px;margin-bottom:5px;}
+.pat-story{font-size:11px;color:var(--c-sub);line-height:1.6;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:7px;}
+.pat-cta{display:inline-flex;align-items:center;gap:3px;
+  background:linear-gradient(135deg,rgba(200,168,107,.14),rgba(200,168,107,.07));
+  border:1px solid rgba(200,168,107,.5);border-radius:12px;padding:4px 10px;}
+.pat-cta span{font-size:11px;color:var(--c-ochre);letter-spacing:1px;font-family:var(--serif);}
+.pat-cta svg{width:11px;height:11px;color:var(--c-ochre);opacity:.7;}
+
+/* 底部装饰 */
+.pat-foot{padding:24px 24px 0;display:flex;flex-direction:column;align-items:center;gap:10px;}
+.foot-divider{width:100%;height:1px;background-image:repeating-linear-gradient(90deg,var(--c-gold) 0 8px,transparent 8px 13px);opacity:.45;}
+.foot-count{font-size:11px;color:var(--c-sub);letter-spacing:1px;font-family:var(--en);font-style:italic;}
+
+/* TabBar */
+.tabbar{height:74px;background:rgba(251,246,236,.97);backdrop-filter:blur(10px);
+  border-top:1px solid var(--c-line);display:flex;padding-bottom:6px;position:relative;}
+.tabbar::before{content:"";position:absolute;top:0;left:8px;right:8px;height:1px;
+  background:repeating-linear-gradient(90deg,var(--c-gold) 0 5px,transparent 5px 8px);opacity:.5;}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;}
+.tab img{width:26px;height:26px;opacity:.45;}
+.tab span{font-size:11px;letter-spacing:1px;color:var(--c-sub);}
+.tab.on img{opacity:1;filter:invert(35%) sepia(50%) saturate(500%) hue-rotate(330deg);}
+.tab.on span{color:var(--c-brown);font-weight:600;}
+</style>
+</head>
+<body>
+<div class="cap">江流丝语 · 纹样库（暖棕国风 · VI迭代版）
+  <small>自定义沉浸头 · 分类筛选 · 纹样网格2列 · 纹样art色块</small>
+</div>
+
+<!-- SVG 图形库（内联） -->
+<svg width="0" height="0" style="position:absolute"><defs>
+  <!-- 搜索 -->
+  <symbol id="search" viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round"><circle cx="44" cy="44" r="26"/><path d="M64 64 L82 82"/></g></symbol>
+  <!-- chevron -->
+  <symbol id="chev" viewBox="0 0 100 100"><path d="M36 20 L64 50 L36 80" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <!-- 蝴蝶妈妈 fly -->
+  <symbol id="fly" viewBox="0 0 100 100"><g fill="currentColor"><ellipse cx="50" cy="50" rx="3.4" ry="20"/><circle cx="50" cy="29" r="4.6"/><path d="M47 42 Q18 24 13 44 Q11 62 44 56 Z"/><path d="M53 42 Q82 24 87 44 Q89 62 56 56 Z"/><path d="M47 56 Q22 56 24 76 Q30 90 46 70 Z"/><path d="M53 56 Q78 56 76 76 Q70 90 54 70 Z"/></g><g fill="#FBF6EC" opacity=".5"><circle cx="30" cy="44" r="3.4"/><circle cx="70" cy="44" r="3.4"/></g><path d="M48 26 q-9 -13 -16 -8 M52 26 q9 -13 16 -8" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol>
+  <!-- 牛角龙 dragon -->
+  <symbol id="dragon" viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 70 Q18 50 28 36 Q36 22 50 20 Q64 18 72 30 Q84 46 76 64 Q68 80 50 82 Q34 80 22 70Z"/><path d="M28 20 Q20 10 14 16"/><path d="M34 18 Q30 6 24 10"/><path d="M60 30 l5 -8 l5 3 l-4 7"/></g><circle cx="38" cy="42" r="4" fill="currentColor"/><path d="M46 56 Q50 64 54 56" fill="none" stroke="currentColor" stroke-width="3"/></symbol>
+  <!-- 回纹 hui -->
+  <symbol id="hui" viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="square"><path d="M14 14 H50 V86 H86 V50 H50 M50 50 H68 V32 H32 V68 H68"/></g></symbol>
+  <!-- 菱纹 ling -->
+  <symbol id="ling" viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="3.5"><polygon points="50,14 86,50 50,86 14,50"/><polygon points="50,28 72,50 50,72 28,50"/><circle cx="50" cy="50" r="7" fill="currentColor"/></g></symbol>
+  <!-- 团花 tuan -->
+  <symbol id="tuan" viewBox="0 0 100 100"><g fill="currentColor"><circle cx="50" cy="50" r="7"/><g id="pet"><path d="M50 43 Q42 26 50 12 Q58 26 50 43Z"/></g><use href="#pet" transform="rotate(60 50 50)"/><use href="#pet" transform="rotate(120 50 50)"/><use href="#pet" transform="rotate(180 50 50)"/><use href="#pet" transform="rotate(240 50 50)"/><use href="#pet" transform="rotate(300 50 50)"/></g><circle cx="50" cy="50" r="40" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 4"/></symbol>
+  <!-- 铜鼓太阳 sun -->
+  <symbol id="sun" viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="50" cy="50" r="46"/><circle cx="50" cy="50" r="38"/><circle cx="50" cy="50" r="24"/></g><g fill="currentColor"><circle cx="50" cy="50" r="9"/><g id="ray"><path d="M50 41 L46 24 L50 14 L54 24 Z"/></g><use href="#ray" transform="rotate(45 50 50)"/><use href="#ray" transform="rotate(90 50 50)"/><use href="#ray" transform="rotate(135 50 50)"/><use href="#ray" transform="rotate(180 50 50)"/><use href="#ray" transform="rotate(225 50 50)"/><use href="#ray" transform="rotate(270 50 50)"/><use href="#ray" transform="rotate(315 50 50)"/></g></symbol>
+  <!-- 鱼跃 fish -->
+  <symbol id="fish" viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M20 70 Q34 30 60 24 Q82 20 84 40 Q86 60 64 70 Q42 82 20 70Z"/><path d="M20 70 Q10 56 16 44"/><path d="M48 36 Q54 30 60 36"/></g><circle cx="70" cy="38" r="4" fill="currentColor"/></symbol>
+</defs></svg>
+
+<div class="phone">
+  <!-- 状态栏 -->
+  <div class="statusbar"><span>9:41</span><div class="island"></div>
+    <div class="r"><div class="sig"><i></i><i></i><i></i><i></i></div><span style="font-size:12px;font-weight:700">5G</span><div class="bat"><i></i></div></div>
+  </div>
+
+  <div class="screen">
+    <div class="wrap">
+
+      <!-- 自定义头 -->
+      <div class="pat-nav">
+        <div class="pat-nav-inner">
+          <div class="nav-left">
+            <div class="nav-bar"></div>
+            <span class="nav-title">纹样大全</span>
+            <span class="nav-title-en">Pattern Library</span>
+          </div>
+          <div class="nav-search">
+            <svg viewBox="0 0 100 100"><use href="#search"/></svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- 分类横排 -->
+      <div class="cat-scroll">
+        <div class="cat-tab on">全部</div>
+        <div class="cat-tab">蝶纹</div>
+        <div class="cat-tab">龙纹</div>
+        <div class="cat-tab">花鸟</div>
+        <div class="cat-tab">几何</div>
+        <div class="cat-tab">图腾</div>
+      </div>
+
+      <!-- 纹样网格 -->
+      <div class="pat-grid">
+
+        <!-- 蝴蝶妈妈 -->
+        <div class="pat-card">
+          <div class="pat-art butterfly">
+            <svg width="70" height="70" style="color:#F3EBDD"><use href="#fly"/></svg>
+            <div class="pat-price">¥29</div>
+          </div>
+          <div class="pat-info">
+            <div class="pat-name">蝴蝶妈妈</div>
+            <div class="pat-story">苗族创世神话中，蝴蝶妈妈从枫木心中诞生，孵化十二枚蛋</div>
+            <div class="pat-cta"><span>看故事</span><svg viewBox="0 0 100 100"><use href="#chev"/></svg></div>
+          </div>
+        </div>
+
+        <!-- 锦领蝶舞 -->
+        <div class="pat-card">
+          <div class="pat-art butterfly">
+            <svg width="70" height="70" style="color:#F3EBDD"><use href="#fly"/></svg>
+            <div class="pat-price">¥19</div>
+          </div>
+          <div class="pat-info">
+            <div class="pat-name">锦领蝶舞</div>
+            <div class="pat-story">苗家盛装领口常见的蝶舞纹，彩蝶成双，寓意姻缘相伴</div>
+            <div class="pat-cta"><span>看故事</span><svg viewBox="0 0 100 100"><use href="#chev"/></svg></div>
+          </div>
+        </div>
+
+        <!-- 牛角龙 -->
+        <div class="pat-card">
+          <div class="pat-art dragon">
+            <svg width="70" height="70" style="color:#F3EBDD"><use href="#dragon"/></svg>
+            <div class="pat-price">¥39</div>
+          </div>
+          <div class="pat-info">
+            <div class="pat-name">牛角龙</div>
+            <div class="pat-story">苗家的龙不在天上，在水里、田里。牛角龙是守护稻田的朋友</div>
+            <div class="pat-cta"><span>看故事</span><svg viewBox="0 0 100 100"><use href="#chev"/></svg></div>
+          </div>
+        </div>
+
+        <!-- 彩绣回纹 -->
+        <div class="pat-card">
+          <div class="pat-art geometric">
+            <svg width="70" height="70" style="color:#F3EBDD"><use href="#hui"/></svg>
+            <div class="pat-price">¥15</div>
+          </div>
+          <div class="pat-info">
+            <div class="pat-name">彩绣回纹</div>
+            <div class="pat-story">回纹象征绵延不绝，苗人把水波雷电抽象成回环交错的几何线</div>
+            <div class="pat-cta"><span>看故事</span><svg viewBox="0 0 100 100"><use href="#chev"/></svg></div>
+          </div>
+        </div>
+
+        <!-- 青黛菱纹 -->
+        <div class="pat-card">
+          <div class="pat-art geometric">
+            <svg width="70" height="70" style="color:#F3EBDD"><use href="#ling"/></svg>
+            <div class="pat-price">¥15</div>
+          </div>
+          <div class="pat-info">
+            <div class="pat-name">青黛菱纹</div>
+            <div class="pat-story">菱纹来自苗人观察的鱼鳞与稻田，一格一方如祖先开垦的梯田</div>
+            <div class="pat-cta"><span>看故事</span><svg viewBox="0 0 100 100"><use href="#chev"/></svg></div>
+          </div>
+        </div>
+
+        <!-- 墨染团花 -->
+        <div class="pat-card">
+          <div class="pat-art flower">
+            <svg width="70" height="70" style="color:#F3EBDD"><use href="#tuan"/></svg>
+            <div class="pat-price">¥22</div>
+          </div>
+          <div class="pat-info">
+            <div class="pat-name">墨染团花</div>
+            <div class="pat-story">团花是苗绣里最柔情的纹样，天地圆满、家人团圆的祝福</div>
+            <div class="pat-cta"><span>看故事</span><svg viewBox="0 0 100 100"><use href="#chev"/></svg></div>
+          </div>
+        </div>
+
+        <!-- 铜鼓太阳 -->
+        <div class="pat-card">
+          <div class="pat-art totem">
+            <svg width="70" height="70" style="color:#F3EBDD"><use href="#sun"/></svg>
+            <div class="pat-price">¥35</div>
+          </div>
+          <div class="pat-info">
+            <div class="pat-name">铜鼓太阳</div>
+            <div class="pat-story">铜鼓是苗寨的心跳，鼓面太阳纹是古人观天记时的历法</div>
+            <div class="pat-cta"><span>看故事</span><svg viewBox="0 0 100 100"><use href="#chev"/></svg></div>
+          </div>
+        </div>
+
+        <!-- 鱼跃纹 -->
+        <div class="pat-card">
+          <div class="pat-art flower">
+            <svg width="70" height="70" style="color:#F3EBDD"><use href="#fish"/></svg>
+            <div class="pat-price">¥19</div>
+          </div>
+          <div class="pat-info">
+            <div class="pat-name">鱼跃纹</div>
+            <div class="pat-story">鱼在苗绣中象征丰饶与多子，纪念祖先迁徙途中水的恩赐</div>
+            <div class="pat-cta"><span>看故事</span><svg viewBox="0 0 100 100"><use href="#chev"/></svg></div>
+          </div>
+        </div>
+
+      </div><!-- /pat-grid -->
+
+      <!-- 底部装饰 -->
+      <div class="pat-foot">
+        <div class="foot-divider"></div>
+        <span class="foot-count">共 8 枚苗绣纹样 · 持续补录中</span>
+      </div>
+
+    </div><!-- /wrap -->
+  </div><!-- /screen -->
+
+  <!-- TabBar -->
+  <div class="tabbar">
+    <div class="tab">
+      <img src="../images/svg/tab-home.svg" alt="首页">
+      <span>首页</span>
+    </div>
+    <div class="tab on">
+      <img src="../images/svg/tab-pattern-on.svg" alt="纹样库">
+      <span>纹样库</span>
+    </div>
+    <div class="tab">
+      <img src="../images/svg/tab-shop.svg" alt="文创商店">
+      <span>文创商店</span>
+    </div>
+    <div class="tab">
+      <img src="../images/svg/tab-mine.svg" alt="我的">
+      <span>我的</span>
+    </div>
+  </div>
+</div><!-- /phone -->
+
+</body>
+</html>

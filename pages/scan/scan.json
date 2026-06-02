@@ -1,6 +1,4 @@
 {
-  "navigationBarTitleText": "扫码识纹",
-  "navigationBarBackgroundColor": "#000000",
-  "navigationBarTextStyle": "white",
-  "backgroundColor": "#000000"
+  "navigationStyle": "custom",
+  "backgroundColor": "#1a0e06"
 }

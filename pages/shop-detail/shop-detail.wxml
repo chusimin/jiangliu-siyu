@@ -1,75 +1,107 @@
-<view class="sd-page">
+<!-- 商品详情 · 江流丝语（暖棕国风）-->
+<view class="sd">
 
-  <!-- 商品大图 -->
-  <view class="sd-hero sd-hero-{{coverIdx}}">
-    <text class="sd-hero-emoji">{{coverEmoji}}</text>
-    <view class="sd-hero-mask"></view>
-    <view class="sd-promo" wx:if="{{product.originPrice}}">限时首发</view>
+  <!-- 自定义头：返回 + 标题 -->
+  <view class="nav-safe" style="height: {{navTop}}px;"></view>
+  <view class="custom-nav fade-up">
+    <view class="nav-back tap" bindtap="onBack">
+      <image src="/images/svg/back.svg" mode="aspectFit"></image>
+    </view>
+    <text class="nav-title">商品详情</text>
+    <view class="nav-ph"></view>
   </view>
 
-  <!-- 标题区 -->
-  <view class="sd-head card">
-    <view class="sd-price-row">
+  <!-- 商品 art 大卡 -->
+  <view class="hero-art prod-art-{{artIdx}} fade-up-1">
+    <!-- 水印大母题 -->
+    <image class="hero-motif" src="{{motifSvg}}" mode="aspectFit"></image>
+    <!-- 中心图标 -->
+    <view class="hero-icon-wrap">
+      <image class="hero-icon" src="{{artIcon}}" mode="aspectFit"></image>
+    </view>
+    <!-- 金边内框 -->
+    <view class="hero-frame"></view>
+    <!-- 限时标签 -->
+    <view class="hero-promo" wx:if="{{product.originPrice}}">限时首发</view>
+  </view>
+
+  <!-- 标题 + 价格卡 -->
+  <view class="info-card card fade-up-2">
+    <!-- 价格行 -->
+    <view class="price-row">
       <text class="price-now">¥{{product.price}}</text>
       <text class="price-old" wx:if="{{product.originPrice}}">¥{{product.originPrice}}</text>
-      <text class="price-save" wx:if="{{product.originPrice}}">省 ¥{{product.originPrice - product.price}}</text>
+      <view class="price-save" wx:if="{{product.originPrice}}">省¥{{product.originPrice - product.price}}</view>
     </view>
-    <view class="sd-name">{{product.name}}</view>
-    <view class="sd-desc">{{product.desc}}</view>
-    <view class="sd-tags">
-      <text class="tag">· 非遗苗绣 ·</text>
-      <text class="tag">· 手工制作 ·</text>
-      <text class="tag">· 支持退换 ·</text>
+    <!-- 商品名 -->
+    <text class="prod-name">{{product.name}}</text>
+    <!-- 标签行 -->
+    <view class="tag-row">
+      <text class="prod-tag">· 非遗苗绣 ·</text>
+      <text class="prod-tag">· 手工制作 ·</text>
+      <text class="prod-tag">· 支持退换 ·</text>
+    </view>
+    <!-- 简介 -->
+    <text class="prod-desc">{{product.desc}}</text>
+  </view>
+
+  <!-- 商品详情 区块 -->
+  <view class="sec-block fade-up-3">
+    <view class="sec">
+      <view class="bar"></view>
+      <text class="t">商品详情</text>
+      <text class="en">Product Details</text>
+    </view>
+    <view class="detail-list">
+      <view class="dt-row"><text class="dt-key">品名</text><text class="dt-val">{{product.name}}</text></view>
+      <view class="dt-row"><text class="dt-key">工艺</text><text class="dt-val">苗绣手工 + 机绣混合工艺</text></view>
+      <view class="dt-row"><text class="dt-key">材质</text><text class="dt-val">纯棉织布 + 真丝绣线</text></view>
+      <view class="dt-row"><text class="dt-key">产地</text><text class="dt-val">贵州 · 黔东南苗寨</text></view>
+      <view class="dt-row"><text class="dt-key">发货</text><text class="dt-val">下单后 3-5 个工作日</text></view>
+    </view>
+    <view class="dt-note">
+      <image class="note-icon" src="/images/svg/fly.svg" mode="aspectFit"></image>
+      <text class="note-txt">每一件均由苗族绣娘亲手完成，针脚略有差异，正是手作的温度。</text>
     </view>
   </view>
 
-  <!-- 详情 -->
-  <view class="sd-section">
-    <view class="sec-head">
-      <text class="sec-dot">❖</text>
-      <text class="sec-title">商品详情</text>
-      <text class="sec-dot">❖</text>
+  <!-- 文化故事 区块 -->
+  <view class="sec-block fade-up-4">
+    <view class="sec">
+      <view class="bar"></view>
+      <text class="t">文化故事</text>
+      <text class="en">Cultural Story</text>
     </view>
-    <view class="sd-detail">
-      <view class="dt-line">【品名】{{product.name}}</view>
-      <view class="dt-line">【工艺】苗绣手工 + 机绣混合工艺</view>
-      <view class="dt-line">【材质】纯棉织布 + 真丝绣线</view>
-      <view class="dt-line">【尺寸】详情图为准</view>
-      <view class="dt-line">【产地】贵州 · 黔东南</view>
-      <view class="dt-line">【发货】下单后 3-5 个工作日</view>
-      <view class="dt-line-note">
-        每一件都由苗族绣娘手工完成，针脚略有差异，正是文化的温度。
-      </view>
+    <view class="story-body">
+      <image class="story-motif" src="{{motifSvg}}" mode="aspectFit"></image>
+      <text class="story-txt">
+苗绣是国家级非物质文化遗产，是苗族人没有文字却把历史绣在衣上的方式。这件作品源自贵州黔东南苗寨，由当地绣娘以传统针法一针一线完成。
+
+纹样背后蕴含苗族创世神话与族群迁徙的历史记忆——蝴蝶妈妈孕育万物、牛角龙守护稻田、铜鼓太阳记录历法……你买下的不只是一件商品，更是对非遗传承最真实的支持。</text>
     </view>
   </view>
 
-  <!-- 文化故事 -->
-  <view class="sd-section">
-    <view class="sec-head">
-      <text class="sec-dot">❖</text>
-      <text class="sec-title">文化故事</text>
-      <text class="sec-dot">❖</text>
-    </view>
-    <view class="sd-story">
-      苗绣是国家级非物质文化遗产。这件作品源自贵州黔东南苗寨，
-      由当地绣娘以传统针法一针一线完成。纹样背后蕴含苗族创世神话与族群迁徙的历史记忆，
-      你买下的不只是一件商品，更是对非遗传承的支持。
-    </view>
-  </view>
+  <!-- 底部悬浮购买栏的占位 -->
+  <view class="bottom-placeholder"></view>
 
-  <view class="foot-gap" style="height: 200rpx;"></view>
-
-  <!-- 底部悬浮栏 -->
-  <view class="sd-bottom-bar">
-    <view class="bar-btn bar-btn-ghost" bindtap="onFav">
-      <text class="bar-btn-icon">{{isFav ? '♥' : '♡'}}</text>
-      <text class="bar-btn-sub">收藏</text>
+  <!-- 底部悬浮购买栏 -->
+  <view class="bottom-bar">
+    <!-- 收藏 -->
+    <view class="bar-ghost tap" bindtap="onFav">
+      <image class="ghost-icon {{isFav ? 'fav-on' : ''}}" src="/images/svg/shop-heart.svg" mode="aspectFit"></image>
+      <text class="ghost-txt">收藏</text>
     </view>
-    <view class="bar-btn bar-btn-ghost" bindtap="onService">
-      <text class="bar-btn-icon">💬</text>
-      <text class="bar-btn-sub">客服</text>
+    <!-- 客服 -->
+    <view class="bar-ghost tap" bindtap="onService">
+      <image class="ghost-icon" src="/images/svg/shop-service.svg" mode="aspectFit"></image>
+      <text class="ghost-txt">客服</text>
     </view>
-    <view class="bar-btn bar-btn-cart" bindtap="onAddCart">加入购物车</view>
-    <view class="bar-btn bar-btn-buy" bindtap="onBuy">立即购买</view>
+    <!-- 加购物车 -->
+    <view class="bar-cart tap" bindtap="onAddCart">
+      <image src="/images/svg/shop-cart.svg" mode="aspectFit"></image>
+      <text>加购物车</text>
+    </view>
+    <!-- 立即购买 -->
+    <view class="bar-buy tap" bindtap="onBuy">立即购买</view>
   </view>
 </view>

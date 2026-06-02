@@ -1,78 +1,127 @@
+<!-- 纹样详情 · 江流丝语（暖棕国风 · VI 迭代版）-->
 <view class="pd-page">
 
-  <!-- 纹样大图 -->
-  <view class="pd-hero pd-hero-{{pattern.category}}">
-    <text class="pd-hero-emoji">{{catEmoji[pattern.category]}}</text>
-    <view class="pd-hero-mask"></view>
-    <view class="pd-cat-tag">{{catName[pattern.category]}}</view>
+  <!-- 顶部安全占位 -->
+  <view style="height:{{navTop}}px;"></view>
+
+  <!-- 自定义头：返回 + 纹样介绍 + 搜索 -->
+  <view class="pd-nav">
+    <view class="pd-nav-back tap" bindtap="onBack">
+      <image src="/images/svg/back.svg" mode="aspectFit"></image>
+    </view>
+    <text class="pd-nav-title">纹样介绍</text>
+    <view class="pd-nav-search tap" bindtap="onSearch">
+      <image src="/images/svg/search.svg" mode="aspectFit"></image>
+    </view>
   </view>
 
-  <!-- 纹样名字 + 价格 -->
-  <view class="pd-title-row">
-    <view>
-      <view class="pd-title">{{pattern.name}}</view>
-      <view class="pd-title-en">Miaoxiu · {{pattern.category}}</view>
+  <!-- 大图：纹样 art 大卡 -->
+  <view class="pd-hero pd-hero-{{pattern.category}} fade-up">
+    <image class="pd-hero-motif" src="/images/svg/{{motif}}.svg" mode="aspectFit"></image>
+    <!-- 描金内框 -->
+    <view class="pd-hero-frame"></view>
+    <!-- 左上印章标签 -->
+    <view class="pd-hero-seal">非遗</view>
+    <!-- 右下名称叠字 -->
+    <view class="pd-hero-name">
+      <text class="pd-hero-zh">{{pattern.name}}</text>
+      <text class="pd-hero-en">Miaoxiu · {{catNameMap[pattern.category]}}</text>
     </view>
-    <view class="pd-price">¥ {{pattern.price}}<text class="pd-price-unit"> / 版权</text></view>
   </view>
 
-  <!-- 纹样故事 -->
-  <view class="pd-section">
-    <view class="pd-sec-head">
-      <text class="pd-sec-dot">❖</text>
-      <text class="pd-sec-title">纹样故事</text>
-      <text class="pd-sec-dot">❖</text>
+  <!-- 两条标签条 -->
+  <view class="pd-tags fade-up-1">
+    <view class="pd-tag">
+      <text class="pd-tag-label">贵州苗绣：</text>
+      <text class="pd-tag-val">{{pattern.name}}</text>
     </view>
-    <view class="pd-story">{{pattern.story}}</view>
+    <view class="pd-tag">
+      <text class="pd-tag-label">所属基元：</text>
+      <text class="pd-tag-val">{{catNameMap[pattern.category]}}</text>
+    </view>
   </view>
 
-  <!-- 使用建议 -->
-  <view class="pd-section">
-    <view class="pd-sec-head">
-      <text class="pd-sec-dot">❖</text>
-      <text class="pd-sec-title">使用建议</text>
-      <text class="pd-sec-dot">❖</text>
+  <!-- 寓意/故事 -->
+  <view class="pd-section fade-up-2">
+    <view class="sec"><view class="bar"></view><text class="t">寓意 / 故事</text><text class="en">Origin Story</text></view>
+    <view class="pd-story-box">
+      <text class="pd-story">{{pattern.story}}</text>
     </view>
-    <view class="pd-tips">
-      <view class="tip-item">
-        <text class="tip-num">01</text>
-        <text class="tip-text">用于明信片、信纸、帆布包的图案印制</text>
+  </view>
+
+  <!-- 纹样相关（2 张相关卡） -->
+  <view class="fade-up-3">
+    <view class="sec"><view class="bar"></view><text class="t">纹样相关</text><text class="en">Related Patterns</text></view>
+    <view class="pd-related-grid">
+      <view
+        class="pd-rel-card tap"
+        wx:for="{{relatedPatterns}}"
+        wx:key="id"
+        bindtap="onRelatedTap"
+        data-id="{{item.id}}">
+        <view class="pd-rel-art pd-rel-art-{{item.category}}">
+          <image class="pd-rel-motif" src="/images/svg/{{relMotifMap[item.id]}}.svg" mode="aspectFit"></image>
+        </view>
+        <view class="pd-rel-info">
+          <text class="pd-rel-name">{{item.name}}</text>
+          <text class="pd-rel-cat">{{catNameMap[item.category]}}</text>
+        </view>
       </view>
-      <view class="tip-item">
-        <text class="tip-num">02</text>
-        <text class="tip-text">商用需购买版权授权，个人学习免费</text>
+    </view>
+  </view>
+
+  <!-- 起源探究 -->
+  <view class="fade-up-4">
+    <view class="sec"><view class="bar"></view><text class="t">起源探究</text><text class="en">Origins</text></view>
+    <view class="pd-origin-box">
+      <view class="pd-origin-art pd-origin-art-{{pattern.category}}">
+        <image class="pd-origin-motif" src="/images/svg/{{motif}}.svg" mode="aspectFit"></image>
       </view>
-      <view class="tip-item">
-        <text class="tip-num">03</text>
-        <text class="tip-text">支持高清矢量文件下载（AI/SVG/PNG）</text>
+      <view class="pd-origin-text">{{originText}}</view>
+    </view>
+  </view>
+
+  <!-- 更多体验 -->
+  <view class="fade-up-5">
+    <view class="sec"><view class="bar"></view><text class="t">更多体验</text><text class="en">Explore More</text></view>
+    <view class="pd-more-grid">
+      <!-- AI 讲解 -->
+      <view class="pd-more-card tap pd-more-ai" bindtap="onAIChat">
+        <image class="pd-more-pat" src="/images/svg/fly.svg" mode="aspectFit"></image>
+        <image class="pd-more-girl" src="/images/ip/ip-girl-full.png" mode="aspectFit"></image>
+        <view class="pd-more-body">
+          <text class="pd-more-title">进入AI讲解</text>
+          <text class="pd-more-sub">问问蝴蝶妈妈</text>
+          <view class="pd-more-btn">立即对话 ›</view>
+        </view>
+      </view>
+      <!-- VR 陈列馆 -->
+      <view class="pd-more-card tap pd-more-vr" bindtap="onVR">
+        <image class="pd-more-pat2" src="/images/svg/sun.svg" mode="aspectFit"></image>
+        <view class="pd-more-body">
+          <text class="pd-more-title">VR陈列馆</text>
+          <text class="pd-more-sub">沉浸式苗绣展览</text>
+          <view class="pd-more-btn pd-more-btn-gold">探索展馆 ›</view>
+        </view>
       </view>
     </view>
   </view>
 
-  <!-- AI 了解更多 -->
-  <view class="pd-ai" bindtap="onAskMom">
-    <view class="pd-ai-avatar">🦋</view>
-    <view class="pd-ai-body">
-      <view class="pd-ai-name">问问蝴蝶妈妈</view>
-      <view class="pd-ai-say">"这个纹样背后还有更深的故事…"</view>
-    </view>
-    <view class="pd-ai-go">›</view>
-  </view>
+  <!-- 底部价格栏占位 -->
+  <view class="foot-gap"></view>
 
-  <view class="foot-gap" style="height: 200rpx;"></view>
-
-  <!-- 悬浮底部按钮 -->
-  <view class="pd-bottom-bar">
-    <view class="bar-btn bar-btn-fav" bindtap="onFav">
-      <text class="bar-btn-icon">{{isFav ? '♥' : '♡'}}</text>
-      <text class="bar-btn-text">{{isFav ? '已收藏' : '收藏'}}</text>
+  <!-- 底部悬浮操作栏 -->
+  <view class="pd-bar">
+    <view class="pd-bar-fav tap" bindtap="onFav">
+      <image src="/images/svg/heart.svg" mode="aspectFit"></image>
+      <text>{{isFav ? '已收藏' : '收藏'}}</text>
     </view>
-    <view class="bar-btn bar-btn-card" bindtap="onMakeCard">
-      <text class="bar-btn-icon">✉</text>
-      <text class="bar-btn-text">做明信片</text>
+    <view class="pd-bar-card tap" bindtap="onMakeCard">
+      <image src="/images/svg/heart.svg" mode="aspectFit"></image>
+      <text>做明信片</text>
     </view>
-    <view class="bar-btn bar-btn-buy" bindtap="onBuy">
-      购买版权 ¥{{pattern.price}}
+    <view class="pd-bar-buy tap" bindtap="onBuy">
+      购买版权 · <text class="pd-bar-price">¥{{pattern.price}}</text>
     </view>
   </view>
 </view>

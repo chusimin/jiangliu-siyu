@@ -3,8 +3,8 @@
   "configurations": [
     {
       "name": "static",
-      "runtimeExecutable": "python3",
-      "runtimeArgs": ["scripts/serve.py"],
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["serve", "-l", "8099", "/Users/mac/Desktop/Vibe coding合集/江流丝语_v1"],
       "port": 8099
     }
   ]

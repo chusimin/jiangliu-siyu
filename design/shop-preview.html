@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>江流丝语 · 文创商店预览</title>
+<style>
+:root{
+  --c-brown:#6B4A2F; --c-brown-deep:#3C2715; --c-ochre:#B5763A;
+  --c-gold:#C8A86B; --c-cream:#F3EBDD; --c-card:#FBF6EC;
+  --c-sha:#B22122; --c-text:#3A2A1C; --c-sub:#8A7355;
+  --c-line:rgba(107,74,47,.12);
+  --serif:"Songti SC","STSong","SimSun",serif;
+  --sans:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+  --en:"Times New Roman","Georgia",serif;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-font-smoothing:antialiased;}
+body{font-family:var(--sans);background:#2a211a;
+  min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:48px 20px;gap:18px;}
+.cap{color:#c9b48f;font-family:var(--serif);letter-spacing:3px;font-size:15px;text-align:center;}
+.cap small{display:block;color:#7d6b52;font-size:11px;letter-spacing:1px;margin-top:4px;font-family:var(--sans);}
+
+/* ===== 手机外壳 ===== */
+.phone{width:393px;background:var(--c-cream);border-radius:46px;
+  box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 11px #14100c,0 0 0 13px #2c2118;overflow:hidden;}
+.statusbar{height:50px;display:flex;align-items:center;justify-content:space-between;
+  padding:0 30px 0 34px;font-size:15px;font-weight:600;color:var(--c-text);position:relative;}
+.statusbar .r{display:flex;align-items:center;gap:7px;}
+.island{position:absolute;top:11px;left:50%;transform:translateX(-50%);width:108px;height:30px;background:#000;border-radius:18px;}
+.sig{display:flex;gap:2px;align-items:flex-end;height:11px;}
+.sig i{width:3px;background:var(--c-text);border-radius:1px;}
+.sig i:nth-child(1){height:4px}.sig i:nth-child(2){height:6px}.sig i:nth-child(3){height:8px}.sig i:nth-child(4){height:11px}
+.bat{width:25px;height:12px;border:1.5px solid var(--c-text);border-radius:3px;position:relative;padding:1.5px;}
+.bat::after{content:"";position:absolute;right:-3px;top:3px;width:2px;height:5px;background:var(--c-text);border-radius:0 1px 1px 0;}
+.bat i{display:block;height:100%;width:75%;background:var(--c-text);border-radius:1px;}
+
+/* ===== 滚动区 ===== */
+.screen{min-height:770px;background:var(--c-cream);overflow:hidden;position:relative;}
+.screen::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;opacity:.45;
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='120'><g fill='none' stroke='%23B5763A' stroke-width='2' opacity='.5'><path d='M10 60 q20 -26 44 -10 q10 -22 36 -8 q26 -14 40 10 q24 -6 30 18'/><path d='M30 80 q16 -16 34 -6'/></g></svg>") no-repeat right 0 top 8px;}
+.wrap{position:relative;z-index:1;padding-bottom:26px;}
+
+/* ===== 品牌头 ===== */
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:8px 18px 10px;}
+.brand{display:flex;align-items:center;gap:9px;}
+.logo-img{width:26px;height:26px;}
+.brand-txt{display:flex;flex-direction:column;gap:1px;}
+.brand-zh{font-family:var(--serif);font-size:18px;color:var(--c-brown);letter-spacing:3px;font-weight:600;line-height:1.2;}
+.brand-en{font-family:var(--en);font-style:italic;font-size:10px;color:var(--c-ochre);letter-spacing:1.5px;}
+.search-btn{width:36px;height:36px;border-radius:50%;background:var(--c-card);
+  display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 1px var(--c-line);}
+.search-btn img{width:19px;height:19px;}
+
+/* ===== 分段 + 搜索栏 ===== */
+.seg-row{display:flex;align-items:center;gap:10px;padding:0 18px 12px;}
+.seg{display:flex;align-items:center;background:var(--c-card);border-radius:22px;
+  border:1px solid var(--c-line);padding:3px;flex-shrink:0;}
+.seg-item{padding:7px 14px;border-radius:18px;font-size:14px;color:var(--c-sub);letter-spacing:1px;}
+.seg-on{background:var(--c-brown);color:var(--c-cream);font-weight:600;
+  box-shadow:0 4px 10px rgba(107,74,47,.28);}
+.search-bar{flex:1;display:flex;align-items:center;gap:8px;height:40px;background:#fff;
+  border-radius:24px;padding:0 16px;box-shadow:0 3px 10px rgba(107,74,47,.08);border:1px solid var(--c-line);}
+.search-bar img{width:17px;height:17px;flex-shrink:0;}
+.search-ph{color:#b4a589;font-size:13px;letter-spacing:.5px;}
+
+/* ===== 限时首发条 ===== */
+.promo-band{margin:0 18px 16px;display:flex;align-items:center;gap:8px;
+  background:linear-gradient(135deg,#5a3c25,#7a5232 60%,#9a6b3e);
+  border-radius:14px;padding:11px 16px;box-shadow:0 6px 16px rgba(107,74,47,.22);}
+.promo-icon{width:22px;height:22px;flex-shrink:0;}
+.promo-txt{flex:1;font-size:13px;color:var(--c-gold);letter-spacing:.5px;line-height:1.4;}
+.promo-arrow{font-size:17px;color:var(--c-gold);opacity:.8;}
+
+/* ===== 分类 tabs ===== */
+.cat-list{display:flex;align-items:center;padding:0 18px 14px;gap:0;}
+.cat-item{position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;
+  padding:5px 16px 7px;flex-shrink:0;}
+.cat-txt{font-size:15px;color:var(--c-sub);letter-spacing:1px;}
+.cat-on .cat-txt{color:var(--c-brown);font-weight:600;font-family:var(--serif);}
+.cat-line{position:absolute;bottom:0;left:50%;transform:translateX(-50%);
+  width:24px;height:2px;border-radius:1px;
+  background:linear-gradient(90deg,var(--c-ochre),var(--c-gold));}
+
+/* ===== 区块标题 ===== */
+.sec{display:flex;align-items:center;gap:10px;padding:4px 24px 14px;}
+.sec .bar{width:5px;height:22px;border-radius:3px;background:linear-gradient(var(--c-ochre),var(--c-gold));}
+.sec .t{font-family:var(--serif);font-size:21px;color:var(--c-brown);letter-spacing:3px;font-weight:600;}
+.sec .en{font-family:var(--en);font-style:italic;color:var(--c-sub);font-size:12px;align-self:flex-end;margin-bottom:3px;}
+.sec .more{margin-left:auto;font-size:12px;color:var(--c-ochre);}
+
+/* ===== 商品网格 ===== */
+.prod-grid{margin:0 16px;display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.prod-card{background:var(--c-card);border-radius:16px;overflow:hidden;
+  box-shadow:0 8px 22px rgba(107,74,47,.10);border:1px solid var(--c-line);}
+/* art 渐变方块 */
+.prod-art{width:100%;height:140px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;}
+.art-0{background:linear-gradient(140deg,#C0854A,#7a4e28);}
+.art-1{background:linear-gradient(140deg,#8a5a30,#5a3c25);}
+.art-2{background:linear-gradient(140deg,#B5763A,#6B4A2F);}
+.art-3{background:linear-gradient(140deg,#9a6b3e,#4a3020);}
+.art-motif{position:absolute;right:-9px;bottom:-9px;width:90px;height:90px;opacity:.18;}
+.art-wrap{width:60px;height:60px;border-radius:18px;
+  background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;
+  box-shadow:inset 0 0 0 1px rgba(200,168,107,.4),0 6px 14px rgba(0,0,0,.2);}
+.art-wrap img{width:36px;height:36px;}
+.promo-tag{position:absolute;top:9px;left:9px;padding:3px 8px;background:var(--c-sha);color:#fff;
+  font-size:10px;letter-spacing:1px;border-radius:8px;}
+/* 商品信息 */
+.prod-body{padding:10px 12px 12px;}
+.prod-name{font-family:var(--serif);font-size:13px;color:var(--c-brown);letter-spacing:.5px;
+  line-height:1.45;font-weight:600;margin-bottom:7px;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+.price-row{display:flex;align-items:baseline;gap:6px;}
+.p-now{color:var(--c-sha);font-family:var(--serif);font-size:17px;font-weight:600;}
+.p-old{color:var(--c-sub);font-size:11px;text-decoration:line-through;}
+
+/* ===== 页尾 ===== */
+.foot-deco{margin:24px 18px 0;display:flex;flex-direction:column;align-items:center;gap:9px;}
+.foot-rule{width:100%;height:4px;background-image:repeating-linear-gradient(90deg,var(--c-gold) 0 10px,transparent 10px 16px);opacity:.5;}
+.foot-txt{font-family:var(--serif);font-size:11px;color:var(--c-sub);letter-spacing:2px;}
+.foot-en{font-family:var(--en);font-style:italic;font-size:10px;color:var(--c-gold);letter-spacing:1.5px;}
+
+/* ===== TabBar ===== */
+.tabbar{height:56px;background:rgba(251,246,236,.97);border-top:1px solid var(--c-line);
+  display:flex;align-items:stretch;}
+.tab-item{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;}
+.tab-item img{width:26px;height:26px;}
+.tab-txt{font-size:10px;color:var(--c-sub);}
+.tab-on .tab-txt{color:var(--c-brown);font-weight:600;}
+.tab-on img{filter:brightness(0) saturate(100%) invert(26%) sepia(18%) saturate(800%) hue-rotate(355deg);}
+</style>
+</head>
+<body>
+<p class="cap">江流丝语 · 文创商店<small>shop page · 393px · 暖棕国风</small></p>
+
+<div class="phone">
+  <!-- 状态栏 -->
+  <div class="statusbar">
+    <span>9:41</span>
+    <div class="island"></div>
+    <div class="r">
+      <div class="sig"><i></i><i></i><i></i><i></i></div>
+      <svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 2.5 Q5 0 1 2 Q0 3 1 4 Q4 2 8 4 Q12 2 15 4 Q16 3 15 2 Q11 0 8 2.5Z" fill="#3A2A1C"/><path d="M8 5.5 Q6 4 3 5 Q2 6 3 7 Q5.5 5.5 8 7 Q10.5 5.5 13 7 Q14 6 13 5 Q10 4 8 5.5Z" fill="#3A2A1C"/><path d="M8 8.5 Q6.5 7.5 5 8.5 Q4 9.5 5 10.5 Q6.5 9 8 10 Q9.5 9 11 10.5 Q12 9.5 11 8.5 Q9.5 7.5 8 8.5Z" fill="#3A2A1C"/><circle cx="8" cy="11" r="1" fill="#3A2A1C"/></svg>
+      <div class="bat"><i></i></div>
+    </div>
+  </div>
+
+  <div class="screen">
+    <div class="wrap">
+
+      <!-- 品牌头 -->
+      <div class="topbar">
+        <div class="brand">
+          <img class="logo-img" src="../images/svg/fly.svg" alt="">
+          <div class="brand-txt">
+            <span class="brand-zh">文创商店</span>
+            <span class="brand-en">Cultural Creation</span>
+          </div>
+        </div>
+        <div class="search-btn"><img src="../images/svg/search.svg" alt=""></div>
+      </div>
+
+      <!-- 分段 + 搜索栏 -->
+      <div class="seg-row">
+        <div class="seg">
+          <div class="seg-item seg-on">到店</div>
+          <div class="seg-item">邮寄</div>
+        </div>
+        <div class="search-bar">
+          <img src="../images/svg/search.svg" alt="">
+          <span class="search-ph">搜索商品 · 纹样 · 礼包…</span>
+        </div>
+      </div>
+
+      <!-- 限时首发条 -->
+      <div class="promo-band">
+        <img class="promo-icon" src="../images/svg/sun-gold.svg" alt="">
+        <span class="promo-txt">新品首发 · 文化对话盒 · 蝶语款 · 限时立减 ¥30</span>
+        <span class="promo-arrow">›</span>
+      </div>
+
+      <!-- 分类 tabs -->
+      <div class="cat-list">
+        <div class="cat-item cat-on"><span class="cat-txt">推荐</span><div class="cat-line"></div></div>
+        <div class="cat-item"><span class="cat-txt">特色</span></div>
+        <div class="cat-item"><span class="cat-txt">文创</span></div>
+        <div class="cat-item"><span class="cat-txt">工艺品</span></div>
+        <div class="cat-item"><span class="cat-txt">礼包</span></div>
+      </div>
+
+      <!-- 区块标题 -->
+      <div class="sec">
+        <div class="bar"></div>
+        <span class="t">精选文创</span>
+        <span class="en">Miao Crafts</span>
+        <span class="more">共 8 件</span>
+      </div>
+
+      <!-- 商品网格 2列 -->
+      <div class="prod-grid">
+
+        <!-- s001 文化对话盒·蝶语款 -->
+        <div class="prod-card">
+          <div class="prod-art art-0">
+            <img class="art-motif" src="../images/svg/tuan.svg" alt="">
+            <div class="art-wrap"><img src="../images/svg/box.svg" alt=""></div>
+            <div class="promo-tag">限时</div>
+          </div>
+          <div class="prod-body">
+            <div class="prod-name">文化对话盒 · 蝶语款</div>
+            <div class="price-row"><span class="p-now">¥268</span><span class="p-old">¥298</span></div>
+          </div>
+        </div>
+
+        <!-- s002 文化对话盒·龙纹款 -->
+        <div class="prod-card">
+          <div class="prod-art art-0">
+            <img class="art-motif" src="../images/svg/tuan.svg" alt="">
+            <div class="art-wrap"><img src="../images/svg/box.svg" alt=""></div>
+            <div class="promo-tag">限时</div>
+          </div>
+          <div class="prod-body">
+            <div class="prod-name">文化对话盒 · 龙纹款</div>
+            <div class="price-row"><span class="p-now">¥268</span><span class="p-old">¥298</span></div>
+          </div>
+        </div>
+
+        <!-- s003 苗绣手提袋·锦领蝶舞 -->
+        <div class="prod-card">
+          <div class="prod-art art-1">
+            <img class="art-motif" src="../images/svg/fly.svg" alt="">
+            <div class="art-wrap"><img src="../images/svg/bag.svg" alt=""></div>
+          </div>
+          <div class="prod-body">
+            <div class="prod-name">苗绣手提袋 · 锦领蝶舞</div>
+            <div class="price-row"><span class="p-now">¥168</span></div>
+          </div>
+        </div>
+
+        <!-- s004 苗绣手提袋·四姐妹 -->
+        <div class="prod-card">
+          <div class="prod-art art-1">
+            <img class="art-motif" src="../images/svg/fly.svg" alt="">
+            <div class="art-wrap"><img src="../images/svg/bag.svg" alt=""></div>
+          </div>
+          <div class="prod-body">
+            <div class="prod-name">苗绣手提袋 · 四姐妹</div>
+            <div class="price-row"><span class="p-now">¥198</span></div>
+          </div>
+        </div>
+
+        <!-- s005 明信片套装·锦领蝶舞 -->
+        <div class="prod-card">
+          <div class="prod-art art-2">
+            <img class="art-motif" src="../images/svg/hui.svg" alt="">
+            <div class="art-wrap"><img src="../images/svg/heart.svg" alt=""></div>
+          </div>
+          <div class="prod-body">
+            <div class="prod-name">明信片套装 · 锦领蝶舞</div>
+            <div class="price-row"><span class="p-now">¥58</span></div>
+          </div>
+        </div>
+
+        <!-- s006 明信片套装·墨染团花 -->
+        <div class="prod-card">
+          <div class="prod-art art-2">
+            <img class="art-motif" src="../images/svg/hui.svg" alt="">
+            <div class="art-wrap"><img src="../images/svg/heart.svg" alt=""></div>
+          </div>
+          <div class="prod-body">
+            <div class="prod-name">明信片套装 · 墨染团花</div>
+            <div class="price-row"><span class="p-now">¥58</span></div>
+          </div>
+        </div>
+
+        <!-- s007 明信片套装·彩绣回纹 -->
+        <div class="prod-card">
+          <div class="prod-art art-3">
+            <img class="art-motif" src="../images/svg/hui.svg" alt="">
+            <div class="art-wrap"><img src="../images/svg/heart.svg" alt=""></div>
+          </div>
+          <div class="prod-body">
+            <div class="prod-name">明信片套装 · 彩绣回纹</div>
+            <div class="price-row"><span class="p-now">¥58</span></div>
+          </div>
+        </div>
+
+        <!-- s008 明信片套装·青黛菱纹 -->
+        <div class="prod-card">
+          <div class="prod-art art-3">
+            <img class="art-motif" src="../images/svg/hui.svg" alt="">
+            <div class="art-wrap"><img src="../images/svg/heart.svg" alt=""></div>
+          </div>
+          <div class="prod-body">
+            <div class="prod-name">明信片套装 · 青黛菱纹</div>
+            <div class="price-row"><span class="p-now">¥58</span></div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- 页尾 -->
+      <div class="foot-deco">
+        <div class="foot-rule"></div>
+        <span class="foot-txt">非遗文创 · 源自苗寨 · 手工有温度</span>
+        <span class="foot-en">Miao Embroidery · Cultural Heritage</span>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- TabBar -->
+  <div class="tabbar">
+    <div class="tab-item">
+      <img src="../images/svg/tab-home.svg" alt="">
+      <span class="tab-txt">首页</span>
+    </div>
+    <div class="tab-item">
+      <img src="../images/svg/tab-pattern.svg" alt="">
+      <span class="tab-txt">纹样库</span>
+    </div>
+    <div class="tab-item tab-on">
+      <img src="../images/svg/tab-shop-on.svg" alt="">
+      <span class="tab-txt">文创商店</span>
+    </div>
+    <div class="tab-item">
+      <img src="../images/svg/tab-mine.svg" alt="">
+      <span class="tab-txt">我的</span>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

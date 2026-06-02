@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>扫一扫 · 识别结果态预览</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #2a1a0e; display: flex; justify-content: center; align-items: center; min-height: 100vh; font-family: -apple-system, "PingFang SC", sans-serif; }
+
+  /* 手机壳 393px */
+  .phone-shell {
+    width: 393px;
+    min-height: 852px;
+    background: #1a0e06;
+    border-radius: 48px;
+    box-shadow: 0 32px 80px rgba(0,0,0,0.7), inset 0 0 0 2px rgba(200,168,107,0.15);
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* 状态栏占位 */
+  .status-bar {
+    height: 47px;
+    padding: 14px 28px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+  }
+  .status-bar .time { font-size: 15px; font-weight: 600; color: #F3EBDD; letter-spacing: 0.5px; }
+  .status-bar .icons { display: flex; gap: 6px; align-items: center; }
+  .status-bar .icons span { font-size: 12px; color: #F3EBDD; }
+
+  /* 导航头 */
+  .nav-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 16px 10px;
+    flex-shrink: 0;
+  }
+  .nav-back {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(251,246,236,0.14);
+    border: 1px solid rgba(200,168,107,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    color: #F3EBDD;
+  }
+  .nav-title {
+    font-family: "Songti SC","STSong",serif;
+    font-size: 17px;
+    color: #F3EBDD;
+    font-weight: 600;
+    letter-spacing: 2px;
+  }
+
+  /* 相机取景区 */
+  .camera-zone {
+    flex: 1;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0 20px;
+    min-height: 340px;
+  }
+
+  /* 深色纹样背景 */
+  .cam-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 50% 40%, rgba(107,74,47,0.25) 0%, #1a0e06 65%),
+      repeating-linear-gradient(-45deg, rgba(181,118,58,0.04) 0 4px, transparent 4px 12px),
+      repeating-linear-gradient(45deg, rgba(107,74,47,0.06) 0 3px, transparent 3px 10px);
+  }
+
+  /* 纹样水印 */
+  .cam-deco {
+    position: absolute;
+    pointer-events: none;
+    opacity: 0.1;
+  }
+  .cam-deco-tl { width: 120px; height: 120px; top: -15px; left: -15px; }
+  .cam-deco-br { width: 90px; height: 90px; bottom: 20px; right: -10px; }
+
+  /* 扫描框 */
+  .scan-frame {
+    position: relative;
+    z-index: 5;
+    width: 240px;
+    height: 240px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .sf-corners {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  /* 四白角 — 用纯 CSS 模拟 scanframe 风格 */
+  .corner {
+    position: absolute;
+    width: 28px;
+    height: 28px;
+    border: 3px solid #ffffff;
+  }
+  .corner-tl { top: 0; left: 0; border-right: none; border-bottom: none; border-radius: 4px 0 0 0; }
+  .corner-tr { top: 0; right: 0; border-left: none; border-bottom: none; border-radius: 0 4px 0 0; }
+  .corner-bl { bottom: 0; left: 0; border-right: none; border-top: none; border-radius: 0 0 0 4px; }
+  .corner-br { bottom: 0; right: 0; border-left: none; border-top: none; border-radius: 0 0 4px 0; }
+
+  /* 内圆光圈（识别成功态） */
+  .success-ring {
+    position: absolute;
+    inset: 20px;
+    border-radius: 6px;
+    border: 1px solid rgba(200,168,107,0.5);
+  }
+
+  /* 扫描框下标签 */
+  .scan-label {
+    position: relative;
+    z-index: 5;
+    margin-top: 20px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    background: rgba(60,39,21,0.72);
+    border: 1px solid rgba(200,168,107,0.35);
+    border-radius: 22px;
+    padding: 8px 18px;
+    backdrop-filter: blur(8px);
+  }
+  .scan-label span { font-size: 13px; color: #F3EBDD; letter-spacing: 1.5px; font-family: "Songti SC","STSong",serif; }
+  .scan-label .arrow { color: #C8A86B; font-weight: 700; font-size: 14px; }
+
+  /* 结果卡 */
+  .result-card {
+    margin: 12px 14px 0;
+    border-radius: 18px 18px 16px 16px;
+    background: rgba(251,246,236,0.93);
+    box-shadow: 0 -2px 16px rgba(60,39,21,0.28), 0 6px 20px rgba(107,74,47,0.16);
+    border: 1px solid rgba(200,168,107,0.4);
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+  .rc-inner {
+    display: flex;
+    align-items: flex-end;
+    padding: 12px 14px 14px 0;
+    gap: 0;
+  }
+  .rc-ip {
+    width: 100px;
+    height: 120px;
+    object-fit: contain;
+    flex-shrink: 0;
+    filter: drop-shadow(0 3px 6px rgba(0,0,0,0.35));
+    margin-left: -5px;
+    align-self: flex-end;
+  }
+  .rc-bubble {
+    flex: 1;
+    padding: 10px 0 4px 4px;
+  }
+  .rc-name {
+    font-family: "Songti SC","STSong",serif;
+    font-size: 17px;
+    color: #6B4A2F;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    display: block;
+    margin-bottom: 6px;
+  }
+  .rc-story {
+    font-size: 12.5px;
+    color: #3A2A1C;
+    line-height: 1.7;
+    letter-spacing: 0.5px;
+    display: block;
+  }
+  .rc-cta {
+    display: inline-flex;
+    align-items: center;
+    margin-top: 10px;
+    background: linear-gradient(135deg, #8a5a30, #6B4A2F);
+    border-radius: 16px;
+    padding: 8px 16px;
+    box-shadow: 0 4px 10px rgba(107,74,47,0.3);
+    cursor: pointer;
+  }
+  .rc-cta span { font-family: "Songti SC","STSong",serif; font-size: 13px; color: #F3EBDD; letter-spacing: 1.5px; font-weight: 600; }
+  .rc-cta .arr { color: #C8A86B; font-size: 14px; margin-left: 3px; font-weight: 700; }
+
+  /* 底部按钮 */
+  .bottom-btns {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 14px 30px 28px;
+    flex-shrink: 0;
+  }
+  .bb-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+  }
+  .bb-icon {
+    width: 40px;
+    height: 40px;
+    padding: 9px;
+    background: rgba(251,246,236,0.12);
+    border-radius: 50%;
+    border: 1px solid rgba(200,168,107,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .bb-icon img { width: 22px; height: 22px; filter: brightness(3); }
+  .bb-btn span { font-size: 11px; color: rgba(243,235,221,0.7); letter-spacing: 1px; }
+
+  /* 中央大按钮 */
+  .bb-center {
+    position: relative;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .bb-center-btn {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #C8A86B, #8a5a30);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 16px rgba(200,168,107,0.4);
+    cursor: pointer;
+  }
+  .bb-center-btn img { width: 28px; height: 28px; filter: brightness(4); }
+
+  /* tabbar 占位 */
+  .tabbar {
+    height: 54px;
+    background: rgba(251,246,236,0.97);
+    border-top: 1px solid rgba(200,168,107,0.25);
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding-bottom: 8px;
+    flex-shrink: 0;
+  }
+  .tab-item { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+  .tab-item img { width: 22px; height: 22px; }
+  .tab-item span { font-size: 10px; color: #8A7355; }
+  .tab-item.active span { color: #6B4A2F; font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="phone-shell">
+
+  <!-- 状态栏 -->
+  <div class="status-bar">
+    <span class="time">9:41</span>
+    <div class="icons">
+      <span>&#9679;&#9679;&#9679;</span>
+      <span>WiFi</span>
+      <span>&#9646;</span>
+    </div>
+  </div>
+
+  <!-- 导航头 -->
+  <div class="nav-bar">
+    <div class="nav-back">&#8249;</div>
+    <div class="nav-title">AR 苗绣识别</div>
+  </div>
+
+  <!-- 相机取景区 -->
+  <div class="camera-zone">
+    <div class="cam-bg"></div>
+
+    <!-- 水印装饰 -->
+    <div class="cam-deco cam-deco-tl">
+      <svg viewBox="0 0 100 100" width="120" height="120" fill="none" stroke="rgba(181,118,58,0.5)" stroke-width="2">
+        <circle cx="50" cy="50" r="44"/>
+        <circle cx="50" cy="50" r="30"/>
+        <path d="M50 6 L50 94 M6 50 L94 50"/>
+        <path d="M22 22 L78 78 M78 22 L22 78"/>
+      </svg>
+    </div>
+    <div class="cam-deco cam-deco-br" style="opacity:0.08;">
+      <svg viewBox="0 0 80 80" width="90" height="90" fill="none">
+        <path d="M40 10 C20 10 10 25 15 40 C20 55 35 62 40 70 C45 62 60 55 65 40 C70 25 60 10 40 10Z" stroke="rgba(181,118,58,0.6)" stroke-width="2" fill="none"/>
+        <path d="M40 20 L40 60 M25 35 L55 45 M25 45 L55 35" stroke="rgba(181,118,58,0.4)" stroke-width="1.5"/>
+      </svg>
+    </div>
+
+    <!-- 扫描框（识别完成态） -->
+    <div class="scan-frame">
+      <div class="corner corner-tl"></div>
+      <div class="corner corner-tr"></div>
+      <div class="corner corner-bl"></div>
+      <div class="corner corner-br"></div>
+      <div class="success-ring"></div>
+    </div>
+
+    <!-- 标签 -->
+    <div class="scan-label">
+      <span>中国非物质文化遗产苗绣</span>
+      <span class="arrow"> ›</span>
+    </div>
+  </div>
+
+  <!-- 识别结果卡 -->
+  <div class="result-card">
+    <div class="rc-inner">
+      <img class="rc-ip" src="../images/ip/ip-boy-full.png" alt="江江">
+      <div class="rc-bubble">
+        <span class="rc-name">江江：</span>
+        <span class="rc-story">苗族创世神话中，蝴蝶妈妈从枫木心中诞生，孵化十二枚蛋，其中一枚孵出人类始祖姜央。蝶纹因此成为苗绣最神圣的母题——它不是小虫，是祖母、是生命。</span>
+        <div class="rc-cta">
+          <span>查看完整纹样</span>
+          <span class="arr"> ›</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 底部按钮 -->
+  <div class="bottom-btns">
+    <div class="bb-btn">
+      <div class="bb-icon">
+        <img src="../images/svg/lib.svg" alt="相册">
+      </div>
+      <span>相册</span>
+    </div>
+
+    <div class="bb-center">
+      <div class="bb-center-btn">
+        <img src="../images/svg/scanframe.svg" alt="扫描">
+      </div>
+    </div>
+
+    <div class="bb-btn">
+      <div class="bb-icon">
+        <img src="../images/svg/refresh.svg" alt="重新扫描">
+      </div>
+      <span>重新扫描</span>
+    </div>
+  </div>
+
+  <!-- TabBar 占位 -->
+  <div class="tabbar">
+    <div class="tab-item">
+      <img src="../images/svg/tab-home.svg" alt="首页">
+      <span>首页</span>
+    </div>
+    <div class="tab-item active">
+      <img src="../images/svg/tab-pattern-on.svg" alt="纹样库">
+      <span style="color:#6B4A2F;font-weight:600;">纹样库</span>
+    </div>
+    <div class="tab-item">
+      <img src="../images/svg/tab-shop.svg" alt="文创商店">
+      <span>文创商店</span>
+    </div>
+    <div class="tab-item">
+      <img src="../images/svg/tab-mine.svg" alt="我的">
+      <span>我的</span>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

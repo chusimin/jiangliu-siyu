@@ -1,53 +1,73 @@
-<!-- 纹样库 · Miaoxiu Pattern Library -->
+<!-- 纹样库 · 江流丝语（暖棕国风 · VI 迭代版）-->
 <view class="pat-page">
 
-  <!-- 顶部横幅（统一组件） -->
-  <miao-header
-    title="苗绣纹样数据库"
-    enTitle="Miaoxiu Pattern Library"
-    subtitle="万物皆可绣 · 每一纹都有故事"
-  />
+  <!-- 顶部安全占位 -->
+  <view style="height:{{navTop}}px;"></view>
 
-  <!-- 扫码识纹 · 独立卡片（米黄背景上的浮卡） -->
-  <view class="scan-entry scan-entry-card" bindtap="onScan" hover-class="scan-entry-hover" hover-stay-time="80">
-    <view class="scan-icon">⊟</view>
-    <view class="scan-label">
-      <view class="scan-text">扫码识纹</view>
-      <view class="scan-tip">线下文创产品一扫即识</view>
+  <!-- 自定义沉浸式头：纹样大全 + 搜索图标 -->
+  <view class="pat-nav fade-up">
+    <view class="pat-nav-inner">
+      <view class="nav-title-wrap">
+        <view class="nav-bar"></view>
+        <text class="nav-title">纹样大全</text>
+        <text class="nav-title-en">Pattern Library</text>
+      </view>
+      <view class="nav-search tap" bindtap="onSearch">
+        <image src="/images/svg/search.svg" mode="aspectFit"></image>
+      </view>
     </view>
-    <view class="scan-go">›</view>
   </view>
 
-  <!-- 分类 Tab -->
-  <scroll-view class="cat-scroll" scroll-x enable-flex>
-    <view class="cat-tab {{activeCat === item.id ? 'cat-tab-on' : ''}}"
-          wx:for="{{categories}}" wx:key="id"
-          bindtap="onCatTap" data-id="{{item.id}}">
+  <!-- 分类筛选横排 -->
+  <scroll-view class="cat-scroll fade-up-1" scroll-x enable-flex>
+    <view
+      class="cat-tab tap {{activeCat === item.id ? 'cat-tab-on' : ''}}"
+      wx:for="{{categories}}"
+      wx:key="id"
+      bindtap="onCatTap"
+      data-id="{{item.id}}">
       {{item.name}}
     </view>
   </scroll-view>
 
-  <!-- 纹样网格 -->
-  <view class="pat-grid">
-    <view class="pat-card" wx:for="{{filteredPatterns}}" wx:key="id"
-          bindtap="onPatternTap" data-id="{{item.id}}">
-      <view class="pat-cover pat-cover-{{item.category}}">
-        <text class="pat-cover-emoji">{{catEmoji[item.category]}}</text>
-        <view class="pat-badge">¥{{item.price}}</view>
+  <!-- 纹样网格 2 列 -->
+  <view class="pat-grid fade-up-2">
+    <view
+      class="pat-card tap"
+      wx:for="{{filteredPatterns}}"
+      wx:key="id"
+      bindtap="onPatternTap"
+      data-id="{{item.id}}">
+
+      <!-- 纹样 art：渐变方块 + 母题 SVG -->
+      <view class="pat-art pat-art-{{item.category}}">
+        <image class="pat-motif" src="/images/svg/{{motifMap[item.id]}}.svg" mode="aspectFit"></image>
+        <view class="pat-price">¥{{item.price}}</view>
       </view>
+
+      <!-- 卡信息 -->
       <view class="pat-info">
         <view class="pat-name">{{item.name}}</view>
-        <view class="pat-story-preview">{{item.story}}</view>
+        <view class="pat-story-line">{{item.story}}</view>
+        <view class="pat-cta">
+          <text class="pat-cta-txt">看故事</text>
+          <image class="pat-cta-ic" src="/images/svg/chevron.svg" mode="aspectFit"></image>
+        </view>
       </view>
     </view>
   </view>
 
-  <view wx:if="{{filteredPatterns.length === 0}}" class="empty">
-    <view class="empty-icon">❖</view>
-    <view class="empty-text">这个分类的纹样还在补录…</view>
+  <!-- 空态 -->
+  <view wx:if="{{filteredPatterns.length === 0}}" class="empty fade-up-2">
+    <image class="empty-icon" src="/images/svg/tuan.svg" mode="aspectFit"></image>
+    <text class="empty-text">这个分类的纹样还在补录…</text>
   </view>
 
-  <view class="miao-border"></view>
-  <view class="foot-text">共 {{patterns.length}} 枚苗绣纹样 · 持续补录中</view>
+  <!-- 底部装饰 -->
+  <view class="pat-foot fade-up-3">
+    <view class="foot-divider"></view>
+    <text class="foot-count">共 {{patterns.length}} 枚苗绣纹样 · 持续补录中</text>
+  </view>
+
   <view class="foot-gap"></view>
 </view>

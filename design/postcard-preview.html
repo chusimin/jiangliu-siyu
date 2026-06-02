@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>江流丝语 · 绣寄情 · 明信片定制 预览</title>
+<style>
+:root{
+  --c-brown:#6B4A2F; --c-brown-deep:#3C2715; --c-ochre:#B5763A;
+  --c-gold:#C8A86B; --c-gold-deep:#A07E3C; --c-cream:#F3EBDD;
+  --c-card:#FBF6EC; --c-sha:#B22122; --c-jade:#33674C;
+  --c-text:#3A2A1C; --c-sub:#8A7355; --c-line:rgba(107,74,47,.12);
+  --serif:"Songti SC","STSong","SimSun",serif;
+  --sans:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+  --en:"Times New Roman","Georgia",serif;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-font-smoothing:antialiased;}
+body{
+  font-family:var(--sans);
+  background:#2a211a radial-gradient(circle at 30% 20%,#3a2c20,#1a140f);
+  min-height:100vh;display:flex;flex-direction:column;align-items:center;
+  padding:48px 20px;gap:20px;
+}
+.cap{color:#c9b48f;font-family:var(--serif);letter-spacing:3px;font-size:15px;text-align:center;}
+.cap small{display:block;color:#7d6b52;font-size:11px;letter-spacing:1px;margin-top:4px;font-family:var(--sans);}
+
+/* 手机外壳 */
+.phone{width:393px;background:var(--c-cream);border-radius:46px;
+  box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 11px #14100c,0 0 0 13px #2c2118;
+  overflow:hidden;position:relative;}
+.statusbar{height:50px;display:flex;align-items:center;justify-content:space-between;
+  padding:0 30px 0 34px;font-size:15px;font-weight:600;color:var(--c-text);position:relative;z-index:5;}
+.statusbar .r{display:flex;align-items:center;gap:7px;}
+.island{position:absolute;top:11px;left:50%;transform:translateX(-50%);width:108px;height:30px;background:#000;border-radius:18px;}
+.sig{display:flex;gap:2px;align-items:flex-end;height:11px;}
+.sig i{width:3px;background:var(--c-text);border-radius:1px;}
+.sig i:nth-child(1){height:4px}.sig i:nth-child(2){height:6px}.sig i:nth-child(3){height:8px}.sig i:nth-child(4){height:11px}
+.bat{width:25px;height:12px;border:1.5px solid var(--c-text);border-radius:3px;position:relative;padding:1.5px;}
+.bat::after{content:"";position:absolute;right:-3px;top:3px;width:2px;height:5px;background:var(--c-text);border-radius:0 1px 1px 0;}
+.bat i{display:block;height:100%;width:75%;background:var(--c-text);border-radius:1px;}
+
+/* 滚动区 */
+.screen{min-height:780px;position:relative;background:var(--c-cream);overflow:hidden;}
+.screen::before{
+  content:"";position:absolute;top:0;right:0;width:200px;height:110px;
+  z-index:0;opacity:.4;pointer-events:none;
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='110'><g fill='none' stroke='%23B5763A' stroke-width='1.5' opacity='.4'><path d='M8 55 q18-24 40-9 q9-20 32-7 q24-12 36 9 q22-5 28 16'/><path d='M26 74 q14-14 30-5'/></g></svg>") no-repeat right 0 top 8px / 200px auto;
+}
+.wrap{position:relative;z-index:1;padding-bottom:100px;}
+
+/* 导航栏 */
+.nav-bar{display:flex;align-items:center;padding:6px 16px 10px;gap:0;}
+.nav-back{width:36px;height:36px;border-radius:50%;background:var(--c-card);
+  box-shadow:inset 0 0 0 1px var(--c-line);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.nav-back img{width:18px;height:18px;}
+.nav-title{flex:1;display:flex;flex-direction:column;align-items:center;}
+.nav-t{font-family:var(--serif);font-size:19px;font-weight:600;color:var(--c-brown);letter-spacing:3px;}
+.nav-en{font-family:var(--en);font-style:italic;font-size:11px;color:var(--c-sub);letter-spacing:2px;margin-top:1px;}
+.nav-ph{width:36px;flex-shrink:0;}
+
+/* Hero */
+.pc-hero{
+  margin:0 16px 16px;border-radius:20px;
+  background:linear-gradient(120deg,#3C2715 0%,#6B4A2F 55%,#8A5E28 100%);
+  padding:20px 22px;display:flex;align-items:center;gap:12px;
+  position:relative;overflow:hidden;
+  box-shadow:0 7px 20px rgba(60,39,21,.35);
+}
+.hero-icon{width:36px;height:36px;flex-shrink:0;filter:drop-shadow(0 2px 5px rgba(0,0,0,.3));}
+.hero-text-block{flex:1;}
+.hero-title{font-family:var(--serif);font-size:20px;font-weight:600;color:var(--c-cream);letter-spacing:4px;}
+.hero-sub{font-family:var(--en);font-style:italic;font-size:11px;color:var(--c-gold);letter-spacing:2px;margin-top:5px;}
+.hero-bg-pat{position:absolute;right:-10px;top:-10px;width:90px;height:90px;opacity:.12;pointer-events:none;}
+
+/* 步骤条 */
+.step-bar{display:flex;align-items:center;justify-content:center;padding:0 30px 18px;gap:0;}
+.step-item{display:flex;flex-direction:column;align-items:center;gap:5px;}
+.step-dot{
+  width:28px;height:28px;border-radius:50%;
+  background:rgba(107,74,47,.15);border:1px solid transparent;
+  display:flex;align-items:center;justify-content:center;
+}
+.step-on .step-dot{
+  background:linear-gradient(135deg,#B5763A,#C8A86B);border-color:var(--c-gold);
+  box-shadow:0 3px 9px rgba(181,118,58,.4);
+}
+.step-cur .step-dot{
+  background:linear-gradient(135deg,#6B4A2F,#3C2715);border-color:var(--c-gold);
+  box-shadow:0 4px 12px rgba(60,39,21,.45);
+}
+.step-num{font-size:13px;font-weight:700;color:rgba(107,74,47,.5);}
+.step-on .step-num,.step-cur .step-num{color:var(--c-cream);}
+.step-label{font-size:11px;color:var(--c-sub);letter-spacing:1px;}
+.step-on .step-label{color:var(--c-brown);font-weight:600;}
+.step-cur .step-label{color:var(--c-ochre);font-weight:600;}
+.step-line{flex:1;height:1.5px;background:rgba(107,74,47,.15);margin:0 6px 14px;border-radius:1px;overflow:hidden;position:relative;}
+.step-line::after{content:"";position:absolute;top:0;left:0;bottom:0;width:100%;background:linear-gradient(90deg,#B5763A,#C8A86B);}
+
+/* 区块标题 */
+.body-sec{display:flex;align-items:center;gap:9px;margin-bottom:14px;}
+.sec-bar{width:4px;height:20px;border-radius:2px;background:linear-gradient(#B5763A,#C8A86B);}
+.sec-t{font-family:var(--serif);font-size:19px;font-weight:600;color:var(--c-brown);letter-spacing:2px;}
+.sec-en{font-family:var(--en);font-style:italic;font-size:11px;color:var(--c-sub);letter-spacing:2px;align-self:flex-end;margin-bottom:2px;}
+
+/* 底板网格（步骤1）*/
+.pc-body{padding:0 16px;}
+.base-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.base-card{background:var(--c-card);border-radius:14px;overflow:hidden;border:1.5px solid var(--c-line);box-shadow:0 8px 22px rgba(107,74,47,.1);position:relative;}
+.base-card.on{border-color:var(--c-gold);box-shadow:0 0 0 2px rgba(200,168,107,.3),0 8px 22px rgba(107,74,47,.1);}
+.base-preview{width:100%;height:110px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;}
+.bc-tl,.bc-br{position:absolute;width:14px;height:14px;border-color:rgba(200,168,107,.55);border-style:solid;}
+.bc-tl{top:5px;left:5px;border-width:1.5px 0 0 1.5px;}
+.bc-br{bottom:5px;right:5px;border-width:0 1.5px 1.5px 0;}
+.base-wm{width:55px;height:55px;opacity:.12;}
+.base-check{position:absolute;top:5px;right:5px;color:var(--c-gold);font-size:14px;}
+.base-name{padding:8px;text-align:center;font-family:var(--serif);font-size:13px;color:var(--c-brown);letter-spacing:2px;font-weight:600;}
+.base-card.on .base-name{color:var(--c-ochre);}
+.base-sel-badge{position:absolute;bottom:24px;right:0;background:var(--c-gold);color:var(--c-brown-deep);font-size:10px;font-weight:700;padding:2px 7px;border-radius:14px 0 0 14px;letter-spacing:1px;}
+
+/* 实时预览卡（步骤2+3）*/
+.preview-wrap{margin:0 16px 16px;}
+.preview-card{
+  border-radius:20px;padding:14px 16px;position:relative;
+  box-shadow:0 10px 25px rgba(60,39,21,.18),inset 0 0 0 1px rgba(200,168,107,.3);
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+}
+.pc-corner{position:absolute;width:16px;height:16px;border-color:rgba(200,168,107,.7);border-style:solid;border-width:0;}
+.pc-corner.tl{top:7px;left:7px;border-top-width:1.5px;border-left-width:1.5px;}
+.pc-corner.tr{top:7px;right:7px;border-top-width:1.5px;border-right-width:1.5px;}
+.pc-corner.bl{bottom:7px;left:7px;border-bottom-width:1.5px;border-left-width:1.5px;}
+.pc-corner.br{bottom:7px;right:7px;border-bottom-width:1.5px;border-right-width:1.5px;}
+.pc-band{width:100%;display:flex;align-items:center;gap:7px;}
+.band-line{flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(200,168,107,.6),transparent);}
+.band-text{font-family:var(--en);font-style:italic;font-size:10px;color:rgba(200,168,107,.9);letter-spacing:1px;white-space:nowrap;}
+.pc-art-wrap{display:flex;flex-direction:column;align-items:center;gap:6px;}
+.pc-art{width:74px;height:74px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1px solid rgba(200,168,107,.35);box-shadow:0 4px 14px rgba(60,39,21,.3);}
+.pc-art img{width:40px;height:40px;opacity:.92;}
+.pc-art-name{font-family:var(--serif);font-size:13px;color:rgba(200,168,107,.9);letter-spacing:2px;}
+.pc-msg-area{width:100%;padding:0 8px;text-align:center;}
+.pc-msg{font-family:var(--serif);font-size:13px;color:rgba(243,235,221,.95);letter-spacing:1px;line-height:1.8;text-shadow:0 1px 3px rgba(0,0,0,.25);}
+.pc-sig{display:flex;align-items:center;gap:12px;}
+.pc-from,.pc-date{font-size:10.5px;color:rgba(243,235,221,.65);letter-spacing:1px;}
+
+/* 纹样网格（步骤2）*/
+.pat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;}
+.pat-card{background:var(--c-card);border-radius:14px;overflow:hidden;border:1.5px solid var(--c-line);}
+.pat-card.on{border-color:var(--c-gold);box-shadow:0 0 0 2px rgba(200,168,107,.3);}
+.pat-preview{width:100%;height:80px;display:flex;align-items:center;justify-content:center;position:relative;}
+.pat-preview img{width:36px;height:36px;opacity:.9;}
+.pat-check{position:absolute;top:4px;right:4px;color:var(--c-gold);font-size:12px;}
+.pat-name{padding:6px 4px 7px;text-align:center;font-family:var(--serif);font-size:11.5px;color:var(--c-brown);letter-spacing:1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.pat-card.on .pat-name{color:var(--c-ochre);font-weight:600;}
+
+/* 寄语输入（步骤3）*/
+.msg-hint{display:flex;align-items:center;gap:7px;margin-bottom:10px;}
+.msg-hint img{width:18px;height:18px;}
+.msg-hint span{font-size:13px;color:var(--c-sub);}
+.msg-input-wrap{background:var(--c-card);border-radius:14px;border:1px solid var(--c-line);padding:14px;box-shadow:0 8px 22px rgba(107,74,47,.08);}
+.msg-input-fake{min-height:70px;font-family:var(--serif);font-size:14px;color:var(--c-text);line-height:1.7;letter-spacing:1px;}
+.msg-input-fake.ph{color:rgba(138,115,85,.55);font-style:italic;}
+.msg-counter-row{text-align:right;margin-top:6px;}
+.cnt-cur{font-size:12px;color:var(--c-ochre);font-weight:600;}
+.cnt-rest{font-size:11px;color:var(--c-sub);}
+.quick-wrap{margin-top:12px;display:flex;flex-direction:column;gap:7px;}
+.quick-label{font-size:12px;color:var(--c-sub);letter-spacing:1px;}
+.quick-list{display:flex;gap:9px;flex-wrap:wrap;}
+.quick-tag{display:inline-flex;align-items:center;background:var(--c-card);border:1px solid var(--c-gold);border-radius:16px;padding:6px 14px;font-family:var(--serif);font-size:12px;color:var(--c-brown);letter-spacing:1px;white-space:nowrap;box-shadow:0 2px 6px rgba(200,168,107,.2);}
+
+/* 底部按钮 */
+.pc-bottom{
+  position:absolute;bottom:0;left:0;right:0;
+  background:rgba(251,246,236,.96);backdrop-filter:blur(8px);
+  border-top:1px solid var(--c-line);
+  display:flex;gap:9px;padding:10px 16px;
+  padding-bottom:calc(10px + 8px);
+  box-shadow:0 -4px 14px rgba(107,74,47,.1);
+}
+.btn-back-b{
+  flex:1;display:flex;align-items:center;justify-content:center;gap:4px;
+  background:transparent;border:1px solid var(--c-brown);border-radius:20px;
+  padding:11px 0;font-family:var(--serif);font-size:14px;color:var(--c-brown);letter-spacing:2px;
+}
+.btn-back-b img{width:14px;height:14px;}
+.btn-next-b{
+  flex:2;background:linear-gradient(135deg,#B5763A,#6B4A2F);border-radius:20px;
+  padding:11px 0;text-align:center;
+  font-family:var(--serif);font-size:15px;color:var(--c-cream);letter-spacing:2px;font-weight:600;
+  box-shadow:0 4px 12px rgba(107,74,47,.3);
+}
+.btn-gen-b{
+  flex:2;background:linear-gradient(135deg,#E6CB8E,#C8A86B,#A07E3C);border-radius:20px;
+  padding:11px 0;text-align:center;
+  font-family:var(--serif);font-size:15px;color:var(--c-brown-deep);letter-spacing:2px;font-weight:700;
+  box-shadow:0 4px 14px rgba(200,168,107,.4);border:1px solid rgba(200,168,107,.6);
+}
+
+/* 三步分列展示 */
+.steps-row{display:flex;align-items:flex-start;gap:20px;}
+.step-col{display:flex;flex-direction:column;gap:0;}
+.step-label-h{font-family:var(--serif);font-size:11px;color:var(--c-gold);letter-spacing:2px;margin-bottom:6px;text-align:center;}
+</style>
+</head>
+<body>
+
+<div class="cap">江流丝语 · 绣寄情 · 明信片定制<br><small>postcard.wxml/wxss · 393px 手机壳预览</small></div>
+
+<!-- =================== 步骤1: 选底板 =================== -->
+<div class="cap" style="margin-top:8px;">步骤 1 · 选底板</div>
+<div class="phone">
+  <div class="statusbar">
+    <span>9:41</span>
+    <div class="island"></div>
+    <div class="r">
+      <div class="sig"><i></i><i></i><i></i><i></i></div>
+      <svg width="16" height="12" viewBox="0 0 16 12"><path fill="#3A2A1C" d="M8 2.4C5.5 2.4 3.3 3.4 1.7 5L0 3.3C2 1.3 4.8 0 8 0s6 1.3 8 3.3L14.3 5C12.7 3.4 10.5 2.4 8 2.4zm0 4.8c-1.3 0-2.5.5-3.4 1.4L3 7.1C4.3 5.8 6 5 8 5s3.7.8 5 2.1l-1.6 1.5C10.5 7.7 9.3 7.2 8 7.2zm0 4.4a1.6 1.6 0 100-3.2 1.6 1.6 0 000 3.2z"/></svg>
+      <div class="bat"><i></i></div>
+    </div>
+  </div>
+  <div class="screen">
+    <div class="wrap">
+      <!-- 导航 -->
+      <div class="nav-bar">
+        <div class="nav-back"><img src="../images/svg/back.svg" alt="back"></div>
+        <div class="nav-title">
+          <span class="nav-t">绣寄情</span>
+          <span class="nav-en">Postcard Studio</span>
+        </div>
+        <div class="nav-ph"></div>
+      </div>
+      <!-- Hero -->
+      <div class="pc-hero">
+        <img class="hero-icon" src="../images/svg/heart.svg" alt="">
+        <div class="hero-text-block">
+          <div class="hero-title">明信片定制</div>
+          <div class="hero-sub">— 三步做出你的独一无二 —</div>
+        </div>
+        <img class="hero-bg-pat" src="../images/svg/tuan.svg" alt="">
+      </div>
+      <!-- 步骤条 - 步骤1激活 -->
+      <div class="step-bar">
+        <div class="step-item step-on step-cur">
+          <div class="step-dot"><span class="step-num">1</span></div>
+          <span class="step-label">选底板</span>
+        </div>
+        <div class="step-line"></div>
+        <div class="step-item">
+          <div class="step-dot"><span class="step-num">2</span></div>
+          <span class="step-label">选纹样</span>
+        </div>
+        <div class="step-line" style="background:rgba(107,74,47,.15);">
+          <div style="display:none;"></div>
+        </div>
+        <div class="step-item">
+          <div class="step-dot"><span class="step-num">3</span></div>
+          <span class="step-label">写寄语</span>
+        </div>
+      </div>
+      <!-- 底板选择 -->
+      <div class="pc-body">
+        <div class="body-sec">
+          <div class="sec-bar"></div>
+          <span class="sec-t">选一款底板</span>
+          <span class="sec-en">Base</span>
+        </div>
+        <div class="base-grid">
+          <!-- b1: 素绢米白（已选）-->
+          <div class="base-card on">
+            <div class="base-preview" style="background:#F4EFDF;">
+              <div class="bc-tl"></div><div class="bc-br"></div>
+              <img class="base-wm" src="../images/svg/tuan.svg" alt="">
+              <span class="base-check">✦</span>
+            </div>
+            <div class="base-name">素绢米白</div>
+            <div class="base-sel-badge">已选</div>
+          </div>
+          <!-- b2: 藏青墨染 -->
+          <div class="base-card">
+            <div class="base-preview" style="background:#112B4D;">
+              <div class="bc-tl"></div><div class="bc-br"></div>
+              <img class="base-wm" src="../images/svg/tuan.svg" alt="">
+            </div>
+            <div class="base-name">藏青墨染</div>
+          </div>
+          <!-- b3: 青黛菱格 -->
+          <div class="base-card">
+            <div class="base-preview" style="background:#264B6F;">
+              <div class="bc-tl"></div><div class="bc-br"></div>
+              <img class="base-wm" src="../images/svg/tuan.svg" alt="">
+            </div>
+            <div class="base-name">青黛菱格</div>
+          </div>
+          <!-- b4: 彩绣回纹 -->
+          <div class="base-card">
+            <div class="base-preview" style="background:#B22122;">
+              <div class="bc-tl"></div><div class="bc-br"></div>
+              <img class="base-wm" src="../images/svg/tuan.svg" alt="">
+            </div>
+            <div class="base-name">彩绣回纹</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- 底部按钮 -->
+    <div class="pc-bottom">
+      <div class="btn-next-b">下一步</div>
+    </div>
+  </div>
+</div>
+
+<!-- =================== 步骤2: 选纹样 =================== -->
+<div class="cap" style="margin-top:8px;">步骤 2 · 选纹样（实时预览卡）</div>
+<div class="phone">
+  <div class="statusbar">
+    <span>9:41</span>
+    <div class="island"></div>
+    <div class="r">
+      <div class="sig"><i></i><i></i><i></i><i></i></div>
+      <svg width="16" height="12" viewBox="0 0 16 12"><path fill="#3A2A1C" d="M8 2.4C5.5 2.4 3.3 3.4 1.7 5L0 3.3C2 1.3 4.8 0 8 0s6 1.3 8 3.3L14.3 5C12.7 3.4 10.5 2.4 8 2.4zm0 4.8c-1.3 0-2.5.5-3.4 1.4L3 7.1C4.3 5.8 6 5 8 5s3.7.8 5 2.1l-1.6 1.5C10.5 7.7 9.3 7.2 8 7.2zm0 4.4a1.6 1.6 0 100-3.2 1.6 1.6 0 000 3.2z"/></svg>
+      <div class="bat"><i></i></div>
+    </div>
+  </div>
+  <div class="screen">
+    <div class="wrap">
+      <div class="nav-bar">
+        <div class="nav-back"><img src="../images/svg/back.svg" alt="back"></div>
+        <div class="nav-title">
+          <span class="nav-t">绣寄情</span>
+          <span class="nav-en">Postcard Studio</span>
+        </div>
+        <div class="nav-ph"></div>
+      </div>
+      <div class="pc-hero">
+        <img class="hero-icon" src="../images/svg/heart.svg" alt="">
+        <div class="hero-text-block">
+          <div class="hero-title">明信片定制</div>
+          <div class="hero-sub">— 三步做出你的独一无二 —</div>
+        </div>
+        <img class="hero-bg-pat" src="../images/svg/tuan.svg" alt="">
+      </div>
+      <!-- 步骤条 - 步骤2激活 -->
+      <div class="step-bar">
+        <div class="step-item step-on">
+          <div class="step-dot"><span class="step-num">1</span></div>
+          <span class="step-label">选底板</span>
+        </div>
+        <div class="step-line"></div>
+        <div class="step-item step-on step-cur">
+          <div class="step-dot"><span class="step-num">2</span></div>
+          <span class="step-label">选纹样</span>
+        </div>
+        <div class="step-line" style="background:rgba(107,74,47,.15);"></div>
+        <div class="step-item">
+          <div class="step-dot"><span class="step-num">3</span></div>
+          <span class="step-label">写寄语</span>
+        </div>
+      </div>
+      <!-- 实时预览卡 -->
+      <div class="preview-wrap">
+        <div class="preview-card" style="background:#F4EFDF;">
+          <div class="pc-corner tl"></div><div class="pc-corner tr"></div>
+          <div class="pc-corner bl"></div><div class="pc-corner br"></div>
+          <div class="pc-band">
+            <div class="band-line"></div>
+            <span class="band-text">江流丝语 · JiangLiuSiYu</span>
+            <div class="band-line"></div>
+          </div>
+          <div class="pc-art-wrap">
+            <div class="pc-art" style="background:linear-gradient(135deg,#7A3A2A,#4E2218);">
+              <img src="../images/svg/fly.svg" alt="">
+            </div>
+            <span class="pc-art-name">蝴蝶妈妈</span>
+          </div>
+          <div class="pc-msg-area">
+            <span class="pc-msg ph" style="color:rgba(200,168,107,.5);font-style:italic;">你的寄语将出现在这里…</span>
+          </div>
+          <div class="pc-sig">
+            <span class="pc-from">来自 · 苗绣访客</span>
+            <span class="pc-date">2026.06.03</span>
+          </div>
+          <div class="pc-band">
+            <div class="band-line"></div>
+            <span class="band-text">苗绣数字人文交互平台</span>
+            <div class="band-line"></div>
+          </div>
+        </div>
+      </div>
+      <!-- 纹样网格 -->
+      <div class="pc-body">
+        <div class="body-sec">
+          <div class="sec-bar"></div>
+          <span class="sec-t">挑一枚纹样</span>
+          <span class="sec-en">Motif</span>
+        </div>
+        <div class="pat-grid">
+          <div class="pat-card on">
+            <div class="pat-preview" style="background:linear-gradient(135deg,#7A3A2A,#4E2218);">
+              <img src="../images/svg/fly.svg" alt=""><span class="pat-check">✦</span>
+            </div>
+            <div class="pat-name">蝴蝶妈妈</div>
+          </div>
+          <div class="pat-card">
+            <div class="pat-preview" style="background:linear-gradient(135deg,#7A3A2A,#4E2218);">
+              <img src="../images/svg/fly.svg" alt="">
+            </div>
+            <div class="pat-name">锦领蝶舞</div>
+          </div>
+          <div class="pat-card">
+            <div class="pat-preview" style="background:linear-gradient(135deg,#2E5C40,#1A3828);">
+              <img src="../images/svg/dragon.svg" alt="">
+            </div>
+            <div class="pat-name">牛角龙</div>
+          </div>
+          <div class="pat-card">
+            <div class="pat-preview" style="background:linear-gradient(135deg,#4A3A28,#2E2218);">
+              <img src="../images/svg/hui.svg" alt="">
+            </div>
+            <div class="pat-name">彩绣回纹</div>
+          </div>
+          <div class="pat-card">
+            <div class="pat-preview" style="background:linear-gradient(135deg,#4A3A28,#2E2218);">
+              <img src="../images/svg/ling.svg" alt="">
+            </div>
+            <div class="pat-name">青黛菱纹</div>
+          </div>
+          <div class="pat-card">
+            <div class="pat-preview" style="background:linear-gradient(135deg,#A07035,#6B4A2F);">
+              <img src="../images/svg/tuan.svg" alt="">
+            </div>
+            <div class="pat-name">墨染团花</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="pc-bottom">
+      <div class="btn-back-b"><img src="../images/svg/back.svg" alt=""><span>上一步</span></div>
+      <div class="btn-next-b">下一步</div>
+    </div>
+  </div>
+</div>
+
+<!-- =================== 步骤3: 写寄语 =================== -->
+<div class="cap" style="margin-top:8px;">步骤 3 · 写寄语</div>
+<div class="phone">
+  <div class="statusbar">
+    <span>9:41</span>
+    <div class="island"></div>
+    <div class="r">
+      <div class="sig"><i></i><i></i><i></i><i></i></div>
+      <svg width="16" height="12" viewBox="0 0 16 12"><path fill="#3A2A1C" d="M8 2.4C5.5 2.4 3.3 3.4 1.7 5L0 3.3C2 1.3 4.8 0 8 0s6 1.3 8 3.3L14.3 5C12.7 3.4 10.5 2.4 8 2.4zm0 4.8c-1.3 0-2.5.5-3.4 1.4L3 7.1C4.3 5.8 6 5 8 5s3.7.8 5 2.1l-1.6 1.5C10.5 7.7 9.3 7.2 8 7.2zm0 4.4a1.6 1.6 0 100-3.2 1.6 1.6 0 000 3.2z"/></svg>
+      <div class="bat"><i></i></div>
+    </div>
+  </div>
+  <div class="screen">
+    <div class="wrap">
+      <div class="nav-bar">
+        <div class="nav-back"><img src="../images/svg/back.svg" alt="back"></div>
+        <div class="nav-title">
+          <span class="nav-t">绣寄情</span>
+          <span class="nav-en">Postcard Studio</span>
+        </div>
+        <div class="nav-ph"></div>
+      </div>
+      <div class="pc-hero" style="background:linear-gradient(120deg,#3C2715 0%,#6B4A2F 55%,#8A5E28 100%);">
+        <img class="hero-icon" src="../images/svg/heart.svg" alt="">
+        <div class="hero-text-block">
+          <div class="hero-title">明信片定制</div>
+          <div class="hero-sub">— 三步做出你的独一无二 —</div>
+        </div>
+        <img class="hero-bg-pat" src="../images/svg/tuan.svg" alt="">
+      </div>
+      <!-- 步骤条 全激活 -->
+      <div class="step-bar">
+        <div class="step-item step-on">
+          <div class="step-dot"><span class="step-num">1</span></div>
+          <span class="step-label">选底板</span>
+        </div>
+        <div class="step-line"></div>
+        <div class="step-item step-on">
+          <div class="step-dot"><span class="step-num">2</span></div>
+          <span class="step-label">选纹样</span>
+        </div>
+        <div class="step-line"></div>
+        <div class="step-item step-on step-cur">
+          <div class="step-dot"><span class="step-num">3</span></div>
+          <span class="step-label">写寄语</span>
+        </div>
+      </div>
+      <!-- 实时预览卡（带寄语）-->
+      <div class="preview-wrap">
+        <div class="preview-card" style="background:#F4EFDF;">
+          <div class="pc-corner tl"></div><div class="pc-corner tr"></div>
+          <div class="pc-corner bl"></div><div class="pc-corner br"></div>
+          <div class="pc-band">
+            <div class="band-line"></div>
+            <span class="band-text">江流丝语 · JiangLiuSiYu</span>
+            <div class="band-line"></div>
+          </div>
+          <div class="pc-art-wrap">
+            <div class="pc-art" style="background:linear-gradient(135deg,#7A3A2A,#4E2218);">
+              <img src="../images/svg/fly.svg" alt="">
+            </div>
+            <span class="pc-art-name">蝴蝶妈妈</span>
+          </div>
+          <div class="pc-msg-area">
+            <span class="pc-msg" style="color:rgba(58,42,28,.9);text-shadow:none;">愿山河无恙，岁月温柔</span>
+          </div>
+          <div class="pc-sig">
+            <span class="pc-from" style="color:rgba(58,42,28,.55);">来自 · 苗绣访客</span>
+            <span class="pc-date" style="color:rgba(58,42,28,.55);">2026.06.03</span>
+          </div>
+          <div class="pc-band">
+            <div class="band-line"></div>
+            <span class="band-text">苗绣数字人文交互平台</span>
+            <div class="band-line"></div>
+          </div>
+        </div>
+      </div>
+      <!-- 寄语输入 -->
+      <div class="pc-body">
+        <div class="body-sec">
+          <div class="sec-bar"></div>
+          <span class="sec-t">写下寄语</span>
+          <span class="sec-en">Message</span>
+        </div>
+        <div class="msg-hint">
+          <img src="../images/svg/fly.svg" alt="">
+          <span>写下你想对 Ta 说的话，不超过 60 字</span>
+        </div>
+        <div class="msg-input-wrap">
+          <div class="msg-input-fake">愿山河无恙，岁月温柔</div>
+          <div class="msg-counter-row">
+            <span class="cnt-cur">10</span><span class="cnt-rest"> / 60</span>
+          </div>
+        </div>
+        <div class="quick-wrap">
+          <span class="quick-label">快捷短语：</span>
+          <div class="quick-list">
+            <span class="quick-tag">山河无恙</span>
+            <span class="quick-tag">一针一线</span>
+            <span class="quick-tag">心意万里</span>
+            <span class="quick-tag">绚烂温柔</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="pc-bottom">
+      <div class="btn-back-b"><img src="../images/svg/back.svg" alt=""><span>上一步</span></div>
+      <div class="btn-gen-b">✦ 生成我的明信片 ✦</div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

@@ -1,54 +1,58 @@
-<!-- 启始页 · 江流丝语 -->
+<!-- 开始页 · 江流丝语 · 暖棕国风 -->
 <view class="splash">
 
-  <!-- 背景纹样装饰层 -->
-  <view class="bg-pattern-layer">
-    <view class="pattern-group pattern-tl">
-      <view class="swirl swirl-1"></view>
-      <view class="swirl swirl-2"></view>
-      <view class="zigzag zigzag-1"></view>
-    </view>
-    <view class="pattern-group pattern-tr">
-      <view class="swirl swirl-3"></view>
-      <view class="zigzag zigzag-2"></view>
-      <view class="diamond diamond-1"></view>
-    </view>
-    <view class="pattern-group pattern-bl">
-      <view class="swirl swirl-4"></view>
-      <view class="swirl swirl-5"></view>
-      <view class="zigzag zigzag-3"></view>
-    </view>
-    <view class="pattern-group pattern-br">
-      <view class="swirl swirl-6"></view>
-      <view class="diamond diamond-2"></view>
-      <view class="zigzag zigzag-4"></view>
-    </view>
-    <view class="pattern-group pattern-center-l">
-      <view class="swirl swirl-7"></view>
-      <view class="swirl swirl-8"></view>
-    </view>
-    <view class="pattern-group pattern-center-r">
-      <view class="swirl swirl-9"></view>
-      <view class="swirl swirl-10"></view>
-    </view>
+  <!-- 背景纹样平铺层（CSS 渐变 + 低透明度 SVG 图标营造苗绣纹理）-->
+  <view class="bg-layer">
+    <!-- 四角 tuan 团花 -->
+    <image class="bg-icon tl" src="/images/svg/tuan.svg" mode="aspectFit"></image>
+    <image class="bg-icon tr" src="/images/svg/tuan.svg" mode="aspectFit"></image>
+    <image class="bg-icon bl" src="/images/svg/tuan.svg" mode="aspectFit"></image>
+    <image class="bg-icon br" src="/images/svg/tuan.svg" mode="aspectFit"></image>
+    <!-- 居中大纹样水印 -->
+    <image class="bg-center-sun" src="/images/svg/sun.svg" mode="aspectFit"></image>
+    <!-- hui 回纹边角 -->
+    <image class="bg-icon2 tl2" src="/images/svg/hui.svg" mode="aspectFit"></image>
+    <image class="bg-icon2 tr2" src="/images/svg/hui.svg" mode="aspectFit"></image>
+    <image class="bg-icon2 bl2" src="/images/svg/hui.svg" mode="aspectFit"></image>
+    <image class="bg-icon2 br2" src="/images/svg/hui.svg" mode="aspectFit"></image>
+    <!-- 蝴蝶点缀 -->
+    <image class="bg-fly1" src="/images/svg/fly.svg" mode="aspectFit"></image>
+    <image class="bg-fly2" src="/images/svg/fly.svg" mode="aspectFit"></image>
   </view>
 
   <!-- 中心内容 -->
-  <view class="center-content {{show ? 'show' : ''}}">
-    <image class="logo-img" src="/images/logo-butterfly.svg" mode="aspectFit"></image>
+  <view class="content {{show ? 'show' : ''}}">
 
-    <!-- 竖排标题 -->
-    <view class="title-vertical">
-      <text class="title-char">江</text>
-      <text class="title-dot">·</text>
-      <text class="title-char">流</text>
-      <text class="title-dot">·</text>
-      <text class="title-char">丝</text>
-      <text class="title-dot">·</text>
-      <text class="title-char">语</text>
+    <!-- 圆形蝶形 Logo -->
+    <view class="logo-wrap fade-up">
+      <image class="logo-img" src="/images/logo-butterfly.svg" mode="aspectFit"></image>
     </view>
+
+    <!-- 竖排大字 "江 · 流 · 丝 · 语" -->
+    <view class="title-col fade-up-1">
+      <text class="tc">江</text>
+      <text class="td">·</text>
+      <text class="tc">流</text>
+      <text class="td">·</text>
+      <text class="tc">丝</text>
+      <text class="td">·</text>
+      <text class="tc">语</text>
+    </view>
+
+    <!-- 英文副标题 -->
+    <view class="en-sub fade-up-2">MIAO EMBROIDERY CULTURE</view>
+
+    <!-- 进入按钮 -->
+    <view class="btn-enter tap fade-up-3" bindtap="onEnter">
+      <text class="btn-text">进入苗绣世界</text>
+      <text class="btn-arrow">›</text>
+    </view>
+
   </view>
 
-  <!-- 全屏点击进入 -->
-  <view class="touch-area" bindtap="onEnter" wx:if="{{ready}}"></view>
+  <!-- 底部印章 -->
+  <view class="seal-wrap {{show ? 'show' : ''}}">
+    <image class="seal-icon" src="/images/svg/tuan.svg" mode="aspectFit"></image>
+  </view>
+
 </view>

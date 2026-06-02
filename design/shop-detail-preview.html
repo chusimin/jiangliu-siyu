@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>江流丝语 · 商品详情预览</title>
+<style>
+:root{
+  --c-brown:#6B4A2F; --c-brown-deep:#3C2715; --c-ochre:#B5763A;
+  --c-gold:#C8A86B; --c-cream:#F3EBDD; --c-card:#FBF6EC;
+  --c-sha:#B22122; --c-text:#3A2A1C; --c-sub:#8A7355;
+  --c-line:rgba(107,74,47,.12);
+  --serif:"Songti SC","STSong","SimSun",serif;
+  --sans:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+  --en:"Times New Roman","Georgia",serif;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-font-smoothing:antialiased;}
+body{font-family:var(--sans);background:#2a211a;
+  min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:48px 20px;gap:18px;}
+.cap{color:#c9b48f;font-family:var(--serif);letter-spacing:3px;font-size:15px;text-align:center;}
+.cap small{display:block;color:#7d6b52;font-size:11px;letter-spacing:1px;margin-top:4px;font-family:var(--sans);}
+
+/* ===== 手机外壳 ===== */
+.phone{width:393px;background:var(--c-cream);border-radius:46px;
+  box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 11px #14100c,0 0 0 13px #2c2118;overflow:hidden;}
+.statusbar{height:50px;display:flex;align-items:center;justify-content:space-between;
+  padding:0 30px 0 34px;font-size:15px;font-weight:600;color:var(--c-text);position:relative;}
+.statusbar .r{display:flex;align-items:center;gap:7px;}
+.island{position:absolute;top:11px;left:50%;transform:translateX(-50%);width:108px;height:30px;background:#000;border-radius:18px;}
+.sig{display:flex;gap:2px;align-items:flex-end;height:11px;}
+.sig i{width:3px;background:var(--c-text);border-radius:1px;}
+.sig i:nth-child(1){height:4px}.sig i:nth-child(2){height:6px}.sig i:nth-child(3){height:8px}.sig i:nth-child(4){height:11px}
+.bat{width:25px;height:12px;border:1.5px solid var(--c-text);border-radius:3px;position:relative;padding:1.5px;}
+.bat::after{content:"";position:absolute;right:-3px;top:3px;width:2px;height:5px;background:var(--c-text);border-radius:0 1px 1px 0;}
+.bat i{display:block;height:100%;width:75%;background:var(--c-text);border-radius:1px;}
+
+/* ===== 内容区 ===== */
+.screen{background:var(--c-cream);overflow:hidden;position:relative;}
+.wrap{position:relative;z-index:1;padding-bottom:0;}
+
+/* ===== 自定义头 ===== */
+.custom-nav{display:flex;align-items:center;justify-content:space-between;padding:6px 18px 10px;}
+.nav-back{width:36px;height:36px;border-radius:50%;background:var(--c-card);
+  display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 1px var(--c-line);}
+.nav-back img{width:18px;height:18px;}
+.nav-title{font-family:var(--serif);font-size:17px;color:var(--c-brown);letter-spacing:3px;font-weight:600;}
+.nav-ph{width:36px;}
+
+/* ===== 商品 art 大卡 ===== */
+.hero-art{margin:0 16px;height:260px;border-radius:20px;overflow:hidden;
+  position:relative;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 14px 28px rgba(107,74,47,.22);}
+.art-0{background:linear-gradient(140deg,#C0854A,#7a4e28);}
+.hero-motif{position:absolute;right:-15px;bottom:-15px;width:170px;height:170px;opacity:.16;}
+.hero-icon-wrap{width:100px;height:100px;border-radius:30px;
+  background:rgba(255,255,255,.16);display:flex;align-items:center;justify-content:center;
+  box-shadow:inset 0 0 0 1px rgba(200,168,107,.4),0 10px 22px rgba(0,0,0,.22);}
+.hero-icon-wrap img{width:60px;height:60px;}
+.hero-frame{position:absolute;inset:12px;border-radius:14px;border:1px solid rgba(200,168,107,.35);}
+.hero-promo{position:absolute;top:14px;left:14px;padding:4px 12px;background:var(--c-sha);color:#fff;
+  font-size:11px;letter-spacing:1px;border-radius:10px;border:1px solid rgba(200,168,107,.5);}
+
+/* ===== 标题价格卡 ===== */
+.info-card{margin:14px 16px 0;padding:16px 18px 14px;
+  background:var(--c-card);border-radius:20px;
+  box-shadow:0 8px 22px rgba(107,74,47,.10);overflow:hidden;}
+.price-row{display:flex;align-items:baseline;gap:8px;margin-bottom:9px;}
+.p-main{font-family:var(--serif);font-size:32px;color:var(--c-sha);font-weight:600;line-height:1;}
+.p-old{font-size:14px;color:var(--c-sub);text-decoration:line-through;}
+.p-save{padding:2px 7px;background:rgba(178,33,34,.1);color:var(--c-sha);font-size:11px;border-radius:5px;}
+.prod-name{font-family:var(--serif);font-size:20px;color:var(--c-brown);
+  letter-spacing:1.5px;font-weight:600;line-height:1.4;margin-bottom:10px;}
+.tag-row{display:flex;gap:12px;padding-bottom:10px;border-bottom:1px dashed var(--c-line);margin-bottom:10px;}
+.prod-tag{font-size:11px;color:var(--c-gold);letter-spacing:1px;}
+.prod-desc{font-size:13px;color:var(--c-sub);line-height:1.7;letter-spacing:.5px;}
+
+/* ===== 区块 ===== */
+.sec-block{margin:14px 16px 0;background:var(--c-card);border-radius:20px;
+  box-shadow:0 8px 22px rgba(107,74,47,.10);border:1px solid var(--c-line);
+  padding:16px 18px 18px;overflow:hidden;}
+.sec{display:flex;align-items:center;gap:10px;margin-bottom:14px;}
+.sec .bar{width:5px;height:22px;border-radius:3px;background:linear-gradient(var(--c-ochre),var(--c-gold));}
+.sec .t{font-family:var(--serif);font-size:19px;color:var(--c-brown);letter-spacing:3px;font-weight:600;}
+.sec .en{font-family:var(--en);font-style:italic;color:var(--c-sub);font-size:11px;align-self:flex-end;margin-bottom:2px;}
+/* 详情列表 */
+.detail-list{display:flex;flex-direction:column;gap:8px;margin-bottom:12px;}
+.dt-row{display:flex;align-items:flex-start;gap:10px;}
+.dt-key{width:30px;font-size:12px;color:var(--c-ochre);letter-spacing:1px;flex-shrink:0;font-weight:600;}
+.dt-val{flex:1;font-size:13px;color:var(--c-text);line-height:1.6;}
+.dt-note{display:flex;align-items:flex-start;gap:9px;
+  background:rgba(181,118,58,.08);border-radius:10px;padding:10px 12px;border-left:3px solid var(--c-gold);}
+.note-icon{width:18px;height:18px;flex-shrink:0;margin-top:2px;}
+.note-txt{flex:1;font-size:12px;color:var(--c-sub);line-height:1.7;}
+/* 文化故事 */
+.story-body{position:relative;overflow:hidden;}
+.story-motif{position:absolute;right:-10px;top:-10px;width:100px;height:100px;opacity:.1;}
+.story-txt{font-size:14px;color:var(--c-text);line-height:2;letter-spacing:.5px;text-indent:2em;display:block;}
+
+/* ===== 底部购买栏 ===== */
+.bottom-bar{height:70px;background:rgba(251,246,236,.97);border-top:1px solid var(--c-line);
+  display:flex;align-items:center;gap:8px;padding:8px 16px;}
+.bar-ghost{display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 8px;flex-shrink:0;}
+.ghost-icon{width:23px;height:23px;}
+.ghost-txt{font-size:10px;color:var(--c-sub);}
+.bar-cart{flex:1;height:44px;border-radius:20px;
+  background:linear-gradient(135deg,#E6CB8E,#C8A86B);
+  display:flex;align-items:center;justify-content:center;gap:7px;
+  font-family:var(--serif);font-size:14px;color:var(--c-brown-deep);
+  letter-spacing:1.5px;font-weight:600;}
+.bar-cart img{width:19px;height:19px;}
+.bar-buy{flex:1;height:44px;border-radius:20px;
+  background:linear-gradient(135deg,#8a5a30,#6B4A2F);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--serif);font-size:14px;color:var(--c-cream);
+  letter-spacing:2px;font-weight:600;
+  border:1px solid rgba(200,168,107,.35);}
+</style>
+</head>
+<body>
+<p class="cap">江流丝语 · 商品详情<small>shop-detail page · 393px · 暖棕国风</small></p>
+
+<div class="phone">
+  <!-- 状态栏 -->
+  <div class="statusbar">
+    <span>9:41</span>
+    <div class="island"></div>
+    <div class="r">
+      <div class="sig"><i></i><i></i><i></i><i></i></div>
+      <svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 2.5 Q5 0 1 2 Q0 3 1 4 Q4 2 8 4 Q12 2 15 4 Q16 3 15 2 Q11 0 8 2.5Z" fill="#3A2A1C"/><path d="M8 5.5 Q6 4 3 5 Q2 6 3 7 Q5.5 5.5 8 7 Q10.5 5.5 13 7 Q14 6 13 5 Q10 4 8 5.5Z" fill="#3A2A1C"/><path d="M8 8.5 Q6.5 7.5 5 8.5 Q4 9.5 5 10.5 Q6.5 9 8 10 Q9.5 9 11 10.5 Q12 9.5 11 8.5 Q9.5 7.5 8 8.5Z" fill="#3A2A1C"/><circle cx="8" cy="11" r="1" fill="#3A2A1C"/></svg>
+      <div class="bat"><i></i></div>
+    </div>
+  </div>
+
+  <div class="screen">
+    <div class="wrap">
+
+      <!-- 自定义头 -->
+      <div class="custom-nav">
+        <div class="nav-back"><img src="../images/svg/back.svg" alt=""></div>
+        <span class="nav-title">商品详情</span>
+        <div class="nav-ph"></div>
+      </div>
+
+      <!-- 商品 art 大卡 -->
+      <div class="hero-art art-0">
+        <img class="hero-motif" src="../images/svg/tuan.svg" alt="">
+        <div class="hero-icon-wrap"><img src="../images/svg/box.svg" alt=""></div>
+        <div class="hero-frame"></div>
+        <div class="hero-promo">限时首发</div>
+      </div>
+
+      <!-- 标题价格卡 -->
+      <div class="info-card">
+        <div class="price-row">
+          <span class="p-main">¥268</span>
+          <span class="p-old">¥298</span>
+          <span class="p-save">省¥30</span>
+        </div>
+        <div class="prod-name">文化对话盒 · 蝶语款</div>
+        <div class="tag-row">
+          <span class="prod-tag">· 非遗苗绣 ·</span>
+          <span class="prod-tag">· 手工制作 ·</span>
+          <span class="prod-tag">· 支持退换 ·</span>
+        </div>
+        <span class="prod-desc">内含苗绣基础针法教程手册 + 绣线 + 绣针 + 布片 + 剪刀 + 水溶笔</span>
+      </div>
+
+      <!-- 商品详情 -->
+      <div class="sec-block">
+        <div class="sec">
+          <div class="bar"></div>
+          <span class="t">商品详情</span>
+          <span class="en">Product Details</span>
+        </div>
+        <div class="detail-list">
+          <div class="dt-row"><span class="dt-key">品名</span><span class="dt-val">文化对话盒 · 蝶语款</span></div>
+          <div class="dt-row"><span class="dt-key">工艺</span><span class="dt-val">苗绣手工 + 机绣混合工艺</span></div>
+          <div class="dt-row"><span class="dt-key">材质</span><span class="dt-val">纯棉织布 + 真丝绣线</span></div>
+          <div class="dt-row"><span class="dt-key">产地</span><span class="dt-val">贵州 · 黔东南苗寨</span></div>
+          <div class="dt-row"><span class="dt-key">发货</span><span class="dt-val">下单后 3-5 个工作日</span></div>
+        </div>
+        <div class="dt-note">
+          <img class="note-icon" src="../images/svg/fly.svg" alt="">
+          <span class="note-txt">每一件均由苗族绣娘亲手完成，针脚略有差异，正是手作的温度。</span>
+        </div>
+      </div>
+
+      <!-- 文化故事 -->
+      <div class="sec-block" style="margin-bottom:0;">
+        <div class="sec">
+          <div class="bar"></div>
+          <span class="t">文化故事</span>
+          <span class="en">Cultural Story</span>
+        </div>
+        <div class="story-body">
+          <img class="story-motif" src="../images/svg/tuan.svg" alt="">
+          <span class="story-txt">苗绣是国家级非物质文化遗产，是苗族人没有文字却把历史绣在衣上的方式。这件作品源自贵州黔东南苗寨，由当地绣娘以传统针法一针一线完成。纹样背后蕴含苗族创世神话与族群迁徙的历史记忆——你买下的不只是一件商品，更是对非遗传承最真实的支持。</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 底部购买栏 -->
+  <div class="bottom-bar">
+    <div class="bar-ghost">
+      <img class="ghost-icon" src="../images/svg/shop-heart.svg" alt="">
+      <span class="ghost-txt">收藏</span>
+    </div>
+    <div class="bar-ghost">
+      <img class="ghost-icon" src="../images/svg/shop-service.svg" alt="">
+      <span class="ghost-txt">客服</span>
+    </div>
+    <div class="bar-cart">
+      <img src="../images/svg/shop-cart.svg" alt="">
+      <span>加购物车</span>
+    </div>
+    <div class="bar-buy">立即购买</div>
+  </div>
+</div>
+
+</body>
+</html>

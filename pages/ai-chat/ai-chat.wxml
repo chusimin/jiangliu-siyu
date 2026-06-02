@@ -1,91 +1,141 @@
-<!-- 智能助手 · 丝丝 -->
+<!-- 智能助手 · 丝丝 · 暖棕国风 VI -->
 <view class="chat-page">
 
-  <!-- 自定义导航栏 -->
-  <view class="nav-bar">
-    <view class="nav-back" bindtap="onBack">‹</view>
-    <view class="nav-title">丝丝</view>
-    <view class="nav-right">
-      <view class="nav-dots">···</view>
-      <view class="nav-close" bindtap="onBack">×</view>
+  <!-- 自定义导航栏：状态栏占位 + 导航内容 -->
+  <view style="height: {{navTop}}px;" class="nav-safe"></view>
+  <view class="nav-bar fade-up">
+    <view class="nav-back tap" bindtap="onBack">
+      <image src="/images/svg/back.svg" mode="aspectFit"></image>
     </view>
+    <view class="nav-title">丝丝</view>
+    <view class="nav-right-placeholder"></view>
   </view>
 
-  <!-- 主内容区 -->
-  <scroll-view class="chat-body" scroll-y scroll-into-view="{{scrollTo}}" scroll-with-animation>
+  <!-- 主内容 scroll-view -->
+  <scroll-view
+    class="chat-body"
+    scroll-y
+    scroll-into-view="{{scrollTo}}"
+    scroll-with-animation
+    enhanced
+    bounces
+  >
+    <view class="chat-inner">
 
-    <!-- 欢迎卡片 -->
-    <view class="welcome-card" wx:if="{{showWelcome}}">
-      <view class="wc-left">
-        <view class="wc-hello">您好，我是智能助手丝丝</view>
-        <view class="wc-title">请问有什么可以帮您？</view>
-        <view class="wc-tag">试试对我说，\n苗绣的有趣历史？</view>
+      <!-- ① Hero 卡（欢迎态，对话中隐藏）-->
+      <view class="hero-card fade-up-1" wx:if="{{showWelcome}}">
+        <!-- 纹样水印 -->
+        <image class="hero-pat" src="/images/svg/tuan.svg" mode="aspectFit"></image>
+        <image class="hero-sun" src="/images/svg/sun.svg" mode="aspectFit"></image>
+        <!-- 左侧文字 -->
+        <view class="hero-left">
+          <view class="hero-hello">您好，我是智能助手<text class="hero-nm">丝丝</text></view>
+          <view class="hero-title">请问有什么可以帮您？</view>
+          <view class="hero-badge tap" bindtap="onBadgeTap">
+            试试对我说，苗绣的有趣历史？
+          </view>
+        </view>
+        <!-- 右侧 IP 立绘 -->
+        <image class="hero-ip" src="/images/ip/ip-girl-full.png" mode="aspectFit"></image>
       </view>
-      <image class="wc-avatar" src="/images/ip/ip-miao-girl.jpg" mode="aspectFit"></image>
 
-      <!-- 知识卡片 -->
-      <view class="wc-knowledge">
-        <view class="wck-title">能介绍文化相关知识</view>
-        <view class="wck-sub">起源介绍：蝴蝶妈妈的故事</view>
-        <view class="wck-arrow">›</view>
-      </view>
-      <view class="wc-dots">
-        <view class="wc-dot wc-dot-on"></view>
-        <view class="wc-dot"></view>
-        <view class="wc-dot"></view>
-        <view class="wc-dot"></view>
-      </view>
-    </view>
-
-    <!-- 推荐问题（欢迎态） -->
-    <scroll-view class="suggest-bar" scroll-x enable-flex wx:if="{{showWelcome}}">
-      <view class="suggest-item" wx:for="{{suggestions}}" wx:key="*this"
-            bindtap="onSuggestTap" data-text="{{item}}">
-        {{item}}
-      </view>
-    </scroll-view>
-
-    <!-- 消息流 -->
-    <view class="msg-list" wx:if="{{messages.length > 0 && !showWelcome}}">
-      <view class="msg-item msg-{{item.role}}" wx:for="{{messages}}" wx:key="id"
-            id="msg-{{item.id}}">
-        <image wx:if="{{item.role === 'ai'}}" class="msg-avatar" src="/images/ip/ip-miao-girl.jpg" mode="aspectFill"></image>
-        <view class="msg-bubble msg-bubble-{{item.role}}">
-          <view class="msg-text">{{item.text}}</view>
+      <!-- ② Info 卡（欢迎态）-->
+      <view class="info-card tap fade-up-2" wx:if="{{showWelcome}}" bindtap="onInfoCardTap">
+        <view class="info-dots">
+          <i class="dot on"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i>
+        </view>
+        <view class="info-body">
+          <view class="info-t1">能介绍文化相关知识</view>
+          <view class="info-t2">起源介绍：蝴蝶妈妈的故事</view>
+        </view>
+        <view class="info-arrow">
+          <image src="/images/svg/chevron.svg" mode="aspectFit"></image>
         </view>
       </view>
 
-      <view wx:if="{{typing}}" class="msg-item msg-ai">
-        <image class="msg-avatar" src="/images/ip/ip-miao-girl.jpg" mode="aspectFill"></image>
-        <view class="msg-bubble msg-bubble-ai">
-          <view class="typing-dots">
-            <view class="td"></view><view class="td"></view><view class="td"></view>
+      <!-- ③ 推荐问 chips（欢迎态横排）-->
+      <view class="chips-row fade-up-3" wx:if="{{showWelcome}}">
+        <view
+          class="chip tap"
+          wx:for="{{chips}}"
+          wx:key="*this"
+          bindtap="onChipTap"
+          data-text="{{item}}"
+        >{{item}}</view>
+      </view>
+
+      <!-- ④ 消息流 -->
+      <view class="msg-list" wx:if="{{messages.length > 0}}">
+        <view
+          class="msg-item msg-{{item.role}} fade-up"
+          wx:for="{{messages}}"
+          wx:key="id"
+          id="msg-{{item.id}}"
+        >
+          <!-- AI 头像小圆 -->
+          <view wx:if="{{item.role === 'ai'}}" class="msg-avatar-wrap">
+            <image class="msg-avatar" src="/images/ip/ip-girl.png" mode="aspectFill"></image>
+          </view>
+          <view class="msg-bubble msg-bubble-{{item.role}}">
+            <text class="msg-text">{{item.text}}</text>
+          </view>
+        </view>
+
+        <!-- 打字中 -->
+        <view wx:if="{{typing}}" class="msg-item msg-ai" id="typing-anchor">
+          <view class="msg-avatar-wrap">
+            <image class="msg-avatar" src="/images/ip/ip-girl.png" mode="aspectFill"></image>
+          </view>
+          <view class="msg-bubble msg-bubble-ai">
+            <view class="typing-dots">
+              <view class="td"></view><view class="td"></view><view class="td"></view>
+            </view>
           </view>
         </view>
       </view>
-    </view>
 
-    <view id="bottom-anchor" style="height:40rpx;"></view>
-  </scroll-view>
-
-  <!-- 推荐问题（对话态） -->
-  <scroll-view class="suggest-bar suggest-bar-bottom" scroll-x enable-flex wx:if="{{showSuggest && !showWelcome}}">
-    <view class="suggest-item" wx:for="{{suggestions}}" wx:key="*this"
-          bindtap="onSuggestTap" data-text="{{item}}">
-      {{item}}
+      <!-- 底部锚点 -->
+      <view id="bottom-anchor" style="height: 20rpx;"></view>
     </view>
   </scroll-view>
 
-  <!-- 输入栏 -->
+  <!-- 对话中推荐问 chips（浮于输入栏上方）-->
+  <scroll-view
+    class="chips-float"
+    scroll-x
+    enable-flex
+    wx:if="{{showSuggest && !showWelcome}}"
+  >
+    <view
+      class="chip tap"
+      wx:for="{{chips}}"
+      wx:key="*this"
+      bindtap="onChipTap"
+      data-text="{{item}}"
+    >{{item}}</view>
+  </scroll-view>
+
+  <!-- ⑤ 底部固定输入栏 -->
   <view class="input-bar">
-    <view class="input-wrap">
-      <input class="input" placeholder="和丝丝聊聊…"
-             placeholder-class="input-ph"
-             value="{{inputVal}}"
-             bindinput="onInput"
-             confirm-type="send"
-             bindconfirm="onSend" />
+    <view class="input-plus tap" bindtap="onPlusTab">
+      <image src="/images/svg/plus.svg" mode="aspectFit"></image>
     </view>
-    <view class="input-add" bindtap="onSend">⊕</view>
+    <view class="input-wrap">
+      <input
+        class="input-field"
+        placeholder="和丝丝聊聊…"
+        placeholder-class="input-ph"
+        value="{{inputVal}}"
+        bindinput="onInput"
+        confirm-type="send"
+        bindconfirm="onSend"
+        cursor-spacing="16"
+      />
+    </view>
+    <view class="input-send tap {{inputVal ? 'active' : ''}}" bindtap="onSend">
+      <image src="/images/svg/send.svg" mode="aspectFit"></image>
+    </view>
   </view>
+  <view style="height: env(safe-area-inset-bottom);"></view>
+
 </view>

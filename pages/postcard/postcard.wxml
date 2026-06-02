@@ -1,119 +1,208 @@
+<!-- 绣寄情 · 明信片定制（暖棕国风）-->
 <view class="pc-page">
 
-  <!-- 顶部说明 -->
-  <view class="pc-hero">
-    <view class="hero-title">明信片定制</view>
-    <view class="hero-sub">三步做出你的独一无二</view>
+  <!-- 顶部安全占位 + 自定义导航 -->
+  <view style="height: {{navTop}}px;" class="nav-safe"></view>
+  <view class="nav-bar fade-up">
+    <view class="nav-back tap" bindtap="onNavBack">
+      <image src="/images/svg/back.svg" mode="aspectFit"></image>
+    </view>
+    <view class="nav-title">
+      <text class="nav-t">绣寄情</text>
+      <text class="nav-en">Postcard Studio</text>
+    </view>
+    <view class="nav-placeholder"></view>
   </view>
 
-  <!-- 步骤条 -->
-  <view class="step-bar">
-    <view class="step-item {{step >= 1 ? 'step-on' : ''}}">
-      <view class="step-num">1</view>
-      <view class="step-label">选底板</view>
+  <!-- Hero 标语 -->
+  <view class="pc-hero fade-up-1">
+    <image class="hero-pat" src="/images/svg/heart.svg" mode="aspectFit"></image>
+    <view class="hero-text">
+      <view class="hero-title">明信片定制</view>
+      <view class="hero-sub">— 三步做出你的独一无二 —</view>
     </view>
-    <view class="step-line {{step >= 2 ? 'step-line-on' : ''}}"></view>
-    <view class="step-item {{step >= 2 ? 'step-on' : ''}}">
-      <view class="step-num">2</view>
-      <view class="step-label">选纹样</view>
+    <image class="hero-bg" src="/images/svg/tuan.svg" mode="aspectFit"></image>
+  </view>
+
+  <!-- 步骤指示条 -->
+  <view class="step-bar fade-up-2">
+    <view class="step-item {{step >= 1 ? 'step-on' : ''}} {{step === 1 ? 'step-cur' : ''}}">
+      <view class="step-dot"><text class="step-num">1</text></view>
+      <text class="step-label">选底板</text>
     </view>
-    <view class="step-line {{step >= 3 ? 'step-line-on' : ''}}"></view>
-    <view class="step-item {{step >= 3 ? 'step-on' : ''}}">
-      <view class="step-num">3</view>
-      <view class="step-label">写寄语</view>
+    <view class="step-line {{step >= 2 ? 'step-line-on' : ''}}">
+      <view class="step-line-fill"></view>
+    </view>
+    <view class="step-item {{step >= 2 ? 'step-on' : ''}} {{step === 2 ? 'step-cur' : ''}}">
+      <view class="step-dot"><text class="step-num">2</text></view>
+      <text class="step-label">选纹样</text>
+    </view>
+    <view class="step-line {{step >= 3 ? 'step-line-on' : ''}}">
+      <view class="step-line-fill"></view>
+    </view>
+    <view class="step-item {{step >= 3 ? 'step-on' : ''}} {{step === 3 ? 'step-cur' : ''}}">
+      <view class="step-dot"><text class="step-num">3</text></view>
+      <text class="step-label">写寄语</text>
     </view>
   </view>
 
-  <!-- 步骤 1：选底板 -->
-  <view wx:if="{{step === 1}}" class="pc-body">
-    <view class="body-title">选一款你喜欢的明信片底板</view>
-    <view class="base-grid">
-      <view class="base-card {{chosenBase.id === item.id ? 'base-card-on' : ''}}"
-            wx:for="{{bases}}" wx:key="id"
-            bindtap="onPickBase" data-id="{{item.id}}">
-        <view class="base-preview" style="background: {{item.color}};">
-          <view class="base-corner base-corner-tl">❖</view>
-          <view class="base-corner base-corner-br">❖</view>
-          <view class="base-emoji">✉</view>
+  <!-- ======= 实时预览卡（步骤2+3可见）======= -->
+  <view wx:if="{{step >= 2 && chosenBase}}" class="preview-wrap fade-up-2">
+    <view class="preview-card" style="background: {{chosenBase.color}};">
+      <!-- 描金边框 -->
+      <view class="pc-corner pc-corner-tl"></view>
+      <view class="pc-corner pc-corner-tr"></view>
+      <view class="pc-corner pc-corner-bl"></view>
+      <view class="pc-corner pc-corner-br"></view>
+      <!-- 顶部 band -->
+      <view class="pc-band">
+        <view class="band-line"></view>
+        <text class="band-text">江流丝语 · JiangLiuSiYu</text>
+        <view class="band-line"></view>
+      </view>
+      <!-- 纹样 art -->
+      <view wx:if="{{chosenPattern}}" class="pc-art-wrap">
+        <view class="pc-art" style="background: {{patternBgMap[chosenPattern.category]}};">
+          <image src="{{patternSvgMap[chosenPattern.category]}}" mode="aspectFit" class="pc-art-img"></image>
         </view>
-        <view class="base-name">{{item.name}}</view>
+        <text class="pc-art-name">{{chosenPattern.name}}</text>
+      </view>
+      <view wx:else class="pc-art-empty">
+        <image src="/images/svg/heart.svg" mode="aspectFit" class="pc-art-empty-img"></image>
+        <text class="pc-art-empty-t">待选纹样</text>
+      </view>
+      <!-- 寄语区 -->
+      <view class="pc-msg-area">
+        <text class="pc-msg {{message ? 'pc-msg-filled' : 'pc-msg-ph'}}">{{message || '你的寄语将出现在这里…'}}</text>
+      </view>
+      <!-- 签名 + 日期 -->
+      <view class="pc-sig">
+        <text class="pc-from">来自 · 苗绣访客</text>
+        <text class="pc-date">{{today}}</text>
+      </view>
+      <!-- 底部 band -->
+      <view class="pc-band">
+        <view class="band-line"></view>
+        <text class="band-text">苗绣数字人文交互平台</text>
+        <view class="band-line"></view>
       </view>
     </view>
   </view>
 
-  <!-- 步骤 2：选纹样 -->
-  <view wx:if="{{step === 2}}" class="pc-body">
-    <view class="body-title">挑一枚喜欢的苗绣纹样</view>
+  <!-- ======= 步骤 1：选底板 ======= -->
+  <view wx:if="{{step === 1}}" class="pc-body fade-up-3">
+    <view class="body-sec">
+      <view class="sec-bar"></view>
+      <text class="sec-t">选一款底板</text>
+      <text class="sec-en">Base</text>
+    </view>
+    <view class="base-grid">
+      <view
+        class="base-card tap {{chosenBase && chosenBase.id === item.id ? 'base-card-on' : ''}}"
+        wx:for="{{bases}}" wx:key="id"
+        bindtap="onPickBase" data-id="{{item.id}}"
+      >
+        <view class="base-preview" style="background: {{item.color}};">
+          <!-- 角饰 -->
+          <view class="bc-tl"></view>
+          <view class="bc-br"></view>
+          <!-- 纹样水印 -->
+          <image class="base-watermark" src="/images/svg/tuan.svg" mode="aspectFit"></image>
+          <!-- 选中勾 -->
+          <view wx:if="{{chosenBase && chosenBase.id === item.id}}" class="base-check">✦</view>
+        </view>
+        <view class="base-name">{{item.name}}</view>
+        <view wx:if="{{chosenBase && chosenBase.id === item.id}}" class="base-sel-badge">已选</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- ======= 步骤 2：选纹样 ======= -->
+  <view wx:if="{{step === 2}}" class="pc-body fade-up-3">
+    <view class="body-sec">
+      <view class="sec-bar"></view>
+      <text class="sec-t">挑一枚纹样</text>
+      <text class="sec-en">Motif</text>
+    </view>
     <view class="pat-grid">
-      <view class="pat-card {{chosenPattern.id === item.id ? 'pat-card-on' : ''}}"
-            wx:for="{{patterns}}" wx:key="id"
-            bindtap="onPickPattern" data-id="{{item.id}}">
-        <view class="pat-preview pat-preview-{{item.category}}">
-          <text class="pat-emoji">{{catEmoji[item.category]}}</text>
+      <view
+        class="pat-card tap {{chosenPattern && chosenPattern.id === item.id ? 'pat-card-on' : ''}}"
+        wx:for="{{patterns}}" wx:key="id"
+        bindtap="onPickPattern" data-id="{{item.id}}"
+      >
+        <view class="pat-preview" style="background: {{patternBgMap[item.category]}};">
+          <image src="{{patternSvgMap[item.category]}}" mode="aspectFit" class="pat-img"></image>
+          <view wx:if="{{chosenPattern && chosenPattern.id === item.id}}" class="pat-check">✦</view>
         </view>
         <view class="pat-name">{{item.name}}</view>
       </view>
     </view>
   </view>
 
-  <!-- 步骤 3：写寄语 -->
-  <view wx:if="{{step === 3}}" class="pc-body">
-    <view class="body-title">写下想对 Ta 说的话</view>
-
-    <!-- 预览卡 -->
-    <view class="preview-card" style="background: {{chosenBase.color}};">
-      <view class="preview-corner preview-corner-tl">❖</view>
-      <view class="preview-corner preview-corner-tr">❖</view>
-      <view class="preview-corner preview-corner-bl">❖</view>
-      <view class="preview-corner preview-corner-br">❖</view>
-
-      <view class="preview-band">
-        <text class="preview-band-arrow">&gt;&gt;&gt;</text>
-        <text class="preview-band-text">江流丝语 · JiangLiuSiYu</text>
-        <text class="preview-band-arrow">&lt;&lt;&lt;</text>
-      </view>
-
-      <view class="preview-pattern preview-pattern-{{chosenPattern.category}}">
-        <text class="preview-pattern-emoji">{{catEmoji[chosenPattern.category]}}</text>
-      </view>
-      <view class="preview-text-area">
-        <text class="preview-msg">{{message || '（你的寄语会出现在这里）'}}</text>
-      </view>
-      <view class="preview-sig">
-        <view class="preview-from">来自 · {{userName}}</view>
-        <view class="preview-date">{{today}}</view>
-      </view>
-      <view class="preview-brand">江流丝语 · {{chosenPattern.name}}</view>
-
-      <view class="preview-band">
-        <text class="preview-band-arrow">&gt;&gt;&gt;</text>
-        <text class="preview-band-text">苗绣数字人文交互平台</text>
-        <text class="preview-band-arrow">&lt;&lt;&lt;</text>
-      </view>
+  <!-- ======= 步骤 3：写寄语 ======= -->
+  <view wx:if="{{step === 3}}" class="pc-body fade-up-3">
+    <view class="body-sec">
+      <view class="sec-bar"></view>
+      <text class="sec-t">写下寄语</text>
+      <text class="sec-en">Message</text>
     </view>
-
+    <view class="msg-hint">
+      <image src="/images/svg/fly.svg" mode="aspectFit" class="hint-ic"></image>
+      <text class="hint-t">写下你想对 Ta 说的话，不超过 60 字</text>
+    </view>
     <view class="msg-input-wrap">
-      <textarea class="msg-input"
-                placeholder="在此写下你的寄语，不超过 60 字…"
-                placeholder-class="msg-input-ph"
-                value="{{message}}"
-                maxlength="60"
-                bindinput="onMsgInput"
-                auto-height />
-      <view class="msg-counter">{{message.length}} / 60</view>
+      <textarea
+        class="msg-input"
+        placeholder="例如：愿你所去之处，皆有苗绣温柔相伴…"
+        placeholder-class="msg-ph"
+        value="{{message}}"
+        maxlength="60"
+        bindinput="onMsgInput"
+        auto-height
+      ></textarea>
+      <view class="msg-counter">
+        <text class="cnt-cur {{message.length > 50 ? 'cnt-warn' : ''}}">{{message.length}}</text>
+        <text class="cnt-sep"> / </text>
+        <text class="cnt-max">60</text>
+      </view>
+    </view>
+    <!-- 快捷短语 -->
+    <view class="quick-wrap">
+      <text class="quick-label">快捷短语：</text>
+      <scroll-view scroll-x class="quick-scroll">
+        <view class="quick-list">
+          <view class="quick-tag tap" bindtap="onQuickMsg" data-msg="愿山河无恙，岁月温柔">山河无恙</view>
+          <view class="quick-tag tap" bindtap="onQuickMsg" data-msg="一针一线，皆是思念">一针一线</view>
+          <view class="quick-tag tap" bindtap="onQuickMsg" data-msg="苗绣千年，心意万里">心意万里</view>
+          <view class="quick-tag tap" bindtap="onQuickMsg" data-msg="愿你如苗绣，绚烂而温柔">绚烂温柔</view>
+        </view>
+      </scroll-view>
     </view>
   </view>
 
-  <view class="foot-gap" style="height: 200rpx;"></view>
+  <!-- 底部占位（防 fixed 遮挡）-->
+  <view class="foot-gap"></view>
 
-  <!-- 底部按钮 -->
+  <!-- 底部操作按钮 -->
   <view class="pc-bottom">
-    <view class="btn-ghost-bar" bindtap="onBack" wx:if="{{step > 1}}">上一步</view>
-    <view class="btn-primary-bar {{canNext ? '' : 'btn-disabled'}}" bindtap="onNext" wx:if="{{step < 3}}">
-      下一步
+    <view class="btn-back tap" bindtap="onPrev" wx:if="{{step > 1}}">
+      <image src="/images/svg/back.svg" mode="aspectFit" class="btn-back-ic"></image>
+      <text>上一步</text>
     </view>
-    <view class="btn-primary-bar" bindtap="onGenerate" wx:if="{{step === 3}}">
-      ✦ 生成我的明信片 ✦
+    <view
+      wx:if="{{step < 3}}"
+      class="btn-next tap {{canNext ? '' : 'btn-disabled'}}"
+      bindtap="onNext"
+    >
+      <text>下一步</text>
+    </view>
+    <view
+      wx:if="{{step === 3}}"
+      class="btn-gen tap"
+      bindtap="onGenerate"
+    >
+      <text>✦ 生成我的明信片 ✦</text>
     </view>
   </view>
+
 </view>
