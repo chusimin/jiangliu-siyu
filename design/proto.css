@@ -2,7 +2,7 @@
 *{box-sizing:border-box;-webkit-font-smoothing:antialiased;}
 html,body{margin:0;height:100%;}
 body{
-  background:#241c15 radial-gradient(circle at 30% 18%,#3a2c20,#15100b);
+  background:#141a2b radial-gradient(circle at 30% 18%,#222d49,#0b0f19);
   min-height:100vh;display:flex;align-items:center;justify-content:center;
   font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;padding:24px;
 }
