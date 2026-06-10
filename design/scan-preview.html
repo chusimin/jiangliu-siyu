@@ -7,10 +7,10 @@
 <link rel="stylesheet" href="proto.css">
 <style>
 :root{
-  --c-brown:#6B4A2F; --c-brown-deep:#3C2715; --c-ochre:#B5763A;
-  --c-gold:#C8A86B; --c-gold-deep:#A07E3C; --c-cream:#F3EBDD;
-  --c-card:#FBF6EC; --c-sha:#B22122; --c-jade:#33674C;
-  --c-text:#3A2A1C; --c-sub:#8A7355; --c-line:rgba(107,74,47,.12);
+  --c-blue:#1F3D72; --c-blue-deep:#122444; --c-azure:#3E6BA8;
+  --c-silver:#9FB2D4; --c-silver-deep:#7C90B8; --c-cream:#F7FAFE;
+  --c-card:#F4F7FC; --c-sha:#B22122; --c-jade:#33674C;
+  --c-text:#3A2A1C; --c-sub:#6E7891; --c-line:rgba(31,61,114,.12);
   --serif:"Songti SC","STSong","SimSun",serif;
   --sans:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
 }
@@ -31,7 +31,7 @@
   height:36px;
   border-radius:50%;
   background:rgba(251,246,236,.14);
-  border:1px solid rgba(200,168,107,.3);
+  border:1px solid rgba(159,178,212,.3);
   display:flex;
   align-items:center;
   justify-content:center;
@@ -62,9 +62,9 @@
   position:absolute;
   inset:0;
   background:
-    radial-gradient(ellipse at 50% 40%, rgba(107,74,47,.25) 0%, #1a0e06 65%),
+    radial-gradient(ellipse at 50% 40%, rgba(31,61,114,.25) 0%, #1a0e06 65%),
     repeating-linear-gradient(-45deg, rgba(181,118,58,.04) 0 4px, transparent 4px 12px),
-    repeating-linear-gradient(45deg, rgba(107,74,47,.06) 0 3px, transparent 3px 10px);
+    repeating-linear-gradient(45deg, rgba(31,61,114,.06) 0 3px, transparent 3px 10px);
 }
 
 /* 纹样水印 */
@@ -101,7 +101,7 @@
   position:absolute;
   inset:20px;
   border-radius:6px;
-  border:1px solid rgba(200,168,107,.5);
+  border:1px solid rgba(159,178,212,.5);
 }
 
 /* 扫描框下标签 */
@@ -112,22 +112,22 @@
   display:flex;
   align-items:center;
   gap:4px;
-  background:rgba(60,39,21,.72);
-  border:1px solid rgba(200,168,107,.35);
+  background:rgba(18,36,68,.72);
+  border:1px solid rgba(159,178,212,.35);
   border-radius:22px;
   padding:8px 18px;
   backdrop-filter:blur(8px);
 }
 .scan-label span{font-size:13px;color:var(--c-cream);letter-spacing:1.5px;font-family:var(--serif);}
-.scan-label .arrow{color:var(--c-gold);font-weight:700;font-size:14px;}
+.scan-label .arrow{color:var(--c-silver);font-weight:700;font-size:14px;}
 
 /* 结果卡 */
 .result-card{
   margin:12px 14px 0;
   border-radius:18px 18px 16px 16px;
   background:rgba(251,246,236,.93);
-  box-shadow:0 -2px 16px rgba(60,39,21,.28),0 6px 20px rgba(107,74,47,.16);
-  border:1px solid rgba(200,168,107,.4);
+  box-shadow:0 -2px 16px rgba(18,36,68,.28),0 6px 20px rgba(31,61,114,.16);
+  border:1px solid rgba(159,178,212,.4);
   overflow:hidden;
   flex-shrink:0;
 }
@@ -148,7 +148,7 @@
 .rc-bubble{flex:1;padding:10px 0 4px 4px;}
 .rc-name{
   font-family:var(--serif);
-  font-size:17px;color:#6B4A2F;
+  font-size:17px;color:#1F3D72;
   font-weight:700;letter-spacing:1.5px;
   display:block;margin-bottom:6px;
 }
@@ -161,14 +161,14 @@
   display:inline-flex;
   align-items:center;
   margin-top:10px;
-  background:linear-gradient(135deg,#8a5a30,#6B4A2F);
+  background:linear-gradient(135deg,#2E558F,#1F3D72);
   border-radius:16px;
   padding:8px 16px;
-  box-shadow:0 4px 10px rgba(107,74,47,.3);
+  box-shadow:0 4px 10px rgba(31,61,114,.3);
   cursor:pointer;
 }
 .rc-cta span{font-family:var(--serif);font-size:13px;color:var(--c-cream);letter-spacing:1.5px;font-weight:600;}
-.rc-cta .arr{color:var(--c-gold);font-size:14px;margin-left:3px;font-weight:700;}
+.rc-cta .arr{color:var(--c-silver);font-size:14px;margin-left:3px;font-weight:700;}
 
 /* 底部按钮 */
 .bottom-btns{
@@ -190,7 +190,7 @@
   padding:9px;
   background:rgba(251,246,236,.12);
   border-radius:50%;
-  border:1px solid rgba(200,168,107,.3);
+  border:1px solid rgba(159,178,212,.3);
   display:flex;align-items:center;justify-content:center;
 }
 .bb-icon img{width:22px;height:22px;filter:brightness(3);}
@@ -204,9 +204,9 @@
 .bb-center-btn{
   width:60px;height:60px;
   border-radius:50%;
-  background:linear-gradient(135deg,#C8A86B,#8a5a30);
+  background:linear-gradient(135deg,#9FB2D4,#2E558F);
   display:flex;align-items:center;justify-content:center;
-  box-shadow:0 6px 16px rgba(200,168,107,.4);
+  box-shadow:0 6px 16px rgba(159,178,212,.4);
   cursor:pointer;
 }
 .bb-center-btn img{width:28px;height:28px;filter:brightness(4);}

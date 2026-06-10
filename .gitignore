@@ -1,4 +1,36 @@
+# ===== 系统文件 =====
 .DS_Store
-*.psd
+Thumbs.db
+
+# ===== 依赖 / 构建产物 =====
 node_modules/
+miniprogram_npm/
+dist/
+build/
+unpackage/
+
+# ===== 微信开发者工具 =====
+# 私有配置（含本机/上传相关设置，按官方约定不入库）
+project.private.config.json
+
+# ===== 环境变量 / 密钥 =====
+.env
+.env.*
+*.local
+
+# ===== 日志 =====
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ===== 大体积设计源文件 =====
+# PSD 设计稿（VI页/ 下约 173MB，仅本地保留，不入库）
+*.psd
+
+# ===== 衍生子项目 =====
+# 视频 showreel 子项目（Remotion，独立工作流，不属于小程序本体）
+vibe-projects/
+
+# ===== 工具缓存 =====
 .gstack/

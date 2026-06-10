@@ -62,7 +62,7 @@
   height: 76rpx;
   border-radius: 50%;
   background: var(--c-card);
-  box-shadow: inset 0 0 0 1rpx var(--c-line), 0 6rpx 18rpx rgba(107,74,47,.1);
+  box-shadow: inset 0 0 0 1rpx var(--c-line), 0 6rpx 18rpx rgba(31,61,114,.1);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -85,13 +85,13 @@
   letter-spacing: 2rpx;
   border-radius: 32rpx;
   border: 1rpx solid var(--c-line);
-  box-shadow: 0 4rpx 12rpx rgba(107,74,47,.06);
+  box-shadow: 0 4rpx 12rpx rgba(31,61,114,.06);
 }
 .cat-tab-on {
   background: var(--c-brown);
   color: var(--c-cream);
   border-color: var(--c-gold);
-  box-shadow: 0 6rpx 20rpx rgba(107,74,47,.22);
+  box-shadow: 0 6rpx 20rpx rgba(31,61,114,.22);
   position: relative;
 }
 /* 描金下划线效果（选中项底部细线） */
@@ -147,13 +147,13 @@
   background: linear-gradient(140deg, #8a4a2f 0%, #6B2A18 100%);
 }
 .pat-art-dragon {
-  background: linear-gradient(140deg, #7a5232 0%, #4a2e18 100%);
+  background: linear-gradient(140deg, #264A82 0%, #4a2e18 100%);
 }
 .pat-art-flower {
-  background: linear-gradient(140deg, #9a6b3e 0%, #6a4420 100%);
+  background: linear-gradient(140deg, #3A5E96 0%, #6a4420 100%);
 }
 .pat-art-geometric {
-  background: linear-gradient(140deg, #6B4A2F 0%, #3C2715 100%);
+  background: linear-gradient(140deg, #1F3D72 0%, #122444 100%);
 }
 .pat-art-totem {
   background: linear-gradient(140deg, #b5763a 0%, #7a4a1e 100%);
@@ -208,8 +208,8 @@
   display: inline-flex;
   align-items: center;
   gap: 6rpx;
-  background: linear-gradient(135deg, rgba(200,168,107,.15), rgba(200,168,107,.08));
-  border: 1rpx solid rgba(200,168,107,.5);
+  background: linear-gradient(135deg, rgba(159,178,212,.15), rgba(159,178,212,.08));
+  border: 1rpx solid rgba(159,178,212,.5);
   border-radius: 24rpx;
   padding: 8rpx 20rpx;
 }

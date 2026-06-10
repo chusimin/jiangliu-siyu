@@ -67,7 +67,7 @@
   position: relative;
   overflow: hidden;
   min-height: 320rpx;
-  background: linear-gradient(130deg, #5a3c25 0%, #7a5232 45%, #C0854A 100%);
+  background: linear-gradient(130deg, #26426E 0%, #264A82 45%, #3E6BA8 100%);
   box-shadow: var(--sh-float);
 }
 
@@ -289,7 +289,7 @@
 
 /* 用户气泡 — 暖棕，靠右尖角 */
 .msg-bubble-user {
-  background: linear-gradient(135deg, #8a5a30, #6B4A2F);
+  background: linear-gradient(135deg, #2E558F, #1F3D72);
   color: var(--c-cream);
   border-radius: 28rpx 6rpx 28rpx 28rpx;
   box-shadow: 0 6rpx 20rpx rgba(107, 74, 47, 0.30);

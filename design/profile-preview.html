@@ -7,10 +7,10 @@
 <link rel="stylesheet" href="proto.css">
 <style>
 :root{
-  --c-brown:#6B4A2F; --c-brown-deep:#3C2715; --c-ochre:#B5763A;
-  --c-gold:#C8A86B; --c-gold-deep:#A07E3C; --c-cream:#F3EBDD;
-  --c-card:#FBF6EC; --c-sha:#B22122; --c-jade:#33674C;
-  --c-text:#3A2A1C; --c-sub:#8A7355; --c-line:rgba(107,74,47,.12);
+  --c-blue:#1F3D72; --c-blue-deep:#122444; --c-azure:#3E6BA8;
+  --c-silver:#9FB2D4; --c-silver-deep:#7C90B8; --c-cream:#F7FAFE;
+  --c-card:#F4F7FC; --c-sha:#B22122; --c-jade:#33674C;
+  --c-text:#3A2A1C; --c-sub:#6E7891; --c-line:rgba(31,61,114,.12);
   --serif:"Songti SC","STSong","SimSun",serif;
   --sans:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
 }
@@ -18,24 +18,24 @@
 /* ===== 顶部 banner ===== */
 .pf-banner{
   position:relative;overflow:hidden;
-  background:linear-gradient(160deg,#3C2715 0%,#5A3C25 55%,#7A5232 100%);
+  background:linear-gradient(160deg,#122444 0%,#5A3C25 55%,#3F4D70 100%);
   padding-bottom:30px;
 }
 .pf-banner::before{
   content:"";position:absolute;inset:0;pointer-events:none;opacity:.18;
   background-image:
-    repeating-linear-gradient(0deg,transparent 0,transparent 10px,rgba(200,168,107,.6) 10px,rgba(200,168,107,.6) 11px),
-    repeating-linear-gradient(90deg,transparent 0,transparent 10px,rgba(200,168,107,.6) 10px,rgba(200,168,107,.6) 11px);
+    repeating-linear-gradient(0deg,transparent 0,transparent 10px,rgba(159,178,212,.6) 10px,rgba(159,178,212,.6) 11px),
+    repeating-linear-gradient(90deg,transparent 0,transparent 10px,rgba(159,178,212,.6) 10px,rgba(159,178,212,.6) 11px);
   background-size:22px 22px;
 }
 .pf-banner::after{
   content:"";position:absolute;bottom:0;left:0;right:0;height:2px;
-  background:linear-gradient(90deg,transparent 0%,var(--c-gold) 20%,var(--c-ochre) 50%,var(--c-gold) 80%,transparent 100%);
+  background:linear-gradient(90deg,transparent 0%,var(--c-silver) 20%,var(--c-azure) 50%,var(--c-silver) 80%,transparent 100%);
   opacity:.8;
 }
 .pf-banner-motif{
   position:absolute;right:-15px;top:50%;transform:translateY(-50%);
-  width:110px;height:110px;opacity:.1;color:var(--c-gold);
+  width:110px;height:110px;opacity:.1;color:var(--c-silver);
 }
 .pf-banner-motif2{
   position:absolute;left:20px;bottom:10px;width:32px;height:32px;opacity:.22;color:rgba(243,235,221,.8);
@@ -47,28 +47,28 @@
 }
 .pf-banner-en{
   font-family:"Times New Roman",serif;font-style:italic;font-size:11px;
-  color:var(--c-gold);letter-spacing:2.5px;margin-top:4px;opacity:.9;
+  color:var(--c-silver);letter-spacing:2.5px;margin-top:4px;opacity:.9;
 }
 
 /* ===== 用户卡 ===== */
 .pf-user-card{
   margin:-20px 16px 0;position:relative;z-index:10;border-radius:18px;
-  background:var(--c-card);box-shadow:0 8px 22px rgba(107,74,47,.14);
+  background:var(--c-card);box-shadow:0 8px 22px rgba(31,61,114,.14);
   border:1px solid var(--c-line);padding:16px 18px;
   display:flex;align-items:center;gap:14px;
 }
 .pf-avatar{
   width:60px;height:60px;border-radius:50%;
-  background:linear-gradient(135deg,#3C2715,#5A3C25);
-  border:1.5px solid var(--c-gold);
-  box-shadow:0 4px 12px rgba(60,39,21,.3);
+  background:linear-gradient(135deg,#122444,#5A3C25);
+  border:1.5px solid var(--c-silver);
+  box-shadow:0 4px 12px rgba(18,36,68,.3);
   display:flex;align-items:center;justify-content:center;
   flex-shrink:0;overflow:hidden;
 }
 .pf-avatar svg{width:40px;height:40px;}
 .pf-user-info{flex:1;min-width:0;}
 .pf-name{
-  font-family:var(--serif);font-size:20px;color:var(--c-brown);
+  font-family:var(--serif);font-size:20px;color:var(--c-blue);
   font-weight:600;letter-spacing:2px;line-height:1.3;
 }
 .pf-id{
@@ -76,13 +76,13 @@
   letter-spacing:1px;margin-top:4px;
 }
 .pf-view-info{display:flex;align-items:center;gap:3px;flex-shrink:0;}
-.pf-view-info span{font-size:11px;color:var(--c-ochre);letter-spacing:.5px;white-space:nowrap;}
+.pf-view-info span{font-size:11px;color:var(--c-azure);letter-spacing:.5px;white-space:nowrap;}
 .pf-view-info svg{width:14px;height:14px;opacity:.7;}
 
 /* ===== 菜单大卡 ===== */
 .pf-menu-card{
   margin:14px 16px 0;border-radius:18px;
-  background:var(--c-card);box-shadow:0 8px 22px rgba(107,74,47,.10);
+  background:var(--c-card);box-shadow:0 8px 22px rgba(31,61,114,.10);
   border:1px solid var(--c-line);overflow:hidden;padding:4px 0;
 }
 .pf-menu-item{
@@ -90,18 +90,18 @@
   padding:15px 20px;
   transition:background .15s;
 }
-.pf-menu-item:active{background:rgba(107,74,47,.06);}
+.pf-menu-item:active{background:rgba(31,61,114,.06);}
 .pf-menu-divider{height:1px;background:var(--c-line);margin:0 20px;}
 .pf-menu-icon-wrap{
   width:40px;height:40px;border-radius:12px;
-  background:linear-gradient(150deg,#FAF2E2,#EFE2CA);
-  box-shadow:inset 0 0 0 .5px rgba(200,168,107,.4),0 3px 8px rgba(107,74,47,.1);
+  background:linear-gradient(150deg,#EEF3FB,#DCE5F2);
+  box-shadow:inset 0 0 0 .5px rgba(159,178,212,.4),0 3px 8px rgba(31,61,114,.1);
   display:flex;align-items:center;justify-content:center;flex-shrink:0;
 }
 .pf-menu-icon-wrap.sub{
   width:32px;height:32px;border-radius:10px;
   background:linear-gradient(150deg,#F7F2E8,#EDE5D0);
-  box-shadow:inset 0 0 0 .5px rgba(200,168,107,.25);
+  box-shadow:inset 0 0 0 .5px rgba(159,178,212,.25);
 }
 .pf-menu-icon-wrap svg{width:22px;height:22px;}
 .pf-menu-icon-wrap.sub svg{width:18px;height:18px;}
@@ -114,46 +114,46 @@
 .pf-sub-item{
   display:flex;align-items:center;gap:10px;
   padding:11px 20px;
-  background:rgba(107,74,47,.025);
+  background:rgba(31,61,114,.025);
   transition:background .15s;
 }
-.pf-sub-item:active{background:rgba(107,74,47,.07);}
+.pf-sub-item:active{background:rgba(31,61,114,.07);}
 .pf-sub-indent{width:16px;flex-shrink:0;}
 
 /* ===== promo 双卡 ===== */
 .pf-promo-row{margin:14px 16px 0;display:flex;gap:10px;}
 .pf-promo-card{
   flex:1;height:100px;border-radius:14px;overflow:hidden;position:relative;
-  background:linear-gradient(135deg,#3C2715,#7A5232);
-  box-shadow:0 8px 18px rgba(107,74,47,.2);
+  background:linear-gradient(135deg,#122444,#3F4D70);
+  box-shadow:0 8px 18px rgba(31,61,114,.2);
 }
 .pf-promo-card:active{filter:brightness(1.08);}
 .pf-promo-motif{
   position:absolute;right:-10px;top:-10px;width:70px;height:70px;opacity:.12;
-  color:var(--c-gold);
+  color:var(--c-silver);
 }
 .pf-promo-overlay{
   position:absolute;inset:0;
-  background:linear-gradient(120deg,rgba(60,39,21,.85) 0%,rgba(60,39,21,.4) 60%,transparent 100%);
+  background:linear-gradient(120deg,rgba(18,36,68,.85) 0%,rgba(18,36,68,.4) 60%,transparent 100%);
 }
 .pf-promo-body{position:absolute;left:12px;bottom:14px;right:50px;z-index:2;}
 .pf-promo-title{
   font-family:var(--serif);font-size:13px;color:var(--c-cream);
   font-weight:600;letter-spacing:1px;line-height:1.4;
 }
-.pf-promo-cta{font-size:10px;color:var(--c-gold);margin-top:5px;letter-spacing:.5px;}
+.pf-promo-cta{font-size:10px;color:var(--c-silver);margin-top:5px;letter-spacing:.5px;}
 .pf-promo-sub{font-size:9px;color:rgba(243,235,221,.75);margin-top:4px;letter-spacing:.5px;line-height:1.5;}
 
 /* ===== TabBar ===== */
 .tabbar{height:74px;background:rgba(251,246,236,.97);backdrop-filter:blur(10px);
   border-top:1px solid var(--c-line);display:flex;padding-bottom:6px;position:relative;}
 .tabbar::before{content:"";position:absolute;top:0;left:16px;right:16px;height:2px;
-  background:repeating-linear-gradient(90deg,var(--c-gold) 0 10px,transparent 10px 16px);opacity:.5;}
+  background:repeating-linear-gradient(90deg,var(--c-silver) 0 10px,transparent 10px 16px);opacity:.5;}
 .tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;}
 .tab svg{width:26px;height:26px;color:var(--c-sub);}
 .tab span{font-size:11px;letter-spacing:1px;color:var(--c-sub);}
-.tab.on svg{color:var(--c-ochre);}
-.tab.on span{color:var(--c-brown);font-weight:600;}
+.tab.on svg{color:var(--c-azure);}
+.tab.on span{color:var(--c-blue);font-weight:600;}
 </style>
 </head>
 <body>
@@ -175,23 +175,23 @@
     </g>
   </symbol>
   <!-- chevron -->
-  <symbol id="chevron" viewBox="0 0 100 100"><path d="M40 28 L64 50 L40 72" fill="none" stroke="#8A7355" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="chevron" viewBox="0 0 100 100"><path d="M40 28 L64 50 L40 72" fill="none" stroke="#6E7891" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <!-- m-wallet -->
-  <symbol id="m-wallet" viewBox="0 0 100 100"><g fill="none" stroke="#B5763A" stroke-width="4" stroke-linejoin="round"><path d="M18 34 h64 v14 a6 6 0 0 0 0 12 v6 h-64 v-6 a6 6 0 0 0 0 -12 z"/><path d="M46 34 v32" stroke-dasharray="3 5"/></g></symbol>
+  <symbol id="m-wallet" viewBox="0 0 100 100"><g fill="none" stroke="#3E6BA8" stroke-width="4" stroke-linejoin="round"><path d="M18 34 h64 v14 a6 6 0 0 0 0 12 v6 h-64 v-6 a6 6 0 0 0 0 -12 z"/><path d="M46 34 v32" stroke-dasharray="3 5"/></g></symbol>
   <!-- m-booking -->
-  <symbol id="m-booking" viewBox="0 0 100 100"><g fill="none" stroke="#B5763A" stroke-width="4" stroke-linejoin="round"><rect x="20" y="26" width="60" height="56" rx="8"/><path d="M20 42 H80 M34 20 V32 M66 20 V32"/><path d="M40 60 l8 8 14 -16"/></g></symbol>
+  <symbol id="m-booking" viewBox="0 0 100 100"><g fill="none" stroke="#3E6BA8" stroke-width="4" stroke-linejoin="round"><rect x="20" y="26" width="60" height="56" rx="8"/><path d="M20 42 H80 M34 20 V32 M66 20 V32"/><path d="M40 60 l8 8 14 -16"/></g></symbol>
   <!-- m-medal -->
-  <symbol id="m-medal" viewBox="0 0 100 100"><g fill="none" stroke="#B5763A" stroke-width="4" stroke-linejoin="round"><circle cx="50" cy="40" r="20"/><path d="M40 56 L34 84 L50 74 L66 84 L60 56"/></g><path d="M50 32 l3 6 7 1 -5 5 1 7 -6 -3 -6 3 1 -7 -5 -5 7 -1 z" fill="#B5763A"/></symbol>
+  <symbol id="m-medal" viewBox="0 0 100 100"><g fill="none" stroke="#3E6BA8" stroke-width="4" stroke-linejoin="round"><circle cx="50" cy="40" r="20"/><path d="M40 56 L34 84 L50 74 L66 84 L60 56"/></g><path d="M50 32 l3 6 7 1 -5 5 1 7 -6 -3 -6 3 1 -7 -5 -5 7 -1 z" fill="#3E6BA8"/></symbol>
   <!-- m-about -->
-  <symbol id="m-about" viewBox="0 0 100 100"><g fill="none" stroke="#B5763A" stroke-width="4" stroke-linejoin="round"><rect x="24" y="20" width="52" height="60" rx="6"/><path d="M36 36 H64 M36 50 H64 M36 64 H54"/></g></symbol>
+  <symbol id="m-about" viewBox="0 0 100 100"><g fill="none" stroke="#3E6BA8" stroke-width="4" stroke-linejoin="round"><rect x="24" y="20" width="52" height="60" rx="6"/><path d="M36 36 H64 M36 50 H64 M36 64 H54"/></g></symbol>
   <!-- m-feedback -->
-  <symbol id="m-feedback" viewBox="0 0 100 100"><g fill="none" stroke="#B5763A" stroke-width="4" stroke-linejoin="round"><path d="M20 30 h60 v36 h-42 l-14 12 z"/><path d="M34 44 H66 M34 54 H56"/></g></symbol>
+  <symbol id="m-feedback" viewBox="0 0 100 100"><g fill="none" stroke="#3E6BA8" stroke-width="4" stroke-linejoin="round"><path d="M20 30 h60 v36 h-42 l-14 12 z"/><path d="M34 44 H66 M34 54 H56"/></g></symbol>
   <!-- m-service -->
-  <symbol id="m-service" viewBox="0 0 100 100"><g fill="none" stroke="#B5763A" stroke-width="4" stroke-linejoin="round"><path d="M26 52 v-4 a24 24 0 0 1 48 0 v4"/><rect x="18" y="52" width="14" height="22" rx="6"/><rect x="68" y="52" width="14" height="22" rx="6"/><path d="M76 74 a14 9 0 0 1 -18 7"/></g></symbol>
+  <symbol id="m-service" viewBox="0 0 100 100"><g fill="none" stroke="#3E6BA8" stroke-width="4" stroke-linejoin="round"><path d="M26 52 v-4 a24 24 0 0 1 48 0 v4"/><rect x="18" y="52" width="14" height="22" rx="6"/><rect x="68" y="52" width="14" height="22" rx="6"/><path d="M76 74 a14 9 0 0 1 -18 7"/></g></symbol>
   <!-- m-setting -->
-  <symbol id="m-setting" viewBox="0 0 100 100"><g fill="none" stroke="#B5763A" stroke-width="4"><circle cx="50" cy="50" r="11"/><circle cx="50" cy="50" r="23" stroke-dasharray="6 8"/></g></symbol>
+  <symbol id="m-setting" viewBox="0 0 100 100"><g fill="none" stroke="#3E6BA8" stroke-width="4"><circle cx="50" cy="50" r="11"/><circle cx="50" cy="50" r="23" stroke-dasharray="6 8"/></g></symbol>
   <!-- m-star -->
-  <symbol id="m-star" viewBox="0 0 100 100"><path d="M50 18 l9 22 24 2 -18 16 6 24 -21 -13 -21 13 6 -24 -18 -16 24 -2 z" fill="none" stroke="#B5763A" stroke-width="4" stroke-linejoin="round"/></symbol>
+  <symbol id="m-star" viewBox="0 0 100 100"><path d="M50 18 l9 22 24 2 -18 16 6 24 -21 -13 -21 13 6 -24 -18 -16 24 -2 z" fill="none" stroke="#3E6BA8" stroke-width="4" stroke-linejoin="round"/></symbol>
   <!-- tab icons -->
   <symbol id="drum" viewBox="0 0 100 100"><ellipse cx="50" cy="30" rx="22" ry="7" fill="none" stroke="currentColor" stroke-width="4"/><path d="M28 30 L34 74 a16 6 0 0 0 32 0 L72 30" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><path d="M34 48 H66 M33 60 H67" stroke="currentColor" stroke-width="2.6"/><path d="M26 34 l-7 8 M74 34 l7 8" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></symbol>
   <symbol id="tuan-tab" viewBox="0 0 100 100"><g fill="currentColor"><circle cx="50" cy="50" r="7"/><g id="p2"><path d="M50 43 Q42 26 50 12 Q58 26 50 43Z"/></g><use href="#p2" transform="rotate(60 50 50)"/><use href="#p2" transform="rotate(120 50 50)"/><use href="#p2" transform="rotate(180 50 50)"/><use href="#p2" transform="rotate(240 50 50)"/><use href="#p2" transform="rotate(300 50 50)"/></g></symbol>
@@ -207,7 +207,7 @@
 
       <!-- ① 顶部沉浸式 banner -->
       <div class="pf-banner">
-        <svg class="pf-banner-motif" style="color:var(--c-gold)"><use href="#tuan"/></svg>
+        <svg class="pf-banner-motif" style="color:var(--c-silver)"><use href="#tuan"/></svg>
         <svg class="pf-banner-motif2" style="color:rgba(243,235,221,.8)"><use href="#fly"/></svg>
         <div class="pf-banner-inner">
           <div class="pf-banner-title">我的</div>
@@ -305,7 +305,7 @@
       <div class="pf-promo-row">
         <!-- 左卡 -->
         <div class="pf-promo-card" data-nav="tab:shop">
-          <svg class="pf-promo-motif" style="color:var(--c-gold)"><use href="#tuan"/></svg>
+          <svg class="pf-promo-motif" style="color:var(--c-silver)"><use href="#tuan"/></svg>
           <div class="pf-promo-overlay"></div>
           <div class="pf-promo-body">
             <div class="pf-promo-title">传统工艺 匠心好礼</div>

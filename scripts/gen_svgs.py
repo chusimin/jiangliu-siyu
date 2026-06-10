@@ -42,17 +42,18 @@ TAB = {
  'tab-mine': '<g fill="none" stroke="{c}" stroke-width="5" stroke-linecap="round"><circle cx="50" cy="36" r="16"/><path d="M22 82 a28 24 0 0 1 56 0"/></g>',
 }
 
-OCHRE, CREAM, SHA, SUB, ON = '#B5763A', '#F6EFDF', '#B22122', '#8A7355', '#B5763A'
+# —— 青蓝苗银配色 ——
+OCHRE, CREAM, SHA, SUB, ON = '#3E6BA8', '#EFF4FC', '#B22122', '#6E7891', '#3E6BA8'
 
 def write(name, body):
     open(os.path.join(OUT, name + '.svg'), 'w').write(wrap(body))
 
-# 首页图标
-colors = {'ar': CREAM, 'create': CREAM, 'fly': SHA, 'search': '#6B4A2F', 'scanframe': '#6B4A2F'}
+# 首页图标（azure 主色；fly 保留朱砂；search/scanframe 用靛蓝）
+colors = {'ar': CREAM, 'create': CREAM, 'fly': SHA, 'search': '#1F3D72', 'scanframe': '#1F3D72'}
 for k, tpl in HOME.items():
     write(k, tpl.format(c=colors.get(k, OCHRE)))
-# 太阳/团花（赭石 + 描金两版）
-write('sun', sun(OCHRE)); write('sun-gold', sun('#C8A86B'))
+# 太阳/团花（azure + 银两版）
+write('sun', sun(OCHRE)); write('sun-gold', sun('#9FB2D4'))
 write('tuan', tuan(OCHRE))
 # Tab 图标：常态(sub) + 选中(on)
 for k, tpl in TAB.items():

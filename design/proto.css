@@ -15,7 +15,7 @@ body{
 .pf-notch{position:absolute;top:0;left:50%;transform:translateX(-50%);width:168px;height:30px;background:#000;border-radius:0 0 20px 20px;z-index:60;}
 
 /* 屏幕：竖向 flex，状态栏固定 + 内容滚动 + tabbar固定 */
-.pf-screen{position:absolute;inset:0;border-radius:46px;overflow:hidden;display:flex;flex-direction:column;background:#F3EBDD;}
+.pf-screen{position:absolute;inset:0;border-radius:46px;overflow:hidden;display:flex;flex-direction:column;background:linear-gradient(180deg,#F7FAFE 0%,#EDF1F9 100%);}
 .pf-statusbar{flex:0 0 46px;display:flex;align-items:flex-end;justify-content:space-between;padding:0 30px 7px 34px;font-size:15px;font-weight:600;color:#3A2A1C;z-index:30;}
 .pf-screen.dark .pf-statusbar{color:#F3EBDD;}
 .pf-statusbar .r{display:flex;align-items:center;gap:7px;}

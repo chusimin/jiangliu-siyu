@@ -7,14 +7,14 @@
 <link rel="stylesheet" href="proto.css">
 <style>
 :root{
-  --c-brown:#6B4A2F; --c-brown-deep:#3C2715; --c-ochre:#B5763A;
-  --c-gold:#C8A86B; --c-gold-deep:#A07E3C; --c-cream:#F3EBDD;
-  --c-card:#FBF6EC; --c-sha:#B22122; --c-jade:#33674C;
-  --c-text:#3A2A1C; --c-sub:#8A7355; --c-line:rgba(107,74,47,.12);
+  --c-blue:#1F3D72; --c-blue-deep:#122444; --c-azure:#3E6BA8;
+  --c-silver:#9FB2D4; --c-silver-deep:#7C90B8; --c-cream:#F7FAFE;
+  --c-card:#F4F7FC; --c-sha:#B22122; --c-jade:#33674C;
+  --c-text:#3A2A1C; --c-sub:#6E7891; --c-line:rgba(31,61,114,.12);
   --serif:"Songti SC","STSong","SimSun",serif;
   --sans:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
-  --sh-card:0 8px 22px rgba(107,74,47,.10);
-  --sh-float:0 7px 15px rgba(60,39,21,.30);
+  --sh-card:0 8px 22px rgba(31,61,114,.10);
+  --sh-float:0 7px 15px rgba(18,36,68,.30);
 }
 
 /* ===== 导航栏 ===== */
@@ -31,14 +31,14 @@
 .nav-back{
   width:36px;height:36px;
   border-radius:50%;
-  background:rgba(107,74,47,.08);
+  background:rgba(31,61,114,.08);
   display:flex;align-items:center;justify-content:center;
 }
-.nav-back svg{width:18px;height:18px;color:var(--c-brown);}
+.nav-back svg{width:18px;height:18px;color:var(--c-blue);}
 .nav-title{
   font-family:var(--serif);
   font-size:20px;
-  color:var(--c-brown);
+  color:var(--c-blue);
   letter-spacing:4px;
   font-weight:600;
   position:absolute;
@@ -55,7 +55,7 @@
   position:relative;
   overflow:hidden;
   min-height:160px;
-  background:linear-gradient(130deg, #5a3c25 0%, #7a5232 45%, #C0854A 100%);
+  background:linear-gradient(130deg, #26426E 0%, #7a5232 45%, #3E6BA8 100%);
   box-shadow:var(--sh-float);
 }
 .hero-pat{
@@ -76,7 +76,7 @@
   margin-bottom:6px;
   letter-spacing:.5px;
 }
-.hero-nm{color:var(--c-gold);font-weight:600;}
+.hero-nm{color:var(--c-silver);font-weight:600;}
 .hero-title{
   font-family:var(--serif);
   font-size:23px;
@@ -129,13 +129,13 @@
 .dot.on{
   width:5px;height:14px;
   border-radius:3px;
-  background:var(--c-ochre);
+  background:var(--c-azure);
 }
 .info-body{flex:1;}
 .info-t1{
   font-family:var(--serif);
   font-size:15px;
-  color:var(--c-brown);
+  color:var(--c-blue);
   font-weight:600;
   letter-spacing:1px;
   margin-bottom:4px;
@@ -144,7 +144,7 @@
 .info-arrow{
   width:24px;height:24px;
   border-radius:50%;
-  background:linear-gradient(135deg,var(--c-ochre),var(--c-gold));
+  background:linear-gradient(135deg,var(--c-azure),var(--c-silver));
   display:flex;align-items:center;justify-content:center;
   flex-shrink:0;
 }
@@ -164,12 +164,12 @@
   align-items:center;
   padding:8px 14px;
   background:var(--c-card);
-  border:1px solid var(--c-gold);
+  border:1px solid var(--c-silver);
   border-radius:20px;
   font-size:13px;
-  color:var(--c-brown);
+  color:var(--c-blue);
   white-space:nowrap;
-  box-shadow:0 2px 6px rgba(107,74,47,.08);
+  box-shadow:0 2px 6px rgba(31,61,114,.08);
 }
 
 /* ===== 分割线 ===== */
@@ -202,8 +202,8 @@
   border-radius:50%;
   overflow:hidden;
   flex-shrink:0;
-  box-shadow:0 2px 6px rgba(107,74,47,.20);
-  border:1px solid var(--c-gold);
+  box-shadow:0 2px 6px rgba(31,61,114,.20);
+  border:1px solid var(--c-silver);
 }
 .msg-avatar-wrap img{width:100%;height:100%;object-fit:cover;}
 
@@ -218,14 +218,14 @@
   background:var(--c-card);
   color:var(--c-text);
   border-radius:3px 14px 14px 14px;
-  box-shadow:0 3px 10px rgba(107,74,47,.10);
+  box-shadow:0 3px 10px rgba(31,61,114,.10);
   border:1px solid var(--c-line);
 }
 .msg-bubble-user{
-  background:linear-gradient(135deg,#8a5a30,#6B4A2F);
+  background:linear-gradient(135deg,#2E558F,#1F3D72);
   color:var(--c-cream);
   border-radius:14px 3px 14px 14px;
-  box-shadow:0 3px 10px rgba(107,74,47,.30);
+  box-shadow:0 3px 10px rgba(31,61,114,.30);
 }
 
 /* ===== 浮动 chips (对话态) ===== */
@@ -247,7 +247,7 @@
   display:flex;
   align-items:center;
   gap:8px;
-  box-shadow:0 -4px 12px rgba(107,74,47,.06);
+  box-shadow:0 -4px 12px rgba(31,61,114,.06);
 }
 .input-plus{
   width:36px;height:36px;
@@ -257,7 +257,7 @@
   display:flex;align-items:center;justify-content:center;
   flex-shrink:0;
 }
-.input-plus svg{width:18px;height:18px;color:var(--c-brown);}
+.input-plus svg{width:18px;height:18px;color:var(--c-blue);}
 .input-wrap{
   flex:1;
   background:var(--c-cream);
@@ -275,7 +275,7 @@
 .input-send{
   width:36px;height:36px;
   border-radius:50%;
-  background:linear-gradient(135deg,var(--c-gold),var(--c-ochre));
+  background:linear-gradient(135deg,var(--c-silver),var(--c-azure));
   display:flex;align-items:center;justify-content:center;
   flex-shrink:0;
   box-shadow:0 3px 8px rgba(181,118,58,.35);
@@ -307,10 +307,10 @@
       <!-- Hero 卡 -->
       <div class="hero">
         <svg class="hero-pat" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" style="position:absolute;right:70px;top:-10px;width:140px;height:140px;opacity:.12;pointer-events:none;">
-          <circle cx="100" cy="100" r="80" stroke="#C8A86B" stroke-width="3"/>
-          <circle cx="100" cy="100" r="55" stroke="#C8A86B" stroke-width="2"/>
-          <path d="M100 20 L100 180 M20 100 L180 100 M44 44 L156 156 M156 44 L44 156" stroke="#C8A86B" stroke-width="1.5" opacity=".6"/>
-          <circle cx="100" cy="100" r="20" fill="none" stroke="#C8A86B" stroke-width="2.5"/>
+          <circle cx="100" cy="100" r="80" stroke="#9FB2D4" stroke-width="3"/>
+          <circle cx="100" cy="100" r="55" stroke="#9FB2D4" stroke-width="2"/>
+          <path d="M100 20 L100 180 M20 100 L180 100 M44 44 L156 156 M156 44 L44 156" stroke="#9FB2D4" stroke-width="1.5" opacity=".6"/>
+          <circle cx="100" cy="100" r="20" fill="none" stroke="#9FB2D4" stroke-width="2.5"/>
         </svg>
         <div class="hero-left">
           <div class="hero-hello">您好，我是智能助手<span class="hero-nm">丝丝</span></div>

@@ -13,16 +13,16 @@
     "pages/postcard-result/postcard-result"
   ],
   "window": {
-    "navigationBarBackgroundColor": "#6B4A2F",
+    "navigationBarBackgroundColor": "#1F3D72",
     "navigationBarTextStyle": "white",
     "navigationBarTitleText": "江流丝语",
-    "backgroundColor": "#F3EBDD",
+    "backgroundColor": "#F7FAFE",
     "backgroundTextStyle": "light"
   },
   "tabBar": {
-    "color": "#8A7355",
-    "selectedColor": "#6B4A2F",
-    "backgroundColor": "#FBF6EC",
+    "color": "#6E7891",
+    "selectedColor": "#1F3D72",
+    "backgroundColor": "#F4F7FC",
     "borderStyle": "white",
     "list": [
       {

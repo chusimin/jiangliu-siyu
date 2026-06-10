@@ -7,16 +7,16 @@
 <link rel="stylesheet" href="proto.css">
 <style>
 :root{
-  --c-brown:#6B4A2F; --c-brown-deep:#3C2715; --c-ochre:#B5763A;
-  --c-gold:#C8A86B; --c-gold-deep:#A07E3C; --c-cream:#F3EBDD;
-  --c-card:#FBF6EC; --c-sha:#B22122; --c-jade:#33674C;
-  --c-text:#3A2A1C; --c-sub:#8A7355; --c-line:rgba(107,74,47,.12);
+  --c-blue:#1F3D72; --c-blue-deep:#122444; --c-azure:#3E6BA8;
+  --c-silver:#9FB2D4; --c-silver-deep:#7C90B8; --c-cream:#F7FAFE;
+  --c-card:#F4F7FC; --c-sha:#B22122; --c-jade:#33674C;
+  --c-text:#3A2A1C; --c-sub:#6E7891; --c-line:rgba(31,61,114,.12);
   --serif:"Songti SC","STSong","SimSun",serif;
   --sans:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
   --en:"Times New Roman","Georgia",serif;
   --r-sm:6px; --r-md:14px; --r-lg:20px; --r-xl:22px;
-  --sh-card:0 8px 22px rgba(107,74,47,.10);
-  --sh-float:0 7px 15px rgba(60,39,21,.30);
+  --sh-card:0 8px 22px rgba(31,61,114,.10);
+  --sh-float:0 7px 15px rgba(18,36,68,.30);
 }
 
 /* 滚动区背景祥云角饰 */
@@ -30,13 +30,13 @@
 .pat-nav{padding:6px 18px 10px;}
 .pat-nav-inner{display:flex;align-items:center;justify-content:space-between;}
 .nav-left{display:flex;align-items:center;gap:9px;}
-.nav-bar{width:5px;height:22px;border-radius:3px;background:linear-gradient(var(--c-ochre),var(--c-gold));flex-shrink:0;}
-.nav-title{font-family:var(--serif);font-size:22px;font-weight:600;color:var(--c-brown);letter-spacing:3px;}
+.nav-bar{width:5px;height:22px;border-radius:3px;background:linear-gradient(var(--c-azure),var(--c-silver));flex-shrink:0;}
+.nav-title{font-family:var(--serif);font-size:22px;font-weight:600;color:var(--c-blue);letter-spacing:3px;}
 .nav-title-en{font-family:var(--en);font-style:italic;font-size:11px;color:var(--c-sub);align-self:flex-end;margin-bottom:3px;}
 .nav-search{width:38px;height:38px;border-radius:50%;background:var(--c-card);
-  box-shadow:inset 0 0 0 1px var(--c-line),0 3px 9px rgba(107,74,47,.1);
+  box-shadow:inset 0 0 0 1px var(--c-line),0 3px 9px rgba(31,61,114,.1);
   display:flex;align-items:center;justify-content:center;flex-shrink:0;}
-.nav-search svg{width:19px;height:19px;color:var(--c-brown);}
+.nav-search svg{width:19px;height:19px;color:var(--c-blue);}
 
 /* ===== 分类横排 ===== */
 .cat-scroll{display:flex;gap:9px;padding:2px 18px 14px;overflow-x:auto;scrollbar-width:none;}
@@ -45,16 +45,16 @@
   display:inline-flex;align-items:center;white-space:nowrap;
   padding:7px 16px;background:var(--c-card);color:var(--c-sub);
   font-size:13px;letter-spacing:1px;border-radius:16px;
-  border:1px solid var(--c-line);box-shadow:0 2px 6px rgba(107,74,47,.06);
+  border:1px solid var(--c-line);box-shadow:0 2px 6px rgba(31,61,114,.06);
   flex-shrink:0;
 }
 .cat-tab.on{
-  background:var(--c-brown);color:var(--c-cream);border-color:var(--c-gold);
-  box-shadow:0 3px 10px rgba(107,74,47,.22);position:relative;
+  background:var(--c-blue);color:var(--c-cream);border-color:var(--c-silver);
+  box-shadow:0 3px 10px rgba(31,61,114,.22);position:relative;
 }
 .cat-tab.on::after{
   content:"";display:block;position:absolute;left:50%;bottom:-1px;
-  transform:translateX(-50%);width:40%;height:2px;border-radius:1px;background:var(--c-gold);
+  transform:translateX(-50%);width:40%;height:2px;border-radius:1px;background:var(--c-silver);
 }
 
 /* ===== 纹样网格 2列 ===== */
@@ -68,13 +68,13 @@
   position:relative;overflow:hidden;
 }
 .pat-art::after{
-  content:"";position:absolute;inset:6px;border:1px solid rgba(200,168,107,.3);
+  content:"";position:absolute;inset:6px;border:1px solid rgba(159,178,212,.3);
   border-radius:8px;pointer-events:none;
 }
 .pat-art.butterfly{background:linear-gradient(140deg,#8a4a2f,#4a1808);}
 .pat-art.dragon   {background:linear-gradient(140deg,#7a5232,#3c2415);}
 .pat-art.flower   {background:linear-gradient(140deg,#9a6b3e,#5a3810);}
-.pat-art.geometric{background:linear-gradient(140deg,#6B4A2F,#2c1a0a);}
+.pat-art.geometric{background:linear-gradient(140deg,#1F3D72,#2c1a0a);}
 .pat-art.totem    {background:linear-gradient(140deg,#b5763a,#6a3c10);}
 .pat-art img{
   width:70px;height:70px;
@@ -88,29 +88,29 @@
 
 /* 卡片信息 */
 .pat-info{padding:11px 11px 9px;}
-.pat-name{font-family:var(--serif);font-size:16px;color:var(--c-brown);font-weight:600;
+.pat-name{font-family:var(--serif);font-size:16px;color:var(--c-blue);font-weight:600;
   letter-spacing:2px;margin-bottom:5px;}
 .pat-story{font-size:11px;color:var(--c-sub);line-height:1.6;
   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:7px;}
 .pat-cta{display:inline-flex;align-items:center;gap:3px;
-  background:linear-gradient(135deg,rgba(200,168,107,.14),rgba(200,168,107,.07));
-  border:1px solid rgba(200,168,107,.5);border-radius:12px;padding:4px 10px;}
-.pat-cta span{font-size:11px;color:var(--c-ochre);letter-spacing:1px;font-family:var(--serif);}
-.pat-cta svg{width:11px;height:11px;color:var(--c-ochre);opacity:.7;}
+  background:linear-gradient(135deg,rgba(159,178,212,.14),rgba(159,178,212,.07));
+  border:1px solid rgba(159,178,212,.5);border-radius:12px;padding:4px 10px;}
+.pat-cta span{font-size:11px;color:var(--c-azure);letter-spacing:1px;font-family:var(--serif);}
+.pat-cta svg{width:11px;height:11px;color:var(--c-azure);opacity:.7;}
 
 /* 底部装饰 */
 .pat-foot{padding:24px 24px 0;display:flex;flex-direction:column;align-items:center;gap:10px;}
-.foot-divider{width:100%;height:1px;background-image:repeating-linear-gradient(90deg,var(--c-gold) 0 8px,transparent 8px 13px);opacity:.45;}
+.foot-divider{width:100%;height:1px;background-image:repeating-linear-gradient(90deg,var(--c-silver) 0 8px,transparent 8px 13px);opacity:.45;}
 .foot-count{font-size:11px;color:var(--c-sub);letter-spacing:1px;font-family:var(--en);font-style:italic;}
 
 /* TabBar（复用 home 样式）*/
 .tabbar{height:74px;background:rgba(251,246,236,.97);border-top:1px solid var(--c-line);display:flex;padding-bottom:6px;position:relative;}
-.tabbar::before{content:"";position:absolute;top:0;left:16px;right:16px;height:2px;background:repeating-linear-gradient(90deg,var(--c-gold) 0 10px,transparent 10px 16px);opacity:.5;}
+.tabbar::before{content:"";position:absolute;top:0;left:16px;right:16px;height:2px;background:repeating-linear-gradient(90deg,var(--c-silver) 0 10px,transparent 10px 16px);opacity:.5;}
 .tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;}
 .tab svg{width:26px;height:26px;color:var(--c-sub);}
 .tab span{font-size:11px;letter-spacing:1px;color:var(--c-sub);}
-.tab.on svg{color:var(--c-ochre);}
-.tab.on span{color:var(--c-brown);font-weight:600;}
+.tab.on svg{color:var(--c-azure);}
+.tab.on span{color:var(--c-blue);font-weight:600;}
 </style>
 </head>
 <body>
@@ -122,7 +122,7 @@
   <!-- chevron -->
   <symbol id="chev" viewBox="0 0 100 100"><path d="M36 20 L64 50 L36 80" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <!-- 蝴蝶妈妈 fly -->
-  <symbol id="fly" viewBox="0 0 100 100"><g fill="currentColor"><ellipse cx="50" cy="50" rx="3.4" ry="20"/><circle cx="50" cy="29" r="4.6"/><path d="M47 42 Q18 24 13 44 Q11 62 44 56 Z"/><path d="M53 42 Q82 24 87 44 Q89 62 56 56 Z"/><path d="M47 56 Q22 56 24 76 Q30 90 46 70 Z"/><path d="M53 56 Q78 56 76 76 Q70 90 54 70 Z"/></g><g fill="#FBF6EC" opacity=".5"><circle cx="30" cy="44" r="3.4"/><circle cx="70" cy="44" r="3.4"/></g><path d="M48 26 q-9 -13 -16 -8 M52 26 q9 -13 16 -8" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol>
+  <symbol id="fly" viewBox="0 0 100 100"><g fill="currentColor"><ellipse cx="50" cy="50" rx="3.4" ry="20"/><circle cx="50" cy="29" r="4.6"/><path d="M47 42 Q18 24 13 44 Q11 62 44 56 Z"/><path d="M53 42 Q82 24 87 44 Q89 62 56 56 Z"/><path d="M47 56 Q22 56 24 76 Q30 90 46 70 Z"/><path d="M53 56 Q78 56 76 76 Q70 90 54 70 Z"/></g><g fill="#F4F7FC" opacity=".5"><circle cx="30" cy="44" r="3.4"/><circle cx="70" cy="44" r="3.4"/></g><path d="M48 26 q-9 -13 -16 -8 M52 26 q9 -13 16 -8" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol>
   <!-- 牛角龙 dragon -->
   <symbol id="dragon" viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 70 Q18 50 28 36 Q36 22 50 20 Q64 18 72 30 Q84 46 76 64 Q68 80 50 82 Q34 80 22 70Z"/><path d="M28 20 Q20 10 14 16"/><path d="M34 18 Q30 6 24 10"/><path d="M60 30 l5 -8 l5 3 l-4 7"/></g><circle cx="38" cy="42" r="4" fill="currentColor"/><path d="M46 56 Q50 64 54 56" fill="none" stroke="currentColor" stroke-width="3"/></symbol>
   <!-- 回纹 hui -->
@@ -180,7 +180,7 @@
           <!-- 蝴蝶妈妈 -->
           <div class="pat-card" data-nav="pattern-detail">
             <div class="pat-art butterfly">
-              <svg width="70" height="70" style="color:#F3EBDD"><use href="#fly"/></svg>
+              <svg width="70" height="70" style="color:#F7FAFE"><use href="#fly"/></svg>
               <div class="pat-price">¥29</div>
             </div>
             <div class="pat-info">
@@ -193,7 +193,7 @@
           <!-- 锦领蝶舞 -->
           <div class="pat-card" data-nav="pattern-detail">
             <div class="pat-art butterfly">
-              <svg width="70" height="70" style="color:#F3EBDD"><use href="#fly"/></svg>
+              <svg width="70" height="70" style="color:#F7FAFE"><use href="#fly"/></svg>
               <div class="pat-price">¥19</div>
             </div>
             <div class="pat-info">
@@ -206,7 +206,7 @@
           <!-- 牛角龙 -->
           <div class="pat-card" data-nav="pattern-detail">
             <div class="pat-art dragon">
-              <svg width="70" height="70" style="color:#F3EBDD"><use href="#dragon"/></svg>
+              <svg width="70" height="70" style="color:#F7FAFE"><use href="#dragon"/></svg>
               <div class="pat-price">¥39</div>
             </div>
             <div class="pat-info">
@@ -219,7 +219,7 @@
           <!-- 彩绣回纹 -->
           <div class="pat-card" data-nav="pattern-detail">
             <div class="pat-art geometric">
-              <svg width="70" height="70" style="color:#F3EBDD"><use href="#hui"/></svg>
+              <svg width="70" height="70" style="color:#F7FAFE"><use href="#hui"/></svg>
               <div class="pat-price">¥15</div>
             </div>
             <div class="pat-info">
@@ -232,7 +232,7 @@
           <!-- 青黛菱纹 -->
           <div class="pat-card" data-nav="pattern-detail">
             <div class="pat-art geometric">
-              <svg width="70" height="70" style="color:#F3EBDD"><use href="#ling"/></svg>
+              <svg width="70" height="70" style="color:#F7FAFE"><use href="#ling"/></svg>
               <div class="pat-price">¥15</div>
             </div>
             <div class="pat-info">
@@ -245,7 +245,7 @@
           <!-- 墨染团花 -->
           <div class="pat-card" data-nav="pattern-detail">
             <div class="pat-art flower">
-              <svg width="70" height="70" style="color:#F3EBDD"><use href="#tuan"/></svg>
+              <svg width="70" height="70" style="color:#F7FAFE"><use href="#tuan"/></svg>
               <div class="pat-price">¥22</div>
             </div>
             <div class="pat-info">
@@ -258,7 +258,7 @@
           <!-- 铜鼓太阳 -->
           <div class="pat-card" data-nav="pattern-detail">
             <div class="pat-art totem">
-              <svg width="70" height="70" style="color:#F3EBDD"><use href="#sun"/></svg>
+              <svg width="70" height="70" style="color:#F7FAFE"><use href="#sun"/></svg>
               <div class="pat-price">¥35</div>
             </div>
             <div class="pat-info">
@@ -271,7 +271,7 @@
           <!-- 鱼跃纹 -->
           <div class="pat-card" data-nav="pattern-detail">
             <div class="pat-art flower">
-              <svg width="70" height="70" style="color:#F3EBDD"><use href="#fish"/></svg>
+              <svg width="70" height="70" style="color:#F7FAFE"><use href="#fish"/></svg>
               <div class="pat-price">¥19</div>
             </div>
             <div class="pat-info">

@@ -7,7 +7,7 @@ os.makedirs(OUT, exist_ok=True)
 def wrap(b): return '<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100">%s</svg>\n' % b
 def write(n, b): open(os.path.join(OUT, n + '.svg'), 'w').write(wrap(b))
 
-OCHRE, SHA, SUB, CREAM = '#B5763A', '#B22122', '#8A7355', '#F6EFDF'
+OCHRE, SHA, SUB, CREAM = '#3E6BA8', '#B22122', '#6E7891', '#EFF4FC'
 
 # —— 纹样母题 ——
 MOTIF = {
@@ -38,6 +38,6 @@ write('plus',    '<g fill="none" stroke="%s" stroke-width="6" stroke-linecap="ro
 write('send',    '<path d="M18 50 L82 22 L62 82 L48 56 Z M48 56 L82 22" fill="none" stroke="%s" stroke-width="5" stroke-linejoin="round"/>' % CREAM)
 write('refresh', '<g fill="none" stroke="%s" stroke-width="5" stroke-linecap="round"><path d="M76 40 a30 30 0 1 0 5 18"/><path d="M76 22 v20 h-20"/></g>' % SUB)
 write('chevron', '<path d="M40 28 L64 50 L40 72" fill="none" stroke="%s" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>' % SUB)
-write('back',    '<path d="M60 28 L36 50 L60 72" fill="none" stroke="%s" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>' % '#6B4A2F')
+write('back',    '<path d="M60 28 L36 50 L60 72" fill="none" stroke="%s" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>' % '#1F3D72')
 
 print('扩充完成，共', len(os.listdir(OUT)), '个 svg')

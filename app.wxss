@@ -3,31 +3,31 @@
 
 page {
   /* —— 暖棕主色系 —— */
-  --c-brown: #6B4A2F;        /* 主色 / 品牌字 */
-  --c-brown-deep: #3C2715;   /* 深棕 / 渐变深端 / AI 卡 */
-  --c-ochre: #B5763A;        /* 赭石 次主色 / 图标 */
-  --c-gold: #C8A86B;         /* 描金 / 边框 / 高光 */
-  --c-gold-deep: #A07E3C;
-  --c-cream: #F3EBDD;        /* 宣纸底色 */
-  --c-card: #FBF6EC;         /* 卡片底色 */
+  --c-brown: #1F3D72;        /* 主色 / 品牌字 */
+  --c-brown-deep: #122444;   /* 深棕 / 渐变深端 / AI 卡 */
+  --c-ochre: #3E6BA8;        /* 赭石 次主色 / 图标 */
+  --c-gold: #9FB2D4;         /* 描金 / 边框 / 高光 */
+  --c-gold-deep: #7C90B8;
+  --c-cream: #F7FAFE;        /* 宣纸底色 */
+  --c-card: #F4F7FC;         /* 卡片底色 */
   --c-sha: #B22122;          /* 朱砂 · 印章/价格 */
   --c-jade: #33674C;         /* 翠玉 · 点缀 */
-  --c-text: #3A2A1C;
-  --c-text-sub: #8A7355;
-  --c-line: rgba(107, 74, 47, 0.12);
+  --c-text: #1B2540;
+  --c-text-sub: #6E7891;
+  --c-line: rgba(31, 61, 114, 0.12);
 
   /* 兼容旧变量名（老页面尚未改造时不至于失色） */
-  --c-primary: #6B4A2F;
-  --c-primary-deep: #3C2715;
-  --c-indigo: #8A7355;
+  --c-primary: #1F3D72;
+  --c-primary-deep: #122444;
+  --c-indigo: #6E7891;
 
   --r-sm: 12rpx;
   --r-md: 28rpx;
   --r-lg: 40rpx;
   --r-xl: 44rpx;
 
-  --sh-card: 0 16rpx 44rpx rgba(107, 74, 47, 0.10);
-  --sh-float: 0 14rpx 30rpx rgba(60, 39, 21, 0.30);
+  --sh-card: 0 16rpx 44rpx rgba(31, 61, 114, 0.10);
+  --sh-float: 0 14rpx 30rpx rgba(18, 36, 68, 0.30);
 
   --font-title: "Songti SC", "STSong", "SimSun", serif;
   --font-body: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
@@ -58,12 +58,12 @@ page {
 
 /* ---- 按钮 ---- */
 .btn-primary {
-  background: linear-gradient(135deg, #8a5a30, #6B4A2F);
+  background: linear-gradient(135deg, #2E558F, #1F3D72);
   color: var(--c-cream); border-radius: var(--r-lg);
   padding: 22rpx 44rpx; text-align: center; font-size: 28rpx; letter-spacing: 4rpx;
 }
 .btn-primary::after { border: none; }
-.btn-gold { background: linear-gradient(135deg, #E6CB8E, #C8A86B); color: var(--c-brown-deep); }
+.btn-gold { background: linear-gradient(135deg, #B8CBE6, #9FB2D4); color: var(--c-brown-deep); }
 .btn-ghost {
   background: transparent; color: var(--c-brown);
   border: 1rpx solid var(--c-gold); border-radius: var(--r-lg);

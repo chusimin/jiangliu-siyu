@@ -33,7 +33,7 @@
   height: 72rpx;
   border-radius: 50%;
   background: var(--c-card);
-  box-shadow: inset 0 0 0 1rpx var(--c-line), 0 6rpx 16rpx rgba(107,74,47,.1);
+  box-shadow: inset 0 0 0 1rpx var(--c-line), 0 6rpx 16rpx rgba(31,61,114,.1);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -66,7 +66,7 @@
   border-radius: var(--r-xl);
   position: relative;
   overflow: hidden;
-  box-shadow: 0 24rpx 56rpx rgba(60,39,21,.3);
+  box-shadow: 0 24rpx 56rpx rgba(18,36,68,.3);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -76,13 +76,13 @@
   background: linear-gradient(150deg, #8a3a20 0%, #4a1808 100%);
 }
 .pd-hero-dragon {
-  background: linear-gradient(150deg, #7a5232 0%, #3c2415 100%);
+  background: linear-gradient(150deg, #264A82 0%, #3c2415 100%);
 }
 .pd-hero-flower {
   background: linear-gradient(150deg, #a06830 0%, #5a3810 100%);
 }
 .pd-hero-geometric {
-  background: linear-gradient(150deg, #6B4A2F 0%, #2c1a0a 100%);
+  background: linear-gradient(150deg, #1F3D72 0%, #2c1a0a 100%);
 }
 .pd-hero-totem {
   background: linear-gradient(150deg, #b5763a 0%, #6a3c10 100%);
@@ -101,7 +101,7 @@
   background-image: repeating-linear-gradient(
     45deg,
     transparent 0 50rpx,
-    rgba(200,168,107,.04) 50rpx 52rpx
+    rgba(159,178,212,.04) 50rpx 52rpx
   );
   pointer-events: none;
 }
@@ -109,7 +109,7 @@
 .pd-hero-frame {
   position: absolute;
   inset: 20rpx;
-  border: 1rpx solid rgba(200,168,107,.28);
+  border: 1rpx solid rgba(159,178,212,.28);
   border-radius: 32rpx;
   pointer-events: none;
   z-index: 3;
@@ -172,11 +172,11 @@
   display: flex;
   align-items: center;
   gap: 8rpx;
-  box-shadow: inset 0 0 0 1rpx rgba(200,168,107,.2), 0 4rpx 14rpx rgba(60,39,21,.2);
+  box-shadow: inset 0 0 0 1rpx rgba(159,178,212,.2), 0 4rpx 14rpx rgba(18,36,68,.2);
 }
 .pd-tag-label {
   font-size: 22rpx;
-  color: rgba(200,168,107,.75);
+  color: rgba(159,178,212,.75);
   letter-spacing: 2rpx;
   font-family: var(--font-title);
   flex-shrink: 0;
@@ -260,9 +260,9 @@
   overflow: hidden;
 }
 .pd-rel-art-butterfly { background: linear-gradient(140deg, #8a4a2f, #4a1808); }
-.pd-rel-art-dragon    { background: linear-gradient(140deg, #7a5232, #3c2415); }
-.pd-rel-art-flower    { background: linear-gradient(140deg, #9a6b3e, #5a3810); }
-.pd-rel-art-geometric { background: linear-gradient(140deg, #6B4A2F, #2c1a0a); }
+.pd-rel-art-dragon    { background: linear-gradient(140deg, #264A82, #3c2415); }
+.pd-rel-art-flower    { background: linear-gradient(140deg, #3A5E96, #5a3810); }
+.pd-rel-art-geometric { background: linear-gradient(140deg, #1F3D72, #2c1a0a); }
 .pd-rel-art-totem     { background: linear-gradient(140deg, #b5763a, #6a3c10); }
 .pd-rel-motif {
   width: 100rpx;
@@ -311,9 +311,9 @@
   overflow: hidden;
 }
 .pd-origin-art-butterfly { background: linear-gradient(150deg, #8a3a20, #5a1508); }
-.pd-origin-art-dragon    { background: linear-gradient(150deg, #7a5232, #3c2415); }
-.pd-origin-art-flower    { background: linear-gradient(150deg, #9a6b3e, #5a3810); }
-.pd-origin-art-geometric { background: linear-gradient(150deg, #6B4A2F, #2c1a0a); }
+.pd-origin-art-dragon    { background: linear-gradient(150deg, #264A82, #3c2415); }
+.pd-origin-art-flower    { background: linear-gradient(150deg, #3A5E96, #5a3810); }
+.pd-origin-art-geometric { background: linear-gradient(150deg, #1F3D72, #2c1a0a); }
 .pd-origin-art-totem     { background: linear-gradient(150deg, #b5763a, #6a3c10); }
 .pd-origin-motif {
   width: 90rpx;
@@ -347,10 +347,10 @@
   justify-content: flex-end;
 }
 .pd-more-ai {
-  background: linear-gradient(135deg, #3C2715, #6B4A2F);
+  background: linear-gradient(135deg, #122444, #1F3D72);
 }
 .pd-more-vr {
-  background: linear-gradient(135deg, #6B4A2F, #B5763A);
+  background: linear-gradient(135deg, #1F3D72, #3E6BA8);
 }
 /* 纹样水印 */
 .pd-more-pat {
@@ -396,7 +396,7 @@
 .pd-more-sub {
   display: block;
   font-size: 20rpx;
-  color: rgba(243,235,221,.7);
+  color: rgba(232,236,246,.7);
   letter-spacing: 2rpx;
   margin-bottom: 18rpx;
 }
@@ -411,9 +411,9 @@
   box-shadow: 0 4rpx 12rpx rgba(178,33,34,.4);
 }
 .pd-more-btn-gold {
-  background: linear-gradient(135deg, #E6CB8E, #C8A86B);
+  background: linear-gradient(135deg, #B8CBE6, #9FB2D4);
   color: var(--c-brown-deep);
-  box-shadow: 0 4rpx 12rpx rgba(200,168,107,.4);
+  box-shadow: 0 4rpx 12rpx rgba(159,178,212,.4);
 }
 
 /* ===== 底部栏占位 & 悬浮 ===== */
@@ -423,7 +423,7 @@
   bottom: 0;
   left: 0;
   right: 0;
-  background: rgba(251,246,236,.97);
+  background: rgba(244,247,252,.97);
   backdrop-filter: blur(10px);
   border-top: 1rpx solid var(--c-line);
   display: flex;
@@ -465,7 +465,7 @@
   font-weight: 600;
   letter-spacing: 3rpx;
   box-shadow: 0 8rpx 24rpx rgba(178,33,34,.35);
-  border: 1rpx solid rgba(200,168,107,.3);
+  border: 1rpx solid rgba(159,178,212,.3);
 }
 .pd-bar-price {
   color: var(--c-gold);

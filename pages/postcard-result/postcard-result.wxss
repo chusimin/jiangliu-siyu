@@ -84,7 +84,7 @@
 }
 .result-shadow-wrap {
   border-radius: var(--r-xl);
-  box-shadow: 0 28rpx 64rpx rgba(60,39,21,.22), 0 8rpx 24rpx rgba(60,39,21,.12);
+  box-shadow: 0 28rpx 64rpx rgba(18,36,68,.22), 0 8rpx 24rpx rgba(18,36,68,.12);
 }
 .result-card {
   border-radius: var(--r-xl);
@@ -93,7 +93,7 @@
   gap: 18rpx;
   position: relative;
   overflow: hidden;
-  box-shadow: inset 0 0 0 1rpx rgba(200,168,107,.25);
+  box-shadow: inset 0 0 0 1rpx rgba(159,178,212,.25);
   animation: cardReveal .8s cubic-bezier(.22,.68,.15,1.2) both;
 }
 @keyframes cardReveal {
@@ -104,7 +104,7 @@
 /* 描金四角 */
 .rc-corner {
   position: absolute; width: 36rpx; height: 36rpx;
-  border-color: rgba(200,168,107,.7); border-style: solid; border-width: 0;
+  border-color: rgba(159,178,212,.7); border-style: solid; border-width: 0;
 }
 .rc-tl { top: 16rpx; left: 16rpx; border-top-width: 2rpx; border-left-width: 2rpx; }
 .rc-tr { top: 16rpx; right: 16rpx; border-top-width: 2rpx; border-right-width: 2rpx; }
@@ -117,12 +117,12 @@
 }
 .rcb-line {
   flex: 1; height: 1rpx;
-  background: linear-gradient(90deg, transparent, rgba(200,168,107,.55), transparent);
+  background: linear-gradient(90deg, transparent, rgba(159,178,212,.55), transparent);
 }
 .rcb-inner { flex-shrink: 0; }
 .rcb-text {
   font-family: var(--font-en); font-style: italic;
-  font-size: 19rpx; color: rgba(200,168,107,.88);
+  font-size: 19rpx; color: rgba(159,178,212,.88);
   letter-spacing: 2rpx; white-space: nowrap;
 }
 
@@ -135,15 +135,15 @@
 .rc-art {
   width: 200rpx; height: 200rpx; border-radius: 50%;
   display: flex; align-items: center; justify-content: center;
-  box-shadow: 0 12rpx 40rpx rgba(60,39,21,.35);
-  border: 2rpx solid rgba(200,168,107,.3);
+  box-shadow: 0 12rpx 40rpx rgba(18,36,68,.35);
+  border: 2rpx solid rgba(159,178,212,.3);
 }
 .rc-art-img { width: 108rpx; height: 108rpx; opacity: .92; }
 /* 印章环 */
 .rc-seal-ring {
   position: absolute;
   width: 228rpx; height: 228rpx; border-radius: 50%;
-  border: 1rpx dashed rgba(200,168,107,.4);
+  border: 1rpx dashed rgba(159,178,212,.4);
   pointer-events: none;
 }
 
@@ -153,12 +153,12 @@
 }
 .rc-name-line {
   flex: 1; height: 1rpx;
-  background: linear-gradient(90deg, transparent, rgba(200,168,107,.5), transparent);
+  background: linear-gradient(90deg, transparent, rgba(159,178,212,.5), transparent);
 }
 .rc-name {
   font-family: var(--font-title);
   font-size: 36rpx; font-weight: 600;
-  color: rgba(243,235,221,.95);
+  color: rgba(232,236,246,.95);
   letter-spacing: 6rpx;
   text-shadow: 0 3rpx 12rpx rgba(0,0,0,.28);
   white-space: nowrap;
@@ -171,7 +171,7 @@
 }
 .rc-msg {
   font-family: var(--font-title);
-  font-size: 27rpx; color: rgba(243,235,221,.92);
+  font-size: 27rpx; color: rgba(232,236,246,.92);
   letter-spacing: 2rpx; line-height: 1.85;
   text-shadow: 0 2rpx 8rpx rgba(0,0,0,.22);
 }
@@ -179,7 +179,7 @@
 /* 分割线 */
 .rc-divider {
   width: 80%; height: 1rpx;
-  background: linear-gradient(90deg, transparent, rgba(200,168,107,.4), transparent);
+  background: linear-gradient(90deg, transparent, rgba(159,178,212,.4), transparent);
   margin: 4rpx 0;
 }
 
@@ -195,12 +195,12 @@
 .rc-from-col { align-items: flex-start; }
 .rc-date-col { align-items: flex-end; }
 .rc-from-label, .rc-date-label {
-  font-size: 19rpx; color: rgba(200,168,107,.7);
+  font-size: 19rpx; color: rgba(159,178,212,.7);
   letter-spacing: 2rpx;
 }
 .rc-from-val, .rc-date-val {
   font-family: var(--font-title);
-  font-size: 24rpx; color: rgba(243,235,221,.88);
+  font-size: 24rpx; color: rgba(232,236,246,.88);
   letter-spacing: 2rpx;
 }
 /* 印章 */
@@ -223,7 +223,7 @@
   border: 1rpx solid var(--c-line);
   border-radius: 32rpx;
   padding: 10rpx 22rpx;
-  box-shadow: 0 3rpx 10rpx rgba(107,74,47,.08);
+  box-shadow: 0 3rpx 10rpx rgba(31,61,114,.08);
 }
 .chip-dot {
   width: 10rpx; height: 10rpx; border-radius: 50%;
@@ -251,8 +251,8 @@
 .action-s { font-size: 22rpx; letter-spacing: 1rpx; }
 
 .btn-share {
-  background: linear-gradient(135deg, #E6CB8E, #C8A86B);
-  border: 1rpx solid rgba(200,168,107,.4);
+  background: linear-gradient(135deg, #B8CBE6, #9FB2D4);
+  border: 1rpx solid rgba(159,178,212,.4);
 }
 .btn-share .action-t { color: var(--c-brown-deep); }
 .btn-share .action-s { color: var(--c-brown); opacity: .8; }
@@ -262,7 +262,7 @@
   border: 1rpx solid rgba(178,33,34,.25);
 }
 .btn-order .action-t { color: var(--c-cream); }
-.btn-order .action-s { color: rgba(243,235,221,.75); }
+.btn-order .action-s { color: rgba(232,236,246,.75); }
 
 .btn-again {
   background: var(--c-card);

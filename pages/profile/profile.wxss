@@ -11,7 +11,7 @@
 .pf-banner {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(160deg, #3C2715 0%, #5A3C25 55%, #7A5232 100%);
+  background: linear-gradient(160deg, #122444 0%, #5A3C25 55%, #3F4D70 100%);
   padding-bottom: 60rpx;
   /* 雷纹底纹（CSS 几何纹样）*/
 }
@@ -24,8 +24,8 @@
   pointer-events: none;
   opacity: .18;
   background-image:
-    repeating-linear-gradient(0deg, transparent 0, transparent 20rpx, rgba(200,168,107,.6) 20rpx, rgba(200,168,107,.6) 22rpx),
-    repeating-linear-gradient(90deg, transparent 0, transparent 20rpx, rgba(200,168,107,.6) 20rpx, rgba(200,168,107,.6) 22rpx);
+    repeating-linear-gradient(0deg, transparent 0, transparent 20rpx, rgba(159,178,212,.6) 20rpx, rgba(159,178,212,.6) 22rpx),
+    repeating-linear-gradient(90deg, transparent 0, transparent 20rpx, rgba(159,178,212,.6) 20rpx, rgba(159,178,212,.6) 22rpx);
   background-size: 44rpx 44rpx;
 }
 
@@ -92,7 +92,7 @@
   z-index: 10;
   border-radius: 36rpx;
   background: var(--c-card);
-  box-shadow: 0 16rpx 44rpx rgba(107,74,47,.14);
+  box-shadow: 0 16rpx 44rpx rgba(31,61,114,.14);
   border: 1rpx solid var(--c-line);
   padding: 32rpx 36rpx;
   display: flex;
@@ -105,9 +105,9 @@
   width: 120rpx;
   height: 120rpx;
   border-radius: 50%;
-  background: linear-gradient(135deg, #3C2715, #5A3C25);
+  background: linear-gradient(135deg, #122444, #5A3C25);
   border: 3rpx solid var(--c-gold);
-  box-shadow: 0 8rpx 24rpx rgba(60,39,21,.3);
+  box-shadow: 0 8rpx 24rpx rgba(18,36,68,.3);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -167,7 +167,7 @@
   margin: 28rpx 32rpx 0;
   border-radius: 36rpx;
   background: var(--c-card);
-  box-shadow: 0 16rpx 44rpx rgba(107,74,47,.10);
+  box-shadow: 0 16rpx 44rpx rgba(31,61,114,.10);
   border: 1rpx solid var(--c-line);
   overflow: hidden;
   padding: 8rpx 0;
@@ -193,8 +193,8 @@
   width: 80rpx;
   height: 80rpx;
   border-radius: 24rpx;
-  background: linear-gradient(150deg, #FAF2E2, #EFE2CA);
-  box-shadow: inset 0 0 0 1rpx rgba(200,168,107,.4), 0 6rpx 16rpx rgba(107,74,47,.1);
+  background: linear-gradient(150deg, #EEF3FB, #DCE5F2);
+  box-shadow: inset 0 0 0 1rpx rgba(159,178,212,.4), 0 6rpx 16rpx rgba(31,61,114,.1);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -206,7 +206,7 @@
   height: 64rpx;
   border-radius: 20rpx;
   background: linear-gradient(150deg, #F7F2E8, #EDE5D0);
-  box-shadow: inset 0 0 0 1rpx rgba(200,168,107,.25);
+  box-shadow: inset 0 0 0 1rpx rgba(159,178,212,.25);
 }
 
 .pf-menu-icon {
@@ -250,7 +250,7 @@
   align-items: center;
   gap: 20rpx;
   padding: 22rpx 40rpx;
-  background: rgba(107,74,47,.025);
+  background: rgba(31,61,114,.025);
 }
 
 .pf-sub-indent {
@@ -271,8 +271,8 @@
   border-radius: 28rpx;
   overflow: hidden;
   position: relative;
-  background: linear-gradient(135deg, #3C2715, #7A5232);
-  box-shadow: 0 16rpx 36rpx rgba(107,74,47,.2);
+  background: linear-gradient(135deg, #122444, #3F4D70);
+  box-shadow: 0 16rpx 36rpx rgba(31,61,114,.2);
 }
 
 /* 纹样水印 */
@@ -299,7 +299,7 @@
 .pf-promo-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(120deg, rgba(60,39,21,.85) 0%, rgba(60,39,21,.4) 60%, transparent 100%);
+  background: linear-gradient(120deg, rgba(18,36,68,.85) 0%, rgba(18,36,68,.4) 60%, transparent 100%);
 }
 
 /* 文案 */
@@ -330,7 +330,7 @@
 
 .pf-promo-sub {
   font-size: 18rpx;
-  color: rgba(243,235,221,.75);
+  color: rgba(232,236,246,.75);
   margin-top: 8rpx;
   letter-spacing: 1rpx;
   line-height: 1.5;

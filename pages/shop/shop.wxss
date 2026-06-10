@@ -55,24 +55,24 @@
 .seg-on {
   background: var(--c-brown); color: var(--c-cream);
   font-weight: 600; letter-spacing: 2rpx;
-  box-shadow: 0 8rpx 20rpx rgba(107,74,47,.28);
+  box-shadow: 0 8rpx 20rpx rgba(31,61,114,.28);
 }
 .search-bar {
   flex: 1; display: flex; align-items: center; gap: 16rpx;
   height: 80rpx; background: #fff; border-radius: 48rpx;
-  padding: 0 32rpx; box-shadow: 0 6rpx 20rpx rgba(107,74,47,.08);
+  padding: 0 32rpx; box-shadow: 0 6rpx 20rpx rgba(31,61,114,.08);
   border: 1rpx solid var(--c-line);
 }
 .search-bar image { width: 34rpx; height: 34rpx; flex-shrink: 0; }
-.search-ph { color: #b4a589; font-size: 26rpx; letter-spacing: 1rpx; }
+.search-ph { color: #9aa6bf; font-size: 26rpx; letter-spacing: 1rpx; }
 
 /* ===== 限时首发条 ===== */
 .promo-band {
   margin: 0 36rpx 32rpx;
   display: flex; align-items: center; gap: 16rpx;
-  background: linear-gradient(135deg, #5a3c25 0%, #7a5232 60%, #9a6b3e 100%);
+  background: linear-gradient(135deg, #26426E 0%, #264A82 60%, #3A5E96 100%);
   border-radius: 28rpx; padding: 22rpx 32rpx;
-  box-shadow: 0 12rpx 32rpx rgba(107,74,47,.22);
+  box-shadow: 0 12rpx 32rpx rgba(31,61,114,.22);
 }
 .promo-icon { width: 44rpx; height: 44rpx; flex-shrink: 0; }
 .promo-txt { flex: 1; font-size: 26rpx; color: var(--c-gold); letter-spacing: 1rpx; line-height: 1.4; }
@@ -138,10 +138,10 @@
   display: flex; align-items: center; justify-content: center; overflow: hidden;
 }
 /* 4种暖棕色调渐变（以category循环）*/
-.prod-art-0 { background: linear-gradient(140deg, #C0854A 0%, #7a4e28 100%); }
-.prod-art-1 { background: linear-gradient(140deg, #8a5a30 0%, #5a3c25 100%); }
-.prod-art-2 { background: linear-gradient(140deg, #B5763A 0%, #6B4A2F 100%); }
-.prod-art-3 { background: linear-gradient(140deg, #9a6b3e 0%, #4a3020 100%); }
+.prod-art-0 { background: linear-gradient(140deg, #3E6BA8 0%, #7a4e28 100%); }
+.prod-art-1 { background: linear-gradient(140deg, #2E558F 0%, #26426E 100%); }
+.prod-art-2 { background: linear-gradient(140deg, #3E6BA8 0%, #1F3D72 100%); }
+.prod-art-3 { background: linear-gradient(140deg, #3A5E96 0%, #4a3020 100%); }
 /* 水印大母题 */
 .art-motif {
   position: absolute; right: -18rpx; bottom: -18rpx;
@@ -151,7 +151,7 @@
 .art-icon-wrap {
   width: 120rpx; height: 120rpx; border-radius: 36rpx;
   background: rgba(255,255,255,.18); display: flex; align-items: center; justify-content: center;
-  box-shadow: inset 0 0 0 1rpx rgba(200,168,107,.4), 0 12rpx 28rpx rgba(0,0,0,.2);
+  box-shadow: inset 0 0 0 1rpx rgba(159,178,212,.4), 0 12rpx 28rpx rgba(0,0,0,.2);
 }
 .art-icon { width: 72rpx; height: 72rpx; }
 /* 限时标签 */

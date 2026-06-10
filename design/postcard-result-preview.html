@@ -7,10 +7,10 @@
 <link rel="stylesheet" href="proto.css">
 <style>
 :root{
-  --c-brown:#6B4A2F; --c-brown-deep:#3C2715; --c-ochre:#B5763A;
-  --c-gold:#C8A86B; --c-gold-deep:#A07E3C; --c-cream:#F3EBDD;
-  --c-card:#FBF6EC; --c-sha:#B22122; --c-jade:#33674C;
-  --c-text:#3A2A1C; --c-sub:#8A7355; --c-line:rgba(107,74,47,.12);
+  --c-blue:#1F3D72; --c-blue-deep:#122444; --c-azure:#3E6BA8;
+  --c-silver:#9FB2D4; --c-silver-deep:#7C90B8; --c-cream:#F7FAFE;
+  --c-card:#F4F7FC; --c-sha:#B22122; --c-jade:#33674C;
+  --c-text:#3A2A1C; --c-sub:#6E7891; --c-line:rgba(31,61,114,.12);
   --serif:"Songti SC","STSong","SimSun",serif;
   --sans:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
   --en:"Times New Roman","Georgia",serif;
@@ -28,74 +28,74 @@
 /* 导航栏 */
 .nav-bar{display:flex;align-items:center;padding:6px 16px 10px;gap:0;}
 .nav-back{width:36px;height:36px;border-radius:50%;background:var(--c-card);box-shadow:inset 0 0 0 1px var(--c-line);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
-.nav-back svg{width:18px;height:18px;color:var(--c-brown);}
+.nav-back svg{width:18px;height:18px;color:var(--c-blue);}
 .nav-title{flex:1;display:flex;flex-direction:column;align-items:center;}
-.nav-t{font-family:var(--serif);font-size:19px;font-weight:600;color:var(--c-brown);letter-spacing:3px;}
+.nav-t{font-family:var(--serif);font-size:19px;font-weight:600;color:var(--c-blue);letter-spacing:3px;}
 .nav-en{font-family:var(--en);font-style:italic;font-size:11px;color:var(--c-sub);letter-spacing:2px;margin-top:1px;}
 .nav-ph{width:36px;flex-shrink:0;}
 
 /* 庆祝标题 */
 .pr-congrats{padding:4px 16px 18px;display:flex;flex-direction:column;align-items:center;gap:7px;}
 .congrats-ornament{display:flex;align-items:center;gap:8px;width:140px;}
-.orn-line{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--c-gold),transparent);}
-.orn-sym{color:var(--c-gold);font-size:11px;}
-.congrats-title{font-family:var(--serif);font-size:24px;font-weight:600;color:var(--c-brown);letter-spacing:4px;text-align:center;}
+.orn-line{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--c-silver),transparent);}
+.orn-sym{color:var(--c-silver);font-size:11px;}
+.congrats-title{font-family:var(--serif);font-size:24px;font-weight:600;color:var(--c-blue);letter-spacing:4px;text-align:center;}
 .congrats-sub{font-size:13px;color:var(--c-sub);letter-spacing:2px;text-align:center;}
 
 /* 成品卡外壳 */
 .result-wrap{padding:0 16px 4px;}
-.result-shadow{border-radius:22px;box-shadow:0 14px 32px rgba(60,39,21,.22),0 4px 12px rgba(60,39,21,.12);}
+.result-shadow{border-radius:22px;box-shadow:0 14px 32px rgba(18,36,68,.22),0 4px 12px rgba(18,36,68,.12);}
 .result-card{
   border-radius:22px;padding:15px 18px;
   display:flex;flex-direction:column;align-items:center;gap:9px;
   position:relative;overflow:hidden;
-  box-shadow:inset 0 0 0 1px rgba(200,168,107,.25);
+  box-shadow:inset 0 0 0 1px rgba(159,178,212,.25);
 }
-.rc-corner{position:absolute;width:18px;height:18px;border-color:rgba(200,168,107,.7);border-style:solid;border-width:0;}
+.rc-corner{position:absolute;width:18px;height:18px;border-color:rgba(159,178,212,.7);border-style:solid;border-width:0;}
 .rc-tl{top:8px;left:8px;border-top-width:1.5px;border-left-width:1.5px;}
 .rc-tr{top:8px;right:8px;border-top-width:1.5px;border-right-width:1.5px;}
 .rc-bl{bottom:8px;left:8px;border-bottom-width:1.5px;border-left-width:1.5px;}
 .rc-br{bottom:8px;right:8px;border-bottom-width:1.5px;border-right-width:1.5px;}
 .rc-band{width:100%;display:flex;align-items:center;gap:6px;}
-.rcb-line{flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(200,168,107,.55),transparent);}
-.rcb-text{font-family:var(--en);font-style:italic;font-size:9.5px;color:rgba(200,168,107,.88);letter-spacing:1px;white-space:nowrap;}
+.rcb-line{flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(159,178,212,.55),transparent);}
+.rcb-text{font-family:var(--en);font-style:italic;font-size:9.5px;color:rgba(159,178,212,.88);letter-spacing:1px;white-space:nowrap;}
 .rc-art-block{position:relative;display:flex;align-items:center;justify-content:center;margin:6px 0 2px;}
-.rc-art{width:100px;height:100px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(60,39,21,.35);border:1px solid rgba(200,168,107,.3);}
+.rc-art{width:100px;height:100px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(18,36,68,.35);border:1px solid rgba(159,178,212,.3);}
 .rc-art img{width:54px;height:54px;opacity:.92;}
-.rc-seal-ring{position:absolute;width:114px;height:114px;border-radius:50%;border:1px dashed rgba(200,168,107,.4);}
+.rc-seal-ring{position:absolute;width:114px;height:114px;border-radius:50%;border:1px dashed rgba(159,178,212,.4);}
 .rc-name-row{display:flex;align-items:center;gap:8px;width:100%;}
-.rc-name-line{flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(200,168,107,.5),transparent);}
+.rc-name-line{flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(159,178,212,.5),transparent);}
 .rc-name{font-family:var(--serif);font-size:18px;font-weight:600;color:rgba(243,235,221,.95);letter-spacing:3px;text-shadow:0 2px 6px rgba(0,0,0,.28);white-space:nowrap;}
 .rc-msg-block{width:100%;padding:0 8px;text-align:center;}
 .rc-msg{font-family:var(--serif);font-size:13.5px;color:rgba(243,235,221,.92);letter-spacing:1px;line-height:1.85;text-shadow:0 1px 4px rgba(0,0,0,.22);}
-.rc-divider{width:80%;height:1px;background:linear-gradient(90deg,transparent,rgba(200,168,107,.4),transparent);margin:2px 0;}
+.rc-divider{width:80%;height:1px;background:linear-gradient(90deg,transparent,rgba(159,178,212,.4),transparent);margin:2px 0;}
 .rc-foot{width:100%;display:flex;align-items:center;justify-content:space-between;padding:0 6px;}
 .rc-from-col,.rc-date-col{display:flex;flex-direction:column;gap:3px;}
 .rc-from-col{align-items:flex-start;}.rc-date-col{align-items:flex-end;}
-.rc-from-label,.rc-date-label{font-size:9.5px;color:rgba(200,168,107,.7);letter-spacing:1px;}
+.rc-from-label,.rc-date-label{font-size:9.5px;color:rgba(159,178,212,.7);letter-spacing:1px;}
 .rc-from-val,.rc-date-val{font-family:var(--serif);font-size:12px;color:rgba(243,235,221,.88);letter-spacing:1px;}
 .rc-seal{width:32px;height:32px;border-radius:50%;border:1.5px solid rgba(178,33,34,.6);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 1px rgba(178,33,34,.25);}
 .rc-seal img{width:18px;height:18px;opacity:.7;}
 
 /* meta chips */
 .pr-meta{display:flex;justify-content:center;gap:10px;padding:10px 16px 0;}
-.meta-chip{display:flex;align-items:center;gap:5px;background:var(--c-card);border:1px solid var(--c-line);border-radius:16px;padding:5px 11px;box-shadow:0 2px 5px rgba(107,74,47,.08);}
-.chip-dot{width:5px;height:5px;border-radius:50%;background:var(--c-ochre);}
-.chip-t{font-size:11px;color:var(--c-brown);letter-spacing:1px;}
+.meta-chip{display:flex;align-items:center;gap:5px;background:var(--c-card);border:1px solid var(--c-line);border-radius:16px;padding:5px 11px;box-shadow:0 2px 5px rgba(31,61,114,.08);}
+.chip-dot{width:5px;height:5px;border-radius:50%;background:var(--c-azure);}
+.chip-t{font-size:11px;color:var(--c-blue);letter-spacing:1px;}
 
 /* 操作按钮 */
 .pr-actions{padding:14px 16px 0;display:flex;flex-direction:column;gap:9px;}
-.action-btn{display:flex;align-items:center;gap:12px;border-radius:14px;padding:13px 16px;box-shadow:0 8px 22px rgba(107,74,47,.1);}
+.action-btn{display:flex;align-items:center;gap:12px;border-radius:14px;padding:13px 16px;box-shadow:0 8px 22px rgba(31,61,114,.1);}
 .action-ic{width:24px;height:24px;flex-shrink:0;}
 .action-text{display:flex;flex-direction:column;gap:3px;flex:1;}
 .action-t{font-family:var(--serif);font-size:15px;font-weight:600;letter-spacing:2px;}
 .action-s{font-size:11px;letter-spacing:0.5px;}
-.btn-share{background:linear-gradient(135deg,#E6CB8E,#C8A86B);border:1px solid rgba(200,168,107,.4);}
-.btn-share .action-t{color:var(--c-brown-deep);}.btn-share .action-s{color:var(--c-brown);opacity:.8;}
+.btn-share{background:linear-gradient(135deg,#B8CBE6,#9FB2D4);border:1px solid rgba(159,178,212,.4);}
+.btn-share .action-t{color:var(--c-blue-deep);}.btn-share .action-s{color:var(--c-blue);opacity:.8;}
 .btn-order{background:linear-gradient(135deg,#8A3A2A,#B22122);border:1px solid rgba(178,33,34,.25);}
 .btn-order .action-t{color:var(--c-cream);}.btn-order .action-s{color:rgba(243,235,221,.75);}
 .btn-again{background:var(--c-card);border:1px solid var(--c-line);}
-.btn-again .action-t{color:var(--c-brown);}.btn-again .action-s{color:var(--c-sub);}
+.btn-again .action-t{color:var(--c-blue);}.btn-again .action-s{color:var(--c-sub);}
 </style>
 </head>
 <body>
@@ -141,7 +141,7 @@
         <!-- 成品卡 · 素绢米白 -->
         <div class="result-wrap">
           <div class="result-shadow">
-            <div class="result-card" style="background:#F4EFDF;">
+            <div class="result-card" style="background:#F7FAFE;">
               <div class="rc-corner rc-tl"></div><div class="rc-corner rc-tr"></div>
               <div class="rc-corner rc-bl"></div><div class="rc-corner rc-br"></div>
               <div class="rc-band">
@@ -166,14 +166,14 @@
               <div class="rc-divider"></div>
               <div class="rc-foot">
                 <div class="rc-from-col">
-                  <span class="rc-from-label" style="color:rgba(107,74,47,.6);">寄自</span>
+                  <span class="rc-from-label" style="color:rgba(31,61,114,.6);">寄自</span>
                   <span class="rc-from-val" style="color:rgba(58,42,28,.8);">苗绣访客</span>
                 </div>
                 <div class="rc-seal">
                   <img src="../images/svg/tuan.svg" alt="">
                 </div>
                 <div class="rc-date-col">
-                  <span class="rc-date-label" style="color:rgba(107,74,47,.6);">日期</span>
+                  <span class="rc-date-label" style="color:rgba(31,61,114,.6);">日期</span>
                   <span class="rc-date-val" style="color:rgba(58,42,28,.8);">2026.06.03</span>
                 </div>
               </div>
@@ -195,7 +195,7 @@
         <!-- 操作按钮 -->
         <div class="pr-actions">
           <div class="action-btn btn-share" data-nav="toast:分享功能正式版上线后开放，敬请期待 ❖">
-            <svg class="action-ic" style="color:var(--c-brown-deep)"><use href="#send-r"/></svg>
+            <svg class="action-ic" style="color:var(--c-blue-deep)"><use href="#send-r"/></svg>
             <div class="action-text">
               <span class="action-t">分享给好友</span>
               <span class="action-s">生成苗绣纹样分享卡</span>
@@ -209,7 +209,7 @@
             </div>
           </div>
           <div class="action-btn btn-again" data-nav="postcard">
-            <svg class="action-ic" style="color:var(--c-brown)"><use href="#refresh-r"/></svg>
+            <svg class="action-ic" style="color:var(--c-blue)"><use href="#refresh-r"/></svg>
             <div class="action-text">
               <span class="action-t">再做一张</span>
               <span class="action-s">重新选择纹样与底板</span>

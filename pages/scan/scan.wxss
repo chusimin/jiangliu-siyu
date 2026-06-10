@@ -132,7 +132,7 @@
     90deg,
     transparent 0%,
     rgba(200, 168, 107, 0.2) 15%,
-    #C8A86B 50%,
+    #9FB2D4 50%,
     rgba(200, 168, 107, 0.2) 85%,
     transparent 100%
   );
@@ -299,7 +299,7 @@
   display: inline-flex;
   align-items: center;
   margin-top: 20rpx;
-  background: linear-gradient(135deg, #8a5a30, var(--c-brown));
+  background: linear-gradient(135deg, #2E558F, var(--c-brown));
   border-radius: 32rpx;
   padding: 16rpx 32rpx;
   box-shadow: 0 8rpx 20rpx rgba(107, 74, 47, 0.3);
@@ -377,7 +377,7 @@
   width: 120rpx;
   height: 120rpx;
   border-radius: 50%;
-  background: linear-gradient(135deg, #C8A86B, #8a5a30);
+  background: linear-gradient(135deg, #9FB2D4, #2E558F);
   display: flex;
   align-items: center;
   justify-content: center;

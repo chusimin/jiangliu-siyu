@@ -12,7 +12,7 @@
   background:
     radial-gradient(ellipse at 30% 20%, #EBD9BE 0%, transparent 55%),
     radial-gradient(ellipse at 70% 80%, #D4C09A 0%, transparent 55%),
-    linear-gradient(168deg, #F0E4CC 0%, #E8D5B0 25%, #DDCA9A 50%, #D4BE8A 75%, #CCB47E 100%);
+    linear-gradient(168deg, #F0E4CC 0%, #E8D5B0 25%, #A8BBD6 50%, #D4BE8A 75%, #8FA3C8 100%);
 }
 
 /* ===== 背景纹样层 ===== */
@@ -99,9 +99,9 @@
   border-radius: 50%;
   background: linear-gradient(145deg, var(--c-brown-deep), #2A1A0A);
   box-shadow:
-    0 0 0 6rpx rgba(200,168,107,.35),
-    0 0 0 10rpx rgba(200,168,107,.12),
-    0 32rpx 64rpx rgba(60,39,21,.45);
+    0 0 0 6rpx rgba(159,178,212,.35),
+    0 0 0 10rpx rgba(159,178,212,.12),
+    0 32rpx 64rpx rgba(18,36,68,.45);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -111,7 +111,7 @@
   width: 148rpx;
   height: 148rpx;
   /* 金/银色滤镜效果 */
-  filter: brightness(1.8) saturate(.3) drop-shadow(0 4rpx 10rpx rgba(200,168,107,.6));
+  filter: brightness(1.8) saturate(.3) drop-shadow(0 4rpx 10rpx rgba(159,178,212,.6));
 }
 
 /* ===== 竖排大字 ===== */
@@ -131,8 +131,8 @@
   line-height: 1.15;
   /* 描金效果 */
   text-shadow:
-    0 1rpx 0 rgba(200,168,107,.7),
-    0 2rpx 8rpx rgba(60,39,21,.25);
+    0 1rpx 0 rgba(159,178,212,.7),
+    0 2rpx 8rpx rgba(18,36,68,.25);
 }
 .td {
   font-family: "Songti SC", "STSong", "SimSun", serif;
@@ -166,15 +166,15 @@
   /* 描金边框 */
   border: 2rpx solid var(--c-gold);
   /* 轻暖棕底 + 内发光 */
-  background: rgba(200,168,107,.08);
+  background: rgba(159,178,212,.08);
   box-shadow:
-    inset 0 0 0 1rpx rgba(200,168,107,.25),
-    0 16rpx 36rpx rgba(107,74,47,.20);
+    inset 0 0 0 1rpx rgba(159,178,212,.25),
+    0 16rpx 36rpx rgba(31,61,114,.20);
   transition: transform .12s ease, box-shadow .12s ease;
 }
 .btn-enter:active {
   transform: scale(.97);
-  box-shadow: 0 8rpx 16rpx rgba(107,74,47,.18);
+  box-shadow: 0 8rpx 16rpx rgba(31,61,114,.18);
 }
 .btn-text {
   font-family: "Songti SC", "STSong", "SimSun", serif;
